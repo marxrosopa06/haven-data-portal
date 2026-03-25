@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Preview — Axes v4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&family=Sora:wght@400;600;700&family=Outfit:wght@400;600;700&family=Manrope:wght@400;600;700&family=DM+Sans:wght@400;600;700&family=Albert+Sans:wght@400;600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f0f2f5;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .page-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .page-title {
+      font-family: sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 28px;
+      letter-spacing: -0.3px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .card-description {
+      color: #6b7280;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .chart-container {
+      background: #131333;
+      border-radius: 12px;
+      padding: 20px;
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chart-inner {
+      display: flex;
+      height: 100%;
+      gap: 0;
+    }
+    .y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      min-width: 48px;
+      flex-shrink: 0;
+    }
+    .chart-area {
+      flex: 1;
+      position: relative;
+      padding-bottom: 20px;
+    }
+    .grid-lines {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .grid-line {
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+      width: 100%;
+    }
+    .svg-chart {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      bottom: 20px;
+      width: 100%;
+      height: 100%;
+    }
+    .x-axis {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tooltip-pill {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #131333;
+      border-radius: 20px;
+      padding: 6px 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255,255,255,0.08);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    .variance-badge {
+      position: absolute;
+      background: rgba(47, 243, 193, 0.15);
+      border: 0.5px solid #2ff3c1;
+      border-radius: 9px;
+      padding: 3px 8px;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="page-title">Font Preview — Axis Labels & Chart UI</div>
+    <div class="grid" id="font-grid"></div>
+  </div>
+
+  <script>
+    const fonts = [
+      { name: "Inter",         family: "Inter",         desc: "The modern default, super clean" },
+      { name: "Space Grotesk", family: "Space Grotesk", desc: "Geometric, techy" },
+      { name: "Sora",          family: "Sora",          desc: "Geometric, contemporary" },
+      { name: "Outfit",        family: "Outfit",        desc: "Modern, variable" },
+      { name: "Manrope",       family: "Manrope",       desc: "Slightly rounded, friendly" },
+      { name: "DM Sans",       family: "DM Sans",       desc: "Geometric, clean" },
+      { name: "Albert Sans",   family: "Albert Sans",   desc: "Neo-grotesk, neutral" },
+      { name: "Figtree",       family: "Figtree",       desc: "Modern, open" },
+    ];
+
+    const yLabels = ["$4.3M", "$4.0M", "$3.6M", "$3.2M", "$2.8M"];
+    const xLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    // Polyline points as percentages of the SVG viewBox (100 x 100)
+    // Y values roughly mapping: $2.8M=90, $3.2M=70, $3.6M=50, $4.0M=30, $4.3M=10
+    // Points for Mon–Sun
+    const polyPoints = [
+      [0,   65],
+      [16,  72],
+      [33,  50],  // Wed — highest / tooltip
+      [50,  58],
+      [66,  42],
+      [83,  30],
+      [100, 38],
+    ];
+    // Variance badge near Fri (index 4): ~66%, y~42%
+    // We'll place it at 60% from left, 35% from top of chart area
+
+    const grid = document.getElementById("font-grid");
+
+    fonts.forEach(({ name, family, desc }) => {
+      const ff = `'${family}', sans-serif`;
+
+      // Build y-axis labels HTML
+      const yAxisHTML = yLabels.map(label =>
+        `<span style="font-family: ${ff}; font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 500; line-height: 1;">${label}</span>`
+      ).join("");
+
+      // Build x-axis labels HTML
+      const xAxisHTML = xLabels.map(label =>
+        `<span style="font-family: ${ff}; font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 500;">${label}</span>`
+      ).join("");
+
+      // Build SVG polyline string
+      const pointsStr = polyPoints.map(([x, y]) => `${x},${y}`).join(" ");
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-header">
+          <span style="
+            font-family: ${ff};
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            background: #001bfa;
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            line-height: 1;
+          ">${name}</span>
+        </div>
+        <p class="card-description" style="font-family: ${ff};">${desc}</p>
+
+        <div class="chart-container">
+          <!-- Tooltip pill -->
+          <div class="tooltip-pill">
+            <span style="font-family: ${ff}; font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.45);">Wed</span>
+            <span style="font-family: ${ff}; font-size: 12px; font-weight: 700; color: #ffffff;">$3,600,000</span>
+            <span style="font-family: ${ff}; font-size: 12px; font-weight: 600; color: #2ff3c1;">▲ +4.1%</span>
+          </div>
+
+          <div class="chart-inner">
+            <!-- Y-axis -->
+            <div class="y-axis">
+              ${yAxisHTML}
+            </div>
+
+            <!-- Chart area -->
+            <div class="chart-area">
+              <!-- Grid lines -->
+              <div class="grid-lines">
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+              </div>
+
+              <!-- SVG line -->
+              <svg class="svg-chart" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <polyline
+                  points="${pointsStr}"
+                  fill="none"
+                  stroke="#001bfa"
+                  stroke-width="2"
+                  vector-effect="non-scaling-stroke"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <!-- Dot at Wed (index 2) -->
+                <circle cx="33" cy="50" r="2.5" fill="#001bfa" vector-effect="non-scaling-stroke" />
+                <!-- Dot at Fri (index 4) -->
+                <circle cx="66" cy="42" r="2.5" fill="#001bfa" vector-effect="non-scaling-stroke" />
+              </svg>
+
+              <!-- Variance badge near Fri -->
+              <div class="variance-badge" style="right: 18%; top: 28%;">
+                <span style="font-family: ${ff}; font-size: 10px; font-weight: 700; color: #2ff3c1;">▲ +7.9%</span>
+              </div>
+
+              <!-- X-axis -->
+              <div class="x-axis">
+                ${xAxisHTML}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

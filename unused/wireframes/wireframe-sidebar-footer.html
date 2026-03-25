@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidebar Footer — 8 Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0f2f5;
+      font-family: 'Work Sans', sans-serif;
+      padding: 40px 24px;
+      min-height: 100vh;
+    }
+
+    .page-title {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      color: #131333;
+      margin-bottom: 6px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .page-subtitle {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: #7a7f9a;
+      margin-bottom: 32px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card-wrap {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+    }
+
+    .card-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .card-badge {
+      background: #001bfa;
+      color: #fff;
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .card-name {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      color: #131333;
+      letter-spacing: 0.01em;
+    }
+
+    /* The sidebar footer mock */
+    .sidebar-footer {
+      width: 260px;
+      background: #fff;
+      border-top: 1px solid #e8eaef;
+    }
+
+    /* ---- Pulse dot ---- */
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(34,197,94,0.25);
+      animation: pulse-ring 1.8s ease-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(0.7); opacity: 1; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* ---- Select reset ---- */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      font-family: 'Work Sans', sans-serif;
+    }
+
+    /* ==========================================
+       DESIGN 1 — Horizontal strip
+    ========================================== */
+    .d1-footer {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .d1-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+    }
+    .d1-time {
+      font-size: 10px;
+      font-weight: 500;
+      color: #4a4f6a;
+      font-family: 'Work Sans', sans-serif;
+    }
+    .d1-mode-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid #e8eaef;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-right: 8px;
+    }
+    .d1-mode-btn svg { display: block; }
+    .d1-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      border: 1px solid #e8eaef;
+      border-radius: 6px;
+      padding: 4px 6px 4px 7px;
+      cursor: pointer;
+    }
+    .d1-select-wrap select {
+      font-size: 10px;
+      font-weight: 500;
+      color: #131333;
+      padding-right: 10px;
+    }
+    .d1-caret {
+      font-size: 8px;
+      color: #7a7f9a;
+      pointer-events: none;
+    }
+
+    /* ==========================================
+       DESIGN 2 — Stacked clean
+    ========================================== */
+    .d2-footer {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .d2-row {
+      display: flex;
+      align-items: center;
+    }
+    .d2-refresh {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .d2-refresh-text {
+      font-size: 11px;
+      font-weight: 500;
+      color: #4a4f6a;
+    }
+    .d2-refresh-time {
+      font-size: 11px;
+      font-weight: 600;
+      color: #131333;
+    }
+    .d2-toggle-pill {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: #edf0f4;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .d2-pill-btn {
+      flex: 1;
+      padding: 5px 0;
+      font-size: 11px;
+      font-weight: 500;
+      font-family: 'Work Sans', sans-serif;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #7a7f9a;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      text-align: center;
+    }
+    .d2-pill-btn.active {
+      background: #fff;
+      color: #131333;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .d2-select-full {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #e8eaef;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .d2-select-full select {
+      font-size: 11px;
+      font-weight: 500;
+      color: #131333;
+      width: 100%;
+      padding-right: 12px;
+    }
+
+    /* ==========================================
+       DESIGN 3 — Two rows
+    ========================================== */
+    .d3-footer {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .d3-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .d3-refresh {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .d3-time {
+      font-size: 11px;
+      font-weight: 500;
+      color: #4a4f6a;
+    }
+    .d3-mode-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid #e8eaef;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .d3-bottom {
+      width: 100%;
+    }
+    .d3-select-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      border: 1px solid #e8eaef;
+      border-radius: 8px;
+      padding: 6px 10px;
+      gap: 6px;
+    }
+    .d3-globe {
+      font-size: 12px;
+      color: #807cff;
+    }
+    .d3-select-wrap select {
+      flex: 1;
+      font-size: 11px;
+      font-weight: 500;
+      color: #131333;
+    }
+    .d3-caret {
+      font-size: 9px;
+      color: #7a7f9a;
+    }
+
+    /* ==========================================
+       DESIGN 4 — Card style
+    ========================================== */
+    .d4-footer {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .d4-mini-card {
+      background: #f6f7f9;
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d4-icon {
+      font-size: 13px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .d4-label {
+      font-size: 10px;
+      font-weight: 400;
+      color: #7a7f9a;
+      display: block;
+      margin-bottom: 1px;
+    }
+    .d4-value {
+      font-size: 11px;
+      font-weight: 600;
+      color: #131333;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .d4-right {
+      margin-left: auto;
+    }
+    .d4-toggle-mini {
+      display: flex;
+      background: #e8eaef;
+      border-radius: 5px;
+      padding: 1px;
+      gap: 1px;
+    }
+    .d4-toggle-mini button {
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: 500;
+      font-family: 'Work Sans', sans-serif;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: #7a7f9a;
+      cursor: pointer;
+    }
+    .d4-toggle-mini button.active {
+      background: #fff;
+      color: #131333;
+    }
+    .d4-select-card {
+      flex: 1;
+      background: #f6f7f9;
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d4-select-card select {
+      font-size: 11px;
+      font-weight: 500;
+      color: #131333;
+      width: 100%;
+    }
+
+    /* ==========================================
+       DESIGN 5 — Inline with icons
+    ========================================== */
+    .d5-footer {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .d5-row {
+      display: flex;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid #f2f3f6;
+    }
+    .d5-row:last-child { border-bottom: none; }
+    .d5-icon-col {
+      width: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      color: #807cff;
+    }
+    .d5-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .d5-row-label {
+      font-size: 11px;
+      font-weight: 400;
+      color: #7a7f9a;
+    }
+    .d5-row-value {
+      font-size: 11px;
+      font-weight: 600;
+      color: #131333;
+    }
+    /* Toggle switch */
+    .d5-switch {
+      position: relative;
+      width: 34px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .d5-switch input { display: none; }
+    .d5-slider {
+      position: absolute;
+      inset: 0;
+      background: #e8eaef;
+      border-radius: 9px;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .d5-slider::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+    .d5-switch input:checked + .d5-slider { background: #807cff; }
+    .d5-switch input:checked + .d5-slider::before { transform: translateX(16px); }
+    .d5-select-inline {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .d5-select-inline select {
+      font-size: 11px;
+      font-weight: 500;
+      color: #131333;
+      padding-right: 10px;
+    }
+    .d5-select-inline .d5-caret {
+      font-size: 9px;
+      color: #7a7f9a;
+    }
+
+    /* ==========================================
+       DESIGN 6 — Minimal
+    ========================================== */
+    .d6-footer {
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .d6-top-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .d6-meta {
+      font-size: 10px;
+      font-weight: 400;
+      color: #a0a5b8;
+      letter-spacing: 0.01em;
+    }
+    .d6-dot-sep {
+      color: #c8cad6;
+      font-size: 10px;
+    }
+    .d6-mode-icon {
+      font-size: 11px;
+      cursor: pointer;
+      opacity: 0.6;
+    }
+    .d6-select-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      border: 1px solid #e8eaef;
+      border-radius: 8px;
+      padding: 7px 10px;
+      background: #fafbfc;
+      gap: 6px;
+    }
+    .d6-globe-sm {
+      font-size: 11px;
+      color: #b0b3c6;
+    }
+    .d6-select-wrap select {
+      flex: 1;
+      font-size: 11px;
+      font-weight: 500;
+      color: #131333;
+    }
+    .d6-caret {
+      font-size: 9px;
+      color: #b0b3c6;
+    }
+
+    /* ==========================================
+       DESIGN 7 — Segmented control
+    ========================================== */
+    .d7-footer {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .d7-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .d7-refresh {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .d7-time-text {
+      font-size: 11px;
+      font-weight: 500;
+      color: #4a4f6a;
+    }
+    .d7-mode-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border: 1px solid #e8eaef;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 500;
+      color: #4a4f6a;
+      font-family: 'Work Sans', sans-serif;
+    }
+    .d7-seg {
+      display: flex;
+      background: #edf0f4;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      width: 100%;
+    }
+    .d7-seg-btn {
+      flex: 1;
+      padding: 5px 0;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      font-family: 'Raleway', sans-serif;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #7a7f9a;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .d7-seg-btn.active {
+      background: #fff;
+      color: #001bfa;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.10);
+    }
+
+    /* ==========================================
+       DESIGN 8 — Bottom bar (dark)
+    ========================================== */
+    .d8-footer {
+      padding: 0;
+      background: #131333;
+      border-top: none;
+    }
+    .d8-inner {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      gap: 0;
+    }
+    .d8-left {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .d8-pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2ff3c1;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .d8-pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(47,243,193,0.2);
+      animation: pulse-ring 1.8s ease-out infinite;
+    }
+    .d8-time {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+    }
+    .d8-mode-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-right: 8px;
+    }
+    .d8-right {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 4px 8px;
+      background: rgba(255,255,255,0.06);
+      cursor: pointer;
+    }
+    .d8-right select {
+      font-size: 10px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      padding-right: 8px;
+      background: transparent;
+    }
+    .d8-caret {
+      font-size: 8px;
+      color: rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-title">Sidebar Footer — 8 Designs</div>
+  <div class="page-subtitle">Exploring layouts for: Last Refresh Time · Dark/Light Mode Toggle · Active Market Dropdown</div>
+
+  <div class="grid">
+
+    <!-- ===== DESIGN 1 — Horizontal strip ===== -->
+    <div class="card-wrap">
+      <div class="card-label">
+        <span class="card-badge">#1</span>
+        <span class="card-name">Horizontal Strip</span>
+      </div>
+      <div class="sidebar-footer">
+        <div class="d1-footer">
+          <div class="d1-left">
+            <div class="pulse-dot"></div>
+            <span class="d1-time">09:45 PM</span>
+          </div>
+          <button class="d1-mode-btn" title="Toggle dark mode">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4a4f6a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <div class="d1-select-wrap">
+            <select>
+              <option>stake.com</option>
+              <option>stake.dk</option>
+              <option>stake.us</option>
+              <option>stake.ca</option>
+            </select>
+            <span class="d1-caret">▾</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DESIGN 2 — Stacked clean ===== -->
+    <div class="card-wrap">
+      <div class="card-label">
+        <span class="card-badge">#2</span>
+        <span class="card-name">Stacked Clean</span>
+      </div>
+      <div class="sidebar-footer">
+        <div class="d2-footer">
+          <div class="d2-row">
+            <div class="d2-refresh">
+              <div class="pulse-dot"></div>
+              <span class="d2-refresh-text">Last refresh</span>
+              <span class="d2-refresh-time">09:45 PM</span>
+            </div>
+          </div>
+          <div class="d2-toggle-pill">
+            <button class="d2-pill-btn active">Light</button>
+            <button class="d2-pill-btn">Dark</button>
+          </div>
+          <div class="d2-select-full">
+            <select>
+              <option>stake.com</option>
+              <option>stake.dk</option>
+              <option>stake.us</option>
+              <option>stake.ca</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DESIGN 3 — Two rows ===== -->
+    <div class="card-wrap">
+      <div class="card-label">
+        <span class="card-badge">#3</span>
+        <span class="card-name">Two Rows</span>
+      </div>
+      <div class="sidebar-footer">
+        <div class="d3-footer">
+          <div class="d3-top">
+            <div class="d3-refresh">
+              <div class="pulse-dot"></div>
+              <span class="d3-time">09:45 PM</span>
+            </div>
+            <button class="d3-mode-btn" title="Toggle dark mode">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4a4f6a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="d3-bottom">
+            <div class="d3-select-wrap">
+              <span class="d3-globe">🌐</span>
+              <select>
+                <option>stake.com</option>
+                <option>stake.dk</option>
+                <option>stake.us</option>
+                <option>stake.ca</option>
+              </select>
+              <span class="d3-caret">▾</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DESIGN 4 — Card style ===== -->
+    <div class="card-wrap">
+      <div class="card-label">
+        <span class="card-badge">#4</span>
+        <span class="card-name">Card Style</span>
+      </div>
+      <div class="sidebar-footer">
+        <div class="d4-footer">
+          <div class="d4-mini-card">
+            <span class="d4-icon" style="color:#22c55e;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <span class="d4-label">Last refresh</span>
+              <span class="d4-value">
+                <div class="pulse-dot"></div>
+                09:45 PM
+              </span>
+            </div>
+          </div>
+          <div class="d4-mini-card" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="d4-icon" style="color:#807cff;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </span>
+              <div>
+                <span class="d4-label">Appearance</span>
+                <span class="d4-value">Dark mode</span>
+              </div>
+            </div>
+            <div class="d4-toggle-mini">
+              <button class="active">On</button>
+              <button>Off</button>
+            </div>
+          </div>
+          <div class="d4-select-card">
+            <span class="d4-icon" style="color:#001bfa;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <div style="flex:1;">
+              <span class="d4-label">Active market</span>
+              <select style="font-size:11px;font-weight:600;color:#131333;width:100%;">
+                <option>stake.com</option>
+                <option>stake.dk</option>
+                <option>stake.us</option>
+                <option>stake.ca</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DESIGN 5 — Inline with icons ===== -->
+    <div class="card-wrap">
+      <div class="card-label">
+        <span class="card-badge">#5</span>
+        <span class="card-name">Inline with Icons</span>
+      </div>
+      <div class="sidebar-footer">
+        <div class="d5-footer">
+          <div class="d5-row">
+            <div class="d5-icon-col" style="color:#22c55e;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="d5-content">
+              <span class="d5-row-label">Last refresh</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div class="pulse-dot"></div>
+                <span class="d5-row-value">09:45 PM</span>
+              </div>
+            </div>
+          </div>
+          <div class="d5-row">
+            <div class="d5-icon-col" style="color:#807cff;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <div class="d5-content">
+              <span class="d5-row-label">Dark mode</span>
+              <label class="d5-switch">
+                <input type="checkbox" />
+                <span class="d5-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="d5-row">
+            <div class="d5-icon-col" style="color:#001bfa;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="d5-content">
+              <span class="d5-row-label">Market</span>
+              <div class="d5-select-inline">
+                <select>
+                  <option>stake.com</option>
+                  <option>stake.dk</option>
+                  <option>stake.us</option>
+                  <option>stake.ca</option>
+                </select>
+                <span class="d5-caret">▾</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DESIGN 6 — Minimal ===== -->
+    <div class="card-wrap">
+      <div class="card-label">
+        <span class="card-badge">#6</span>
+        <span class="card-name">Minimal</span>
+      </div>
+      <div class="sidebar-footer">
+        <div class="d6-footer">
+          <div class="d6-top-row">
+            <div class="pulse-dot" style="width:6px;height:6px;"></div>
+            <span class="d6-meta">09:45 PM</span>
+            <span class="d6-dot-sep">·</span>
+            <button class="d6-mode-icon" title="Toggle dark mode" style="background:none;border:none;cursor:pointer;padding:0;font-family:inherit;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#7a7f9a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </div>
+          <div class="d6-select-wrap">
+            <span class="d6-globe-sm">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#b0b3c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <select>
+              <option>stake.com</option>
+              <option>stake.dk</option>
+              <option>stake.us</option>
+              <option>stake.ca</option>
+            </select>
+            <span class="d6-caret">▾</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DESIGN 7 — Segmented control ===== -->
+    <div class="card-wrap">
+      <div class="card-label">
+        <span class="card-badge">#7</span>
+        <span class="card-name">Segmented Control</span>
+      </div>
+      <div class="sidebar-footer">
+        <div class="d7-footer">
+          <div class="d7-top">
+            <div class="d7-refresh">
+              <div class="pulse-dot"></div>
+              <span class="d7-time-text">09:45 PM</span>
+            </div>
+            <button class="d7-mode-btn">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              Dark
+            </button>
+          </div>
+          <div class="d7-seg">
+            <button class="d7-seg-btn active">.com</button>
+            <button class="d7-seg-btn">.dk</button>
+            <button class="d7-seg-btn">.us</button>
+            <button class="d7-seg-btn">.ca</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DESIGN 8 — Bottom bar (dark) ===== -->
+    <div class="card-wrap">
+      <div class="card-label">
+        <span class="card-badge">#8</span>
+        <span class="card-name">Bottom Bar (Dark)</span>
+      </div>
+      <div class="sidebar-footer d8-footer">
+        <div class="d8-inner">
+          <div class="d8-left">
+            <div class="d8-pulse-dot"></div>
+            <span class="d8-time">09:45 PM</span>
+          </div>
+          <button class="d8-mode-btn" title="Toggle mode">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <div class="d8-right">
+            <select>
+              <option>stake.com</option>
+              <option>stake.dk</option>
+              <option>stake.us</option>
+              <option>stake.ca</option>
+            </select>
+            <span class="d8-caret">▾</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .grid -->
+
+</body>
+</html>

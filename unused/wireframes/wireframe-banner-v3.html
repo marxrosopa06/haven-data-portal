@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Banner Designs — v3</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0f2f5;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding: 40px 24px;
+    min-height: 100vh;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 32px;
+    letter-spacing: -0.3px;
+  }
+
+  .page-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Outer card wrapper */
+  .banner-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05);
+    position: relative;
+  }
+
+  .banner-label {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 50;
+    background: #001bfa;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* The mock dashboard layout inside each card */
+  .mock-layout {
+    display: flex;
+    width: 100%;
+    height: 300px;
+    position: relative;
+  }
+
+  /* Banner sits at top, spanning full width of right content area */
+  .mock-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* The actual banner container */
+  .banner {
+    height: 80px;
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  /* Mock sidebar */
+  .mock-sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    background: #fff;
+    border-right: 1px solid #eaecf0;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px;
+    gap: 6px;
+    position: relative;
+    z-index: 5;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.04);
+  }
+
+  .mock-sidebar-logo {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a2e;
+    padding: 4px 8px 12px;
+    border-bottom: 1px solid #f0f2f5;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .mock-sidebar-logo span { color: #2ff3c1; }
+
+  .mock-nav-item {
+    height: 32px;
+    border-radius: 7px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    gap: 8px;
+  }
+
+  .mock-nav-item.active {
+    background: #f0f2f5;
+    color: #1a1a2e;
+    font-weight: 600;
+  }
+
+  .mock-nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #001bfa;
+    opacity: 0;
+  }
+
+  .mock-nav-item.active .mock-nav-dot { opacity: 1; }
+
+  .mock-nav-label { flex: 1; }
+
+  /* Content area below the banner */
+  .mock-content {
+    flex: 1;
+    background: #f8f9fb;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .mock-greeting {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a2e;
+    letter-spacing: -0.4px;
+  }
+
+  .mock-greeting span {
+    color: #001bfa;
+  }
+
+  .mock-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    flex: 1;
+  }
+
+  .mock-kpi {
+    background: #1a1b40;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #1e2050;
+  }
+
+  .mock-kpi-label {
+    font-size: 10px;
+    color: #6b6f9e;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .mock-kpi-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e8eaf8;
+    letter-spacing: -0.5px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  .mock-kpi-change {
+    font-size: 10px;
+    font-weight: 600;
+    color: #2ff3c1;
+  }
+
+  /* ============================================================
+     BANNER 1: FLOWING GRADIENT RIVER
+     ============================================================ */
+  #b1 {
+    background: #131333;
+  }
+
+  #b1 .river {
+    position: absolute;
+    left: 0;
+    width: 200%;
+    height: 4px;
+    top: 60%;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      #001bfa 15%,
+      #2ff3c1 35%,
+      #807cff 55%,
+      #2ff3c1 70%,
+      #001bfa 85%,
+      transparent 100%
+    );
+    border-radius: 2px;
+    box-shadow: 0 0 12px rgba(47, 243, 193, 0.5), 0 0 24px rgba(0, 27, 250, 0.3);
+    animation: river-flow 8s linear infinite, river-undulate 4s ease-in-out infinite;
+    transition: height 0.3s ease, box-shadow 0.3s ease, top 0.3s ease;
+  }
+
+  #b1:hover .river {
+    height: 8px;
+    box-shadow: 0 0 20px rgba(47, 243, 193, 0.8), 0 0 40px rgba(0, 27, 250, 0.5);
+  }
+
+  @keyframes river-flow {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes river-undulate {
+    0%   { top: 58%; }
+    25%  { top: 63%; }
+    50%  { top: 56%; }
+    75%  { top: 65%; }
+    100% { top: 58%; }
+  }
+
+  /* ============================================================
+     BANNER 2: MOUSE-TRACKING GRADIENT SPOT
+     ============================================================ */
+  #b2 {
+    background: #131333;
+  }
+
+  #b2 .spot {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    background: radial-gradient(circle, rgba(0,27,250,0.22) 0%, rgba(0,27,250,0.08) 40%, transparent 70%);
+    transition: opacity 0.5s ease, transform 0.15s ease;
+    opacity: 0;
+    top: 50%;
+    left: 50%;
+  }
+
+  /* ============================================================
+     BANNER 3: BREATHING COLOR BLOCKS
+     ============================================================ */
+  #b3 {
+    background: #131333;
+    display: flex;
+  }
+
+  .breath-block {
+    flex: 1;
+    height: 100%;
+    transition: opacity 0.4s ease;
+  }
+
+  .bb1 { background: #001bfa; animation: breathe1 5s ease-in-out infinite; }
+  .bb2 { background: #807cff; animation: breathe2 5s ease-in-out infinite 0.8s; }
+  .bb3 { background: #2ff3c1; animation: breathe3 5s ease-in-out infinite 1.6s; }
+  .bb4 { background: #FF6B6B; animation: breathe4 5s ease-in-out infinite 2.4s; }
+  .bb5 { background: #001bfa; animation: breathe5 5s ease-in-out infinite 3.2s; }
+
+  @keyframes breathe1 { 0%,100%{opacity:0.03} 50%{opacity:0.08} }
+  @keyframes breathe2 { 0%,100%{opacity:0.02} 50%{opacity:0.07} }
+  @keyframes breathe3 { 0%,100%{opacity:0.04} 50%{opacity:0.09} }
+  @keyframes breathe4 { 0%,100%{opacity:0.02} 50%{opacity:0.06} }
+  @keyframes breathe5 { 0%,100%{opacity:0.03} 50%{opacity:0.08} }
+
+  .breath-block:hover {
+    opacity: 0.15 !important;
+    animation: none !important;
+  }
+
+  /* ============================================================
+     BANNER 4: ANIMATED DOTS CONSTELLATION
+     ============================================================ */
+  #b4 {
+    background: #131333;
+  }
+
+  #b4 canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  /* ============================================================
+     BANNER 5: GRADIENT WAVE
+     ============================================================ */
+  #b5 {
+    background: #131333;
+    overflow: hidden;
+  }
+
+  #b5 .wave-line {
+    position: absolute;
+    bottom: 8px;
+    left: -100%;
+    width: 300%;
+    height: 3px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      #001bfa 20%,
+      #2ff3c1 50%,
+      #807cff 70%,
+      transparent 100%
+    );
+    border-radius: 2px;
+    animation: wave-ripple 6s ease-in-out infinite;
+    box-shadow: 0 0 8px rgba(47, 243, 193, 0.4);
+  }
+
+  #b5 .wave-line:nth-child(2) {
+    bottom: 14px;
+    opacity: 0.4;
+    animation: wave-ripple 6s ease-in-out infinite 0.6s reverse;
+  }
+
+  #b5 .wave-line:nth-child(3) {
+    bottom: 20px;
+    opacity: 0.15;
+    animation: wave-ripple 6s ease-in-out infinite 1.2s;
+  }
+
+  @keyframes wave-ripple {
+    0%   { transform: translateX(0) scaleY(1); }
+    25%  { transform: translateX(5%) scaleY(1.8); }
+    50%  { transform: translateX(8%) scaleY(0.7); }
+    75%  { transform: translateX(3%) scaleY(2); }
+    100% { transform: translateX(0) scaleY(1); }
+  }
+
+  /* ============================================================
+     BANNER 6: COLOR PULSE ON HOVER
+     ============================================================ */
+  #b6 {
+    background: #131333;
+    overflow: hidden;
+  }
+
+  #b6 canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  /* ============================================================
+     BANNER 7: HORIZONTAL LIGHT BEAM
+     ============================================================ */
+  #b7 {
+    background: #131333;
+    overflow: hidden;
+  }
+
+  #b7 .beam {
+    position: absolute;
+    top: 0;
+    left: -80px;
+    width: 80px;
+    height: 100%;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255,255,255,0.06) 30%,
+      rgba(255,255,255,0.20) 50%,
+      rgba(255,255,255,0.06) 70%,
+      transparent 100%
+    );
+    animation: beam-sweep 6s linear infinite;
+  }
+
+  #b7 .beam-line {
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 2px;
+    height: 100%;
+    background: rgba(255,255,255,0.35);
+    box-shadow: 0 0 8px rgba(255,255,255,0.5), 0 0 16px rgba(47, 243, 193, 0.3);
+    animation: beam-sweep 6s linear infinite;
+  }
+
+  @keyframes beam-sweep {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(calc(1280px + 80px)); }
+  }
+
+  /* ============================================================
+     BANNER 8: FLOATING ORBS
+     ============================================================ */
+  #b8 {
+    background: #131333;
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(32px);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .orb1 {
+    width: 180px;
+    height: 180px;
+    background: rgba(0, 27, 250, 0.12);
+    top: -50px;
+    left: 10%;
+    animation: orb-float-1 12s ease-in-out infinite;
+  }
+
+  .orb2 {
+    width: 160px;
+    height: 160px;
+    background: rgba(47, 243, 193, 0.10);
+    top: -60px;
+    left: 45%;
+    animation: orb-float-2 15s ease-in-out infinite 2s;
+  }
+
+  .orb3 {
+    width: 200px;
+    height: 200px;
+    background: rgba(128, 124, 255, 0.09);
+    top: -70px;
+    left: 70%;
+    animation: orb-float-3 10s ease-in-out infinite 1s;
+  }
+
+  @keyframes orb-float-1 {
+    0%,100% { transform: translate(0, 0); }
+    33%     { transform: translate(60px, 20px); }
+    66%     { transform: translate(-40px, 30px); }
+  }
+
+  @keyframes orb-float-2 {
+    0%,100% { transform: translate(0, 0); }
+    40%     { transform: translate(-80px, 15px); }
+    70%     { transform: translate(50px, 25px); }
+  }
+
+  @keyframes orb-float-3 {
+    0%,100% { transform: translate(0, 0); }
+    30%     { transform: translate(-60px, 10px); }
+    60%     { transform: translate(40px, 30px); }
+  }
+
+  /* Section title chips */
+  .section-title {
+    position: absolute;
+    top: 50%;
+    left: 24px;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-inner">
+  <h1>Dashboard Banner Designs — v3 &nbsp; · &nbsp; 8 Interactive Variations</h1>
+
+  <!-- ============================================================
+       BANNER 1: FLOWING GRADIENT RIVER
+       ============================================================ -->
+  <div class="banner-card">
+    <div class="banner-label">1 — Flowing River</div>
+    <div class="mock-layout">
+      <div class="mock-sidebar">
+        <div class="mock-sidebar-logo">Stake BI &nbsp;<span>Portal</span></div>
+        <div class="mock-nav-item active"><div class="mock-nav-dot"></div><span class="mock-nav-label">Analytics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Data</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Statistics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Promotions</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Streamers</span></div>
+      </div>
+      <div class="mock-main">
+        <div class="banner" id="b1">
+          <div class="river"></div>
+          <div class="section-title">Analytics</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-greeting">Good evening, <span>Marius</span></div>
+          <div class="mock-kpi-row">
+            <div class="mock-kpi"><div class="mock-kpi-label">Total GGR</div><div class="mock-kpi-value">$4.27M</div><div class="mock-kpi-change">+8.4%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Total Wagered</div><div class="mock-kpi-value">$182.4M</div><div class="mock-kpi-change">+3.1%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Bet Count</div><div class="mock-kpi-value">24.8M</div><div class="mock-kpi-change">+5.7%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Active Users</div><div class="mock-kpi-value">312,450</div><div class="mock-kpi-change">+2.2%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BANNER 2: MOUSE-TRACKING GRADIENT SPOT
+       ============================================================ -->
+  <div class="banner-card">
+    <div class="banner-label">2 — Mouse Spotlight</div>
+    <div class="mock-layout">
+      <div class="mock-sidebar">
+        <div class="mock-sidebar-logo">Stake BI &nbsp;<span>Portal</span></div>
+        <div class="mock-nav-item active"><div class="mock-nav-dot"></div><span class="mock-nav-label">Analytics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Data</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Statistics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Promotions</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Streamers</span></div>
+      </div>
+      <div class="mock-main">
+        <div class="banner" id="b2"
+          onmousemove="
+            var r=this.getBoundingClientRect();
+            var x=event.clientX-r.left;
+            var y=event.clientY-r.top;
+            var s=this.querySelector('.spot');
+            s.style.left=x+'px';
+            s.style.top=y+'px';
+            s.style.opacity='1';
+            s.style.transform='translate(-50%,-50%) scale(1)';
+          "
+          onmouseleave="
+            var s=this.querySelector('.spot');
+            s.style.opacity='0';
+            s.style.transform='translate(-50%,-50%) scale(0.6)';
+          ">
+          <div class="spot"></div>
+          <div class="section-title">Analytics</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-greeting">Good evening, <span>Marius</span></div>
+          <div class="mock-kpi-row">
+            <div class="mock-kpi"><div class="mock-kpi-label">Total GGR</div><div class="mock-kpi-value">$4.27M</div><div class="mock-kpi-change">+8.4%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Total Wagered</div><div class="mock-kpi-value">$182.4M</div><div class="mock-kpi-change">+3.1%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Bet Count</div><div class="mock-kpi-value">24.8M</div><div class="mock-kpi-change">+5.7%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Active Users</div><div class="mock-kpi-value">312,450</div><div class="mock-kpi-change">+2.2%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BANNER 3: BREATHING COLOR BLOCKS
+       ============================================================ -->
+  <div class="banner-card">
+    <div class="banner-label">3 — Breathing Blocks</div>
+    <div class="mock-layout">
+      <div class="mock-sidebar">
+        <div class="mock-sidebar-logo">Stake BI &nbsp;<span>Portal</span></div>
+        <div class="mock-nav-item active"><div class="mock-nav-dot"></div><span class="mock-nav-label">Analytics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Data</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Statistics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Promotions</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Streamers</span></div>
+      </div>
+      <div class="mock-main">
+        <div class="banner" id="b3">
+          <div class="breath-block bb1"></div>
+          <div class="breath-block bb2"></div>
+          <div class="breath-block bb3"></div>
+          <div class="breath-block bb4"></div>
+          <div class="breath-block bb5"></div>
+          <div class="section-title">Analytics</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-greeting">Good evening, <span>Marius</span></div>
+          <div class="mock-kpi-row">
+            <div class="mock-kpi"><div class="mock-kpi-label">Total GGR</div><div class="mock-kpi-value">$4.27M</div><div class="mock-kpi-change">+8.4%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Total Wagered</div><div class="mock-kpi-value">$182.4M</div><div class="mock-kpi-change">+3.1%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Bet Count</div><div class="mock-kpi-value">24.8M</div><div class="mock-kpi-change">+5.7%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Active Users</div><div class="mock-kpi-value">312,450</div><div class="mock-kpi-change">+2.2%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BANNER 4: ANIMATED DOTS CONSTELLATION
+       ============================================================ -->
+  <div class="banner-card">
+    <div class="banner-label">4 — Constellation</div>
+    <div class="mock-layout">
+      <div class="mock-sidebar">
+        <div class="mock-sidebar-logo">Stake BI &nbsp;<span>Portal</span></div>
+        <div class="mock-nav-item active"><div class="mock-nav-dot"></div><span class="mock-nav-label">Analytics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Data</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Statistics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Promotions</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Streamers</span></div>
+      </div>
+      <div class="mock-main">
+        <div class="banner" id="b4">
+          <canvas id="c4"></canvas>
+          <div class="section-title">Analytics</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-greeting">Good evening, <span>Marius</span></div>
+          <div class="mock-kpi-row">
+            <div class="mock-kpi"><div class="mock-kpi-label">Total GGR</div><div class="mock-kpi-value">$4.27M</div><div class="mock-kpi-change">+8.4%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Total Wagered</div><div class="mock-kpi-value">$182.4M</div><div class="mock-kpi-change">+3.1%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Bet Count</div><div class="mock-kpi-value">24.8M</div><div class="mock-kpi-change">+5.7%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Active Users</div><div class="mock-kpi-value">312,450</div><div class="mock-kpi-change">+2.2%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BANNER 5: GRADIENT WAVE
+       ============================================================ -->
+  <div class="banner-card">
+    <div class="banner-label">5 — Gradient Wave</div>
+    <div class="mock-layout">
+      <div class="mock-sidebar">
+        <div class="mock-sidebar-logo">Stake BI &nbsp;<span>Portal</span></div>
+        <div class="mock-nav-item active"><div class="mock-nav-dot"></div><span class="mock-nav-label">Analytics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Data</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Statistics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Promotions</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Streamers</span></div>
+      </div>
+      <div class="mock-main">
+        <div class="banner" id="b5">
+          <div class="wave-line"></div>
+          <div class="wave-line"></div>
+          <div class="wave-line"></div>
+          <div class="section-title">Analytics</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-greeting">Good evening, <span>Marius</span></div>
+          <div class="mock-kpi-row">
+            <div class="mock-kpi"><div class="mock-kpi-label">Total GGR</div><div class="mock-kpi-value">$4.27M</div><div class="mock-kpi-change">+8.4%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Total Wagered</div><div class="mock-kpi-value">$182.4M</div><div class="mock-kpi-change">+3.1%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Bet Count</div><div class="mock-kpi-value">24.8M</div><div class="mock-kpi-change">+5.7%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Active Users</div><div class="mock-kpi-value">312,450</div><div class="mock-kpi-change">+2.2%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BANNER 6: COLOR PULSE ON HOVER
+       ============================================================ -->
+  <div class="banner-card">
+    <div class="banner-label">6 — Color Pulse</div>
+    <div class="mock-layout">
+      <div class="mock-sidebar">
+        <div class="mock-sidebar-logo">Stake BI &nbsp;<span>Portal</span></div>
+        <div class="mock-nav-item active"><div class="mock-nav-dot"></div><span class="mock-nav-label">Analytics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Data</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Statistics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Promotions</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Streamers</span></div>
+      </div>
+      <div class="mock-main">
+        <div class="banner" id="b6">
+          <canvas id="c6"></canvas>
+          <div class="section-title">Analytics</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-greeting">Good evening, <span>Marius</span></div>
+          <div class="mock-kpi-row">
+            <div class="mock-kpi"><div class="mock-kpi-label">Total GGR</div><div class="mock-kpi-value">$4.27M</div><div class="mock-kpi-change">+8.4%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Total Wagered</div><div class="mock-kpi-value">$182.4M</div><div class="mock-kpi-change">+3.1%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Bet Count</div><div class="mock-kpi-value">24.8M</div><div class="mock-kpi-change">+5.7%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Active Users</div><div class="mock-kpi-value">312,450</div><div class="mock-kpi-change">+2.2%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BANNER 7: HORIZONTAL LIGHT BEAM
+       ============================================================ -->
+  <div class="banner-card">
+    <div class="banner-label">7 — Light Beam</div>
+    <div class="mock-layout">
+      <div class="mock-sidebar">
+        <div class="mock-sidebar-logo">Stake BI &nbsp;<span>Portal</span></div>
+        <div class="mock-nav-item active"><div class="mock-nav-dot"></div><span class="mock-nav-label">Analytics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Data</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Statistics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Promotions</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Streamers</span></div>
+      </div>
+      <div class="mock-main">
+        <div class="banner" id="b7">
+          <div class="beam"></div>
+          <div class="beam-line"></div>
+          <div class="section-title">Analytics</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-greeting">Good evening, <span>Marius</span></div>
+          <div class="mock-kpi-row">
+            <div class="mock-kpi"><div class="mock-kpi-label">Total GGR</div><div class="mock-kpi-value">$4.27M</div><div class="mock-kpi-change">+8.4%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Total Wagered</div><div class="mock-kpi-value">$182.4M</div><div class="mock-kpi-change">+3.1%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Bet Count</div><div class="mock-kpi-value">24.8M</div><div class="mock-kpi-change">+5.7%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Active Users</div><div class="mock-kpi-value">312,450</div><div class="mock-kpi-change">+2.2%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BANNER 8: FLOATING ORBS
+       ============================================================ -->
+  <div class="banner-card">
+    <div class="banner-label">8 — Floating Orbs</div>
+    <div class="mock-layout">
+      <div class="mock-sidebar">
+        <div class="mock-sidebar-logo">Stake BI &nbsp;<span>Portal</span></div>
+        <div class="mock-nav-item active"><div class="mock-nav-dot"></div><span class="mock-nav-label">Analytics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Data</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Statistics</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Promotions</span></div>
+        <div class="mock-nav-item"><div class="mock-nav-dot"></div><span class="mock-nav-label">Streamers</span></div>
+      </div>
+      <div class="mock-main">
+        <div class="banner" id="b8">
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
+          <div class="orb orb3"></div>
+          <div class="section-title">Analytics</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-greeting">Good evening, <span>Marius</span></div>
+          <div class="mock-kpi-row">
+            <div class="mock-kpi"><div class="mock-kpi-label">Total GGR</div><div class="mock-kpi-value">$4.27M</div><div class="mock-kpi-change">+8.4%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Total Wagered</div><div class="mock-kpi-value">$182.4M</div><div class="mock-kpi-change">+3.1%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Bet Count</div><div class="mock-kpi-value">24.8M</div><div class="mock-kpi-change">+5.7%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Active Users</div><div class="mock-kpi-value">312,450</div><div class="mock-kpi-change">+2.2%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT: Canvas animations for B4 and B6
+     ============================================================ -->
+<script>
+// ---------------------------------------------------------------
+// BANNER 4: CONSTELLATION DOTS
+// ---------------------------------------------------------------
+(function() {
+  var canvas = document.getElementById('c4');
+  var banner = document.getElementById('b4');
+  var ctx = canvas.getContext('2d');
+  var mouse = { x: -9999, y: -9999, inside: false };
+  var colors = ['#001bfa', '#807cff', '#2ff3c1', '#FF6B6B', '#2ff3c1'];
+  var dots = [];
+  var W, H;
+
+  function resize() {
+    W = canvas.width = banner.offsetWidth;
+    H = canvas.height = banner.offsetHeight;
+    // Reinit dots on resize
+    dots = [];
+    var count = Math.floor(W / 60);
+    for (var i = 0; i < count; i++) {
+      dots.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: 1.5 + Math.random() * 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        baseAlpha: 0.5 + Math.random() * 0.5
+      });
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  banner.addEventListener('mousemove', function(e) {
+    var r = banner.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+    mouse.inside = true;
+  });
+
+  banner.addEventListener('mouseleave', function() {
+    mouse.inside = false;
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
+
+  function dist(a, b) {
+    return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Update positions
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+    }
+
+    // Draw lines from cursor to nearby dots
+    if (mouse.inside) {
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        var distance = dist(mouse, d);
+        if (distance < 100) {
+          var alpha = (1 - distance / 100) * 0.5;
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(128, 124, 255, ' + alpha + ')';
+          ctx.lineWidth = 0.8;
+          ctx.moveTo(mouse.x, mouse.y);
+          ctx.lineTo(d.x, d.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw lines between nearby dots
+    for (var i = 0; i < dots.length; i++) {
+      for (var j = i + 1; j < dots.length; j++) {
+        var distance = dist(dots[i], dots[j]);
+        var threshold = mouse.inside ? 70 : 50;
+        if (distance < threshold) {
+          var alpha = (1 - distance / threshold) * 0.15;
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(128, 124, 255, ' + alpha + ')';
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw dots
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      var inRange = mouse.inside && dist(mouse, d) < 100;
+      var alpha = inRange ? d.baseAlpha : d.baseAlpha * 0.6;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, inRange ? d.r * 1.6 : d.r, 0, Math.PI * 2);
+      ctx.fillStyle = d.color.replace(')', ', ' + alpha + ')').replace('rgb', 'rgba').replace('#', '');
+      // Use hex color with alpha via globalAlpha
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = d.color;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+})();
+
+// ---------------------------------------------------------------
+// BANNER 6: COLOR PULSE ON HOVER / CLICK
+// ---------------------------------------------------------------
+(function() {
+  var canvas = document.getElementById('c6');
+  var banner = document.getElementById('b6');
+  var ctx = canvas.getContext('2d');
+  var W, H;
+  var pulses = [];
+  var colorIdx = 0;
+  var pulseColors = [
+    [0, 27, 250],
+    [47, 243, 193],
+    [128, 124, 255],
+    [255, 107, 107]
+  ];
+
+  function resize() {
+    W = canvas.width = banner.offsetWidth;
+    H = canvas.height = banner.offsetHeight;
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  function addPulse(x, y) {
+    var c = pulseColors[colorIdx % pulseColors.length];
+    colorIdx++;
+    pulses.push({ x: x, y: y, r: 0, maxR: 120, alpha: 0.6, color: c, speed: 2.5 });
+  }
+
+  banner.addEventListener('mouseenter', function(e) {
+    var r = banner.getBoundingClientRect();
+    addPulse(e.clientX - r.left, e.clientY - r.top);
+  });
+
+  banner.addEventListener('mousemove', function(e) {
+    // Throttle: only add pulse every ~50ms via a flag
+    if (!banner._lastPulse || Date.now() - banner._lastPulse > 350) {
+      var r = banner.getBoundingClientRect();
+      addPulse(e.clientX - r.left, e.clientY - r.top);
+      banner._lastPulse = Date.now();
+    }
+  });
+
+  banner.addEventListener('click', function(e) {
+    var r = banner.getBoundingClientRect();
+    // Add burst of 3 pulses
+    for (var i = 0; i < 3; i++) {
+      (function(delay, ci) {
+        setTimeout(function() {
+          var c = pulseColors[ci % pulseColors.length];
+          pulses.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 0, maxR: 150, alpha: 0.7, color: c, speed: 3 });
+        }, delay);
+      })(i * 100, colorIdx + i);
+    }
+    colorIdx += 3;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    for (var i = pulses.length - 1; i >= 0; i--) {
+      var p = pulses[i];
+      p.r += p.speed;
+      p.alpha = 0.6 * (1 - p.r / p.maxR);
+
+      if (p.alpha <= 0 || p.r >= p.maxR) {
+        pulses.splice(i, 1);
+        continue;
+      }
+
+      var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      grad.addColorStop(0, 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',0)');
+      grad.addColorStop(0.7, 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',' + (p.alpha * 0.3) + ')');
+      grad.addColorStop(0.9, 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',' + p.alpha + ')');
+      grad.addColorStop(1, 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',0)');
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',' + p.alpha + ')';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+})();
+</script>
+
+</body>
+</html>

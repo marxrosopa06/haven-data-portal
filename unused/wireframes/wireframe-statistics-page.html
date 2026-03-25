@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistics Page — Wireframe Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;500;700&family=Figtree:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0f2f5;
+      font-family: 'Figtree', 'Inter', sans-serif;
+      color: #1a1c2e;
+      min-height: 100vh;
+      padding: 48px 20px 100px;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      max-width: 1100px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: #0b0c1e;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+    }
+    .page-header p {
+      font-size: 13px;
+      color: #7a7f9e;
+    }
+
+    /* ── Option wrapper ── */
+    .option-block {
+      max-width: 1100px;
+      margin: 0 auto 72px;
+    }
+    .option-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #001bfa;
+      color: #fff;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+    .option-canvas {
+      background: #edf0f4;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    /* ── Shared card ── */
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    /* ── Dash header row ── */
+    .dash-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .dash-title {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 500;
+      font-size: 28px;
+      color: #0b0c1e;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+    }
+    .dash-subtitle {
+      font-size: 12px;
+      color: #9ea4c1;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 9px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 8px 16px;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: #001bfa;
+      color: #fff;
+    }
+    .btn-ghost {
+      background: #fff;
+      color: #4b5070;
+      border: 1.5px solid #dde1f0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .btn-sm {
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    /* ── Pills ── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+    .pill-blue   { background: #e8ecff; color: #001bfa; }
+    .pill-teal   { background: #e0faf4; color: #0da87e; }
+    .pill-purple { background: #ede8ff; color: #5a4fcf; }
+    .pill-gray   { background: #eef0f5; color: #7a7f9e; }
+    .pill-navy   { background: #131333; color: #9ea4c1; font-size: 10.5px; }
+
+    /* ── KPI card ── */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      background: #131333;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #6b6f9e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .kpi-value {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #e8eaf8;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .kpi-change {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .kpi-change.up   { color: #2ff3c1; }
+    .kpi-change.down { color: #f13560; }
+
+    /* ── Separator ── */
+    .sep {
+      height: 1px;
+      background: #edf0f6;
+      margin: 20px 0;
+    }
+
+    /* ── Muted text ── */
+    .muted { color: #9ea4c1; }
+    .muted-sm { color: #9ea4c1; font-size: 11px; }
+
+    /* ══════════════════════════════════════
+       OPTION 1 — CHAT INTERFACE
+    ══════════════════════════════════════ */
+
+    .chat-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 8px;
+    }
+
+    /* User bubble */
+    .chat-msg-user {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .chat-bubble-user {
+      background: #e8ecff;
+      border-radius: 16px 16px 4px 16px;
+      padding: 12px 16px;
+      max-width: 68%;
+      font-size: 13.5px;
+      color: #1a1c2e;
+      line-height: 1.5;
+    }
+
+    /* Claude response card */
+    .chat-msg-claude {
+      display: flex;
+      justify-content: flex-start;
+    }
+    .chat-card-claude {
+      background: #fff;
+      border-radius: 4px 16px 16px 16px;
+      border-left: 3px solid #807cff;
+      padding: 18px 20px;
+      max-width: 82%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .claude-avatar {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .claude-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #807cff 0%, #2ff3c1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .claude-dot span {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .claude-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4b5070;
+    }
+    .claude-response-title {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: #0b0c1e;
+      margin-bottom: 8px;
+    }
+    .claude-response-text {
+      font-size: 13px;
+      color: #4b5070;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .claude-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .claude-sources {
+      font-size: 10.5px;
+      color: #b0b5d0;
+    }
+    .time-badge {
+      background: #f5f6fc;
+      border: 1px solid #e8eaf0;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #7a7f9e;
+    }
+
+    /* Chat input area */
+    .chat-input-area {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-top: 20px;
+    }
+    .query-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .query-pill {
+      background: #f5f6fc;
+      border: 1px solid #e4e7f2;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      color: #5a6080;
+      cursor: pointer;
+    }
+    .chat-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chat-input-bar {
+      flex: 1;
+      background: #131333;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      color: #6b6f9e;
+      display: flex;
+      align-items: center;
+    }
+    .send-btn {
+      background: #001bfa;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .history-btn {
+      background: #fff;
+      border: 1.5px solid #dde1f0;
+      color: #4b5070;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ══════════════════════════════════════
+       OPTION 2 — NOTEBOOK STYLE
+    ══════════════════════════════════════ */
+
+    .notebook-layout {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px;
+      align-items: start;
+    }
+    .notebook-cells {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .nb-cell {
+      background: #fff;
+      border-radius: 14px;
+      padding: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+    .nb-cell-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-bottom: 1px solid #f0f2f8;
+    }
+    .nb-cell-num {
+      background: #f0f2f8;
+      color: #9ea4c1;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: 'Inter', monospace;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.3px;
+    }
+    .nb-cell-type {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ea4c1;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .nb-cell-query {
+      border-left: 3px solid #807cff;
+    }
+    .nb-cell-result {
+      border-left: 3px solid #2ff3c1;
+    }
+    .nb-cell-empty {
+      border-left: 3px solid #dde1f0;
+    }
+    .nb-cell-body {
+      padding: 16px 18px;
+    }
+    .nb-textarea {
+      width: 100%;
+      background: #f8f9fd;
+      border: 1px solid #edf0f6;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: 'Inter', monospace;
+      font-size: 13px;
+      color: #1a1c2e;
+      resize: none;
+      line-height: 1.5;
+    }
+    .nb-run-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .nb-result-title {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: #0b0c1e;
+      margin-bottom: 8px;
+    }
+    .nb-result-text {
+      font-size: 13px;
+      color: #4b5070;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    /* Mini sparkline for notebook */
+    .mini-chart-container {
+      background: #f8f9fd;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .mini-chart-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ea4c1;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 52px;
+    }
+    .mini-bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      background: #001bfa;
+      opacity: 0.18;
+      transition: opacity 0.15s;
+    }
+    .mini-bar.active {
+      opacity: 1;
+      background: #001bfa;
+    }
+    .mini-bar.highlight {
+      opacity: 0.7;
+      background: #2ff3c1;
+    }
+    .mini-x-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .mini-x-label {
+      font-size: 9.5px;
+      color: #b0b5d0;
+      font-family: 'Inter', monospace;
+    }
+    /* Add cell button */
+    .add-cell-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .add-cell-line {
+      flex: 1;
+      height: 1px;
+      background: #e4e7f2;
+    }
+    .add-cell-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid #dde1f0;
+      color: #9ea4c1;
+      font-size: 16px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      flex-shrink: 0;
+    }
+    /* Query history sidebar */
+    .history-sidebar {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .history-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0b0c1e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    .history-item {
+      padding: 10px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: background 0.12s;
+    }
+    .history-item:hover { background: #f5f6fc; }
+    .history-item.active { background: #e8ecff; }
+    .history-item-text {
+      font-size: 12px;
+      color: #2a2d50;
+      line-height: 1.4;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    .history-item-meta {
+      font-size: 10px;
+      color: #b0b5d0;
+    }
+    .history-sep {
+      height: 1px;
+      background: #f0f2f8;
+      margin: 10px 0;
+    }
+
+    /* ══════════════════════════════════════
+       OPTION 3 — DASHBOARD RESULTS
+    ══════════════════════════════════════ */
+
+    .query-bar-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      margin-bottom: 18px;
+    }
+    .query-bar-inner {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+    .query-text-input {
+      flex: 1;
+      background: #f8f9fd;
+      border: 1.5px solid #e4e7f2;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+      color: #1a1c2e;
+    }
+    .analyse-btn {
+      background: #001bfa;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 24px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .query-examples {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .query-example-pill {
+      background: #f5f6fc;
+      border: 1px solid #e4e7f2;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: #5a6080;
+      cursor: pointer;
+    }
+    /* Hero card */
+    .hero-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #001bfa 0%, #807cff 50%, #2ff3c1 100%);
+    }
+    .hero-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #9ea4c1;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+    .hero-insight {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #0b0c1e;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .hero-insight .hero-accent {
+      color: #001bfa;
+    }
+    .hero-support {
+      font-size: 14px;
+      color: #6b7080;
+      line-height: 1.6;
+      max-width: 640px;
+    }
+    /* Evidence section */
+    .evidence-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      margin-bottom: 14px;
+    }
+    .evidence-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .evidence-chart-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9ea4c1;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+    /* Grouped bar chart mock */
+    .grouped-bars {
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+      height: 80px;
+    }
+    .bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .bar-pair {
+      display: flex;
+      gap: 3px;
+      align-items: flex-end;
+      width: 100%;
+      justify-content: center;
+    }
+    .g-bar {
+      width: 16px;
+      border-radius: 4px 4px 0 0;
+    }
+    .g-bar-cur { background: #001bfa; }
+    .g-bar-prev { background: #e0e4f5; }
+    .bar-group-label {
+      font-size: 9.5px;
+      color: #9ea4c1;
+      font-family: 'Inter', monospace;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .evidence-text-block {
+      border-left: 2px solid #edf0f6;
+      padding-left: 18px;
+    }
+    .evidence-text-title {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: #0b0c1e;
+      margin-bottom: 8px;
+    }
+    .evidence-text-body {
+      font-size: 12.5px;
+      color: #5a6080;
+      line-height: 1.6;
+    }
+    .evidence-text-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f2f8;
+    }
+    .evidence-stat-val {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #001bfa;
+    }
+    .evidence-stat-label {
+      font-size: 12px;
+      color: #9ea4c1;
+    }
+    /* Metadata footer */
+    .meta-footer {
+      padding: 10px 4px;
+      font-size: 11px;
+      color: #b0b5d0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .meta-dot { color: #dde1f0; }
+
+    /* Legend row */
+    .legend-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: #9ea4c1;
+    }
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    /* Bento card section header */
+    .bento-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .bento-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0b0c1e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page header -->
+  <div class="page-header">
+    <h1>Statistics Page — Wireframe Options</h1>
+    <p>Three layout explorations for the redesigned Claude Analyser interface</p>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       OPTION 1: CHAT INTERFACE
+  ══════════════════════════════════════════════════ -->
+  <div class="option-block">
+    <div class="option-badge">Option 1: Chat Interface</div>
+    <div class="option-canvas">
+
+      <!-- Dash header -->
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Claude Analyser</div>
+          <div class="dash-subtitle">AI-powered statistical insights</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="history-btn">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            History
+          </button>
+          <button class="btn btn-primary btn-sm">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Query
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat messages -->
+      <div class="chat-messages">
+
+        <!-- User message -->
+        <div class="chat-msg-user">
+          <div class="chat-bubble-user">
+            Which promotional campaign delivered the highest GGR uplift in the last 6 weeks on stake.com, and what was the cost per GGR dollar?
+          </div>
+        </div>
+
+        <!-- Claude response -->
+        <div class="chat-msg-claude">
+          <div class="chat-card-claude">
+            <div class="claude-avatar">
+              <div class="claude-dot"><span>C</span></div>
+              <span class="claude-name">Claude Analyser</span>
+              <span class="pill pill-purple" style="font-size:10px;padding:2px 8px;">v2.1</span>
+            </div>
+            <div class="claude-response-title">Weekly Race drove the strongest GGR performance</div>
+            <div class="claude-response-text">
+              Across the 6-week window (W6–W11), the <strong>Weekly Race</strong> promotion delivered a <strong>+22.4% GGR uplift</strong> compared to non-promotional periods. Originals Boost ranked second at +11.8%, while Live Cashback showed minimal lift (+3.2%). Weekly Race also had the lowest cost-per-GGR dollar at <strong>$0.18</strong>, making it the most efficient promotion in the period.
+            </div>
+            <!-- KPI row -->
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <div class="kpi-label">Best Uplift</div>
+                <div class="kpi-value" style="font-size:18px;">+22.4%</div>
+                <div class="kpi-change up">↑ Weekly Race</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Cost / GGR $</div>
+                <div class="kpi-value" style="font-size:18px;">$0.18</div>
+                <div class="kpi-change up">↓ from $0.24</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Promos Analysed</div>
+                <div class="kpi-value" style="font-size:18px;">3</div>
+                <div class="kpi-change" style="color:#6b6f9e;">W6 – W11</div>
+              </div>
+            </div>
+            <!-- Footer -->
+            <div class="claude-footer">
+              <span class="claude-sources">Sources: casino_daily_aggregation · promotions</span>
+              <span class="time-badge">⏱ 14.2s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Second user message -->
+        <div class="chat-msg-user">
+          <div class="chat-bubble-user">
+            Break down Weekly Race GGR uplift by game type.
+          </div>
+        </div>
+
+        <!-- Second Claude response (shorter) -->
+        <div class="chat-msg-claude">
+          <div class="chat-card-claude">
+            <div class="claude-avatar">
+              <div class="claude-dot"><span>C</span></div>
+              <span class="claude-name">Claude Analyser</span>
+            </div>
+            <div class="claude-response-title">Slots drove 68% of Weekly Race uplift</div>
+            <div class="claude-response-text">
+              Slot games accounted for the majority of uplift (+30.1%), followed by Live Casino (+18.6%) and Originals (+9.4%). Table games showed no statistically significant change during the promotion window.
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="pill pill-blue">Slots +30.1%</span>
+              <span class="pill pill-teal">Live Casino +18.6%</span>
+              <span class="pill pill-purple">Originals +9.4%</span>
+              <span class="pill pill-gray">Table Games ~0%</span>
+            </div>
+            <div class="claude-footer" style="margin-top:12px;">
+              <span class="claude-sources">Sources: casino_daily_aggregation · game-kurator_game</span>
+              <span class="time-badge">⏱ 8.7s</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /chat-messages -->
+
+      <!-- Input area -->
+      <div class="chat-input-area">
+        <div class="query-pills-row">
+          <div class="query-pill">Top GGR games this month</div>
+          <div class="query-pill">Active users by market W11</div>
+          <div class="query-pill">NGR trend last 12 months</div>
+          <div class="query-pill">Best performing streamer by wagered</div>
+        </div>
+        <div class="chat-input-row">
+          <div class="chat-input-bar">Ask a question about casino data…</div>
+          <button class="send-btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /option-canvas -->
+  </div><!-- /option-block -->
+
+
+  <!-- ══════════════════════════════════════════════════
+       OPTION 2: NOTEBOOK STYLE
+  ══════════════════════════════════════════════════ -->
+  <div class="option-block">
+    <div class="option-badge">Option 2: Notebook Style</div>
+    <div class="option-canvas">
+
+      <!-- Dash header -->
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Claude Analyser</div>
+          <div class="dash-subtitle">AI-powered statistical insights</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="history-btn">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            History
+          </button>
+          <button class="btn btn-primary btn-sm">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Query
+          </button>
+        </div>
+      </div>
+
+      <div class="notebook-layout">
+        <!-- Notebook cells -->
+        <div class="notebook-cells">
+
+          <!-- Cell 1: Query -->
+          <div class="nb-cell nb-cell-query">
+            <div class="nb-cell-header">
+              <span class="nb-cell-num">[1]</span>
+              <span class="nb-cell-type">Query</span>
+              <span class="pill pill-purple" style="font-size:10px;padding:2px 8px;margin-left:auto;">stake.com · W6–W11</span>
+            </div>
+            <div class="nb-cell-body">
+              <textarea class="nb-textarea" rows="2" readonly>Which promotional campaign delivered the highest GGR uplift in the last 6 weeks on stake.com, and what was the cost per GGR dollar?</textarea>
+              <div class="nb-run-row">
+                <button class="btn btn-primary btn-sm">▶ Run</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add cell row -->
+          <div class="add-cell-row">
+            <div class="add-cell-line"></div>
+            <div class="add-cell-btn">+</div>
+            <div class="add-cell-line"></div>
+          </div>
+
+          <!-- Cell 2: Result -->
+          <div class="nb-cell nb-cell-result">
+            <div class="nb-cell-header">
+              <span class="nb-cell-num">[2]</span>
+              <span class="nb-cell-type">Result</span>
+              <span style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+                <span class="time-badge">⏱ 14.2s</span>
+                <span class="pill pill-teal" style="font-size:10px;padding:2px 8px;">Complete</span>
+              </span>
+            </div>
+            <div class="nb-cell-body">
+              <div class="nb-result-title">Weekly Race drove the strongest GGR performance</div>
+              <div class="nb-result-text">
+                Across the 6-week window (W6–W11), the <strong>Weekly Race</strong> promotion delivered a <strong>+22.4% GGR uplift</strong> compared to non-promotional periods. Originals Boost ranked second at +11.8%. Weekly Race also had the lowest cost-per-GGR dollar at <strong>$0.18</strong>.
+              </div>
+              <!-- KPI row -->
+              <div class="kpi-row">
+                <div class="kpi-card">
+                  <div class="kpi-label">Best Uplift</div>
+                  <div class="kpi-value" style="font-size:18px;">+22.4%</div>
+                  <div class="kpi-change up">↑ Weekly Race</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Cost / GGR $</div>
+                  <div class="kpi-value" style="font-size:18px;">$0.18</div>
+                  <div class="kpi-change up">↓ from $0.24</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Promos Analysed</div>
+                  <div class="kpi-value" style="font-size:18px;">3</div>
+                  <div class="kpi-change" style="color:#6b6f9e;">W6 – W11</div>
+                </div>
+              </div>
+              <!-- Mini trend chart -->
+              <div class="mini-chart-container">
+                <div class="mini-chart-label">Weekly GGR Uplift — Promotional vs Baseline</div>
+                <div class="mini-bars">
+                  <div class="mini-bar" style="height:38%;"></div>
+                  <div class="mini-bar" style="height:52%;"></div>
+                  <div class="mini-bar highlight" style="height:100%;"></div>
+                  <div class="mini-bar active" style="height:84%;"></div>
+                  <div class="mini-bar active" style="height:92%;"></div>
+                  <div class="mini-bar active" style="height:76%;"></div>
+                </div>
+                <div class="mini-x-labels">
+                  <span class="mini-x-label">W6</span>
+                  <span class="mini-x-label">W7</span>
+                  <span class="mini-x-label">W8</span>
+                  <span class="mini-x-label">W9</span>
+                  <span class="mini-x-label">W10</span>
+                  <span class="mini-x-label">W11</span>
+                </div>
+                <div class="legend-row">
+                  <div class="legend-item"><div class="legend-dot" style="background:#001bfa;"></div> Weekly Race active</div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#2ff3c1;"></div> Peak week</div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#e0e4f5;"></div> Baseline</div>
+                </div>
+              </div>
+              <div class="muted-sm" style="margin-top:10px;">Sources: casino_daily_aggregation · promotions</div>
+            </div>
+          </div>
+
+          <!-- Add cell row -->
+          <div class="add-cell-row">
+            <div class="add-cell-line"></div>
+            <div class="add-cell-btn">+</div>
+            <div class="add-cell-line"></div>
+          </div>
+
+          <!-- Cell 3: Empty query -->
+          <div class="nb-cell nb-cell-empty">
+            <div class="nb-cell-header">
+              <span class="nb-cell-num">[3]</span>
+              <span class="nb-cell-type">Query</span>
+            </div>
+            <div class="nb-cell-body">
+              <textarea class="nb-textarea" rows="2" placeholder="Ask a follow-up or start a new query…"></textarea>
+              <div class="nb-run-row" style="gap:8px;">
+                <div style="display:flex;gap:7px;flex:1;flex-wrap:wrap;">
+                  <div class="query-pill">Break down by game type</div>
+                  <div class="query-pill">Compare to last quarter</div>
+                  <div class="query-pill">Show NGR impact</div>
+                </div>
+                <button class="btn btn-primary btn-sm" style="opacity:0.4;">▶ Run</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add cell row -->
+          <div class="add-cell-row">
+            <div class="add-cell-line"></div>
+            <div class="add-cell-btn">+</div>
+            <div class="add-cell-line"></div>
+          </div>
+
+        </div><!-- /notebook-cells -->
+
+        <!-- Query history sidebar -->
+        <div class="history-sidebar">
+          <div class="history-title">Query History</div>
+
+          <div class="history-item active">
+            <div class="history-item-text">GGR uplift by promo campaign W6–W11</div>
+            <div class="history-item-meta">Today · 14.2s</div>
+          </div>
+
+          <div class="history-item">
+            <div class="history-item-text">Top 10 games by wagered amount this month</div>
+            <div class="history-item-meta">Today · 9.1s</div>
+          </div>
+
+          <div class="history-sep"></div>
+
+          <div class="history-item">
+            <div class="history-item-text">Active users stake.com vs stake.us Mar 2026</div>
+            <div class="history-item-meta">Yesterday · 11.4s</div>
+          </div>
+
+          <div class="history-item">
+            <div class="history-item-text">NGR trend — last 12 months</div>
+            <div class="history-item-meta">Yesterday · 7.8s</div>
+          </div>
+
+          <div class="history-sep"></div>
+
+          <div class="history-item">
+            <div class="history-item-text">Streamer GGR contribution by market</div>
+            <div class="history-item-meta">20 Mar · 18.3s</div>
+          </div>
+
+          <div class="history-item">
+            <div class="history-item-text">Bet count by integration type Feb 2026</div>
+            <div class="history-item-meta">19 Mar · 6.2s</div>
+          </div>
+
+          <div class="history-sep"></div>
+
+          <div class="history-item">
+            <div class="history-item-text">Live Cashback ROI analysis Q1 2026</div>
+            <div class="history-item-meta">18 Mar · 22.7s</div>
+          </div>
+
+          <div style="margin-top:14px;text-align:center;">
+            <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;">View all history</button>
+          </div>
+        </div>
+
+      </div><!-- /notebook-layout -->
+    </div><!-- /option-canvas -->
+  </div><!-- /option-block -->
+
+
+  <!-- ══════════════════════════════════════════════════
+       OPTION 3: DASHBOARD RESULTS
+  ══════════════════════════════════════════════════ -->
+  <div class="option-block">
+    <div class="option-badge">Option 3: Dashboard Results</div>
+    <div class="option-canvas">
+
+      <!-- Dash header -->
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Claude Analyser</div>
+          <div class="dash-subtitle">AI-powered statistical insights</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="history-btn">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            History
+          </button>
+          <button class="btn btn-primary btn-sm">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Query
+          </button>
+        </div>
+      </div>
+
+      <!-- Query bar card -->
+      <div class="query-bar-card">
+        <div class="query-bar-inner">
+          <input class="query-text-input" type="text" value="Which promotional campaign delivered the highest GGR uplift in the last 6 weeks on stake.com?" readonly />
+          <button class="analyse-btn">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Analyse
+          </button>
+        </div>
+        <div class="query-examples">
+          <div class="query-example-pill">Top GGR games this month</div>
+          <div class="query-example-pill">NGR trend last 12 months</div>
+          <div class="query-example-pill">Active users by market W11</div>
+          <div class="query-example-pill">Best streamer by total wagered</div>
+          <div class="query-example-pill">Originals vs Live Casino GGR split</div>
+        </div>
+      </div>
+
+      <!-- Hero insight card -->
+      <div class="hero-card">
+        <div class="hero-label">Key Finding</div>
+        <div class="hero-insight">Weekly Race delivered <span class="hero-accent">+22.4% GGR uplift</span> — the strongest promo performance in W6–W11</div>
+        <div class="hero-support">
+          Among the three promotional campaigns active on stake.com between W6 and W11, Weekly Race produced the highest gross gaming revenue uplift at +22.4% relative to the baseline. It also achieved the lowest cost-per-GGR dollar ($0.18), outperforming Originals Boost ($0.31) and Live Cashback ($0.44) on efficiency.
+        </div>
+      </div>
+
+      <!-- 3 KPI cards -->
+      <div class="kpi-row" style="margin-bottom:14px;">
+        <div class="kpi-card" style="padding:20px 22px;">
+          <div class="kpi-label">Best Uplift</div>
+          <div class="kpi-value">+22.4%</div>
+          <div class="kpi-change up" style="font-size:12px;">↑ Weekly Race · W8 peak</div>
+        </div>
+        <div class="kpi-card" style="padding:20px 22px;">
+          <div class="kpi-label">Cost / GGR Dollar</div>
+          <div class="kpi-value">$0.18</div>
+          <div class="kpi-change up" style="font-size:12px;">↓ from $0.24 prior period</div>
+        </div>
+        <div class="kpi-card" style="padding:20px 22px;">
+          <div class="kpi-label">Promos Analysed</div>
+          <div class="kpi-value">3</div>
+          <div class="kpi-change" style="color:#6b6f9e;font-size:12px;">Across W6 – W11</div>
+        </div>
+      </div>
+
+      <!-- Supporting evidence bento card -->
+      <div class="evidence-card">
+        <div class="bento-section-header">
+          <div class="bento-section-title">Supporting Evidence</div>
+          <span class="pill pill-gray">GGR Uplift by Promo · W6–W11</span>
+        </div>
+        <div class="evidence-inner">
+          <!-- Chart side -->
+          <div>
+            <div class="evidence-chart-label">GGR Uplift by Campaign (vs Baseline)</div>
+            <div class="grouped-bars">
+              <!-- Weekly Race -->
+              <div class="bar-group">
+                <div class="bar-pair">
+                  <div class="g-bar g-bar-cur" style="height:80px;"></div>
+                  <div class="g-bar g-bar-prev" style="height:44px;"></div>
+                </div>
+                <div class="bar-group-label">Weekly Race</div>
+              </div>
+              <!-- Originals Boost -->
+              <div class="bar-group">
+                <div class="bar-pair">
+                  <div class="g-bar g-bar-cur" style="height:42px;opacity:0.7;"></div>
+                  <div class="g-bar g-bar-prev" style="height:34px;"></div>
+                </div>
+                <div class="bar-group-label">Originals Boost</div>
+              </div>
+              <!-- Live Cashback -->
+              <div class="bar-group">
+                <div class="bar-pair">
+                  <div class="g-bar g-bar-cur" style="height:14px;opacity:0.45;"></div>
+                  <div class="g-bar g-bar-prev" style="height:28px;"></div>
+                </div>
+                <div class="bar-group-label">Live Cashback</div>
+              </div>
+            </div>
+            <div class="legend-row" style="margin-top:8px;">
+              <div class="legend-item"><div class="legend-dot" style="background:#001bfa;"></div> Current period</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#e0e4f5;"></div> Prior period</div>
+            </div>
+          </div>
+          <!-- Text side -->
+          <div class="evidence-text-block">
+            <div class="evidence-text-title">Breakdown</div>
+            <div class="evidence-text-body">
+              Weekly Race ran across W7–W11 and targeted high-frequency slot players. The promotion's structure — a cumulative leaderboard with cashback rewards — incentivised longer sessions and higher bet volume.<br><br>
+              Originals Boost showed moderate uplift (+11.8%) but higher cost per GGR dollar due to the direct multiplier payout structure. Live Cashback had negligible net uplift after accounting for cashback disbursements.
+            </div>
+            <div class="evidence-text-stat">
+              <div class="evidence-stat-val">$842K</div>
+              <div class="evidence-stat-label">Incremental GGR attributed to Weekly Race</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metadata footer -->
+      <div class="meta-footer">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Analysed casino_daily_aggregation · promotions
+        <span class="meta-dot">·</span>
+        14.2s
+        <span class="meta-dot">·</span>
+        2h ago
+        <span class="meta-dot">·</span>
+        stake.com · W6–W11 2026
+      </div>
+
+    </div><!-- /option-canvas -->
+  </div><!-- /option-block -->
+
+</body>
+</html>

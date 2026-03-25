@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banner Layout Wireframes — Casino Data Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:48px 24px;background:#f0f2f5;font-family:'Work Sans',sans-serif;box-sizing:border-box;">
+
+<div style="max-width:1200px;margin:0 auto;">
+
+  <!-- Page Title -->
+  <div style="margin-bottom:40px;">
+    <h1 style="font-family:'Raleway',sans-serif;font-size:28px;font-weight:700;color:#131333;margin:0 0 6px 0;">Banner Layout Exploration</h1>
+    <p style="font-family:'Work Sans',sans-serif;font-size:14px;color:#6b7280;margin:0;">6 layout variations — floating sidebar + decorative banner strip</p>
+  </div>
+
+  <!-- ==================== VARIATION 1: GEOMETRIC BANNER ==================== -->
+  <div style="margin-bottom:32px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <span style="background:#001bfa;color:white;font-family:'Raleway',sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;">01</span>
+      <span style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:600;color:#131333;">Geometric Banner</span>
+      <span style="font-size:12px;color:#9ca3af;font-family:'Work Sans',sans-serif;">Bold shapes in brand colors · sidebar overlaps banner edge</span>
+    </div>
+
+    <div style="background:#edf0f4;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);height:800px;position:relative;">
+
+      <!-- Geometric Banner 120px -->
+      <div style="position:absolute;top:0;left:0;right:0;height:120px;background:#131333;overflow:hidden;z-index:1;">
+        <!-- Blue large circle -->
+        <div style="position:absolute;top:-40px;left:180px;width:160px;height:160px;border-radius:50%;background:#001bfa;opacity:0.9;"></div>
+        <!-- Teal triangle (via clip-path) -->
+        <div style="position:absolute;top:0;right:320px;width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-bottom:120px solid #2ff3c1;opacity:0.7;"></div>
+        <!-- Purple stripe -->
+        <div style="position:absolute;top:20px;right:160px;width:200px;height:18px;background:#807cff;transform:rotate(-8deg);opacity:0.8;border-radius:3px;"></div>
+        <!-- Blue stripe -->
+        <div style="position:absolute;top:50px;right:100px;width:140px;height:10px;background:#001bfa;transform:rotate(-8deg);opacity:0.6;border-radius:3px;"></div>
+        <!-- Small teal circle -->
+        <div style="position:absolute;bottom:-20px;right:60px;width:80px;height:80px;border-radius:50%;background:#2ff3c1;opacity:0.5;"></div>
+        <!-- White small circle -->
+        <div style="position:absolute;top:24px;right:440px;width:32px;height:32px;border-radius:50%;background:white;opacity:0.15;"></div>
+        <!-- Large purple circle outline -->
+        <div style="position:absolute;top:-60px;right:0px;width:200px;height:200px;border-radius:50%;border:3px solid #807cff;opacity:0.4;"></div>
+        <!-- Diagonal stripe pattern on right -->
+        <div style="position:absolute;top:0;right:0;width:280px;height:120px;background:repeating-linear-gradient(45deg,transparent,transparent 12px,rgba(0,27,250,0.12) 12px,rgba(0,27,250,0.12) 14px);"></div>
+        <!-- Coral accent dot -->
+        <div style="position:absolute;top:30px;left:500px;width:12px;height:12px;border-radius:50%;background:#FF6B6B;opacity:0.8;"></div>
+      </div>
+
+      <!-- Floating Sidebar -->
+      <div style="position:absolute;top:72px;left:20px;width:200px;background:white;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.14);z-index:10;padding:20px 0;box-sizing:border-box;">
+        <!-- Logo area -->
+        <div style="padding:0 20px 16px 20px;border-bottom:1px solid #f1f3f8;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:28px;height:28px;background:#001bfa;border-radius:7px;display:flex;align-items:center;justify-content:center;">
+              <div style="width:14px;height:14px;background:white;border-radius:3px;"></div>
+            </div>
+            <div>
+              <div style="font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;color:#131333;line-height:1;">EasyGo</div>
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;color:#807cff;font-weight:600;line-height:1.4;">Data Portal</div>
+            </div>
+          </div>
+        </div>
+        <!-- Nav -->
+        <div style="padding:12px 12px 0 12px;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;padding:0 8px;margin-bottom:6px;">SECTIONS</div>
+          <!-- Active: Analytics -->
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#edf1ff;border-radius:10px;margin-bottom:2px;border-left:3px solid #001bfa;">
+            <div style="width:14px;height:14px;background:#001bfa;border-radius:3px;opacity:0.8;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#001bfa;">Analytics</span>
+            <div style="width:6px;height:6px;background:#2ff3c1;border-radius:50%;margin-left:auto;"></div>
+          </div>
+          <!-- Data -->
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Data</span>
+            <span style="margin-left:auto;background:#e0e7ff;color:#001bfa;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;font-family:'Work Sans',sans-serif;">3</span>
+          </div>
+          <!-- Statistics -->
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Statistics</span>
+          </div>
+          <!-- Promotions -->
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Promotions</span>
+          </div>
+          <!-- Streamers -->
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Streamers</span>
+          </div>
+        </div>
+        <!-- Market Dropdown -->
+        <div style="margin-top:160px;padding:12px 14px 0 14px;border-top:1px solid #f1f3f8;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;margin-bottom:6px;">ACTIVE MARKET</div>
+          <div style="background:#f8f9ff;border:1px solid #e0e7ff;border-radius:8px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#131333;">stake.com</span>
+            <span style="color:#001bfa;font-size:10px;">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div style="position:absolute;top:0;left:240px;right:20px;bottom:0;padding-top:10px;">
+        <!-- Greeting overlapping banner bottom -->
+        <div style="padding-top:80px;">
+          <div style="font-family:'Raleway',sans-serif;font-size:26px;font-weight:700;color:white;text-shadow:0 2px 8px rgba(0,0,0,0.3);">Good afternoon</div>
+          <div style="font-family:'Work Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.7);margin-top:2px;">Monday, 23 March 2026 · Week 12</div>
+        </div>
+        <!-- Insight Ticker -->
+        <div style="background:white;border-radius:10px;padding:10px 14px;margin-top:20px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="width:8px;height:8px;background:#2ff3c1;border-radius:50%;flex-shrink:0;"></div>
+          <span style="font-family:'Work Sans',sans-serif;font-size:12px;color:#6b7280;">GGR up </span><span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#131333;">+12.4%</span><span style="font-family:'Work Sans',sans-serif;font-size:12px;color:#6b7280;"> vs last week · Slots leading with </span><span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#001bfa;">$2.1M GGR</span>
+        </div>
+        <!-- KPI Cards -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:14px;">
+          <!-- GGR -->
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #001bfa;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL GGR</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$4.27M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +8.3%</div>
+          </div>
+          <!-- Wagered -->
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #807cff;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL WAGERED</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$182.4M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +5.1%</div>
+          </div>
+          <!-- Bet Count -->
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #2ff3c1;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL BET COUNT</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">24.8M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#FF6B6B;font-weight:600;margin-top:4px;">↓ -1.2%</div>
+          </div>
+          <!-- Active Users -->
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #FF6B6B;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">ACTIVE USERS</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">312,450</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +3.7%</div>
+          </div>
+        </div>
+        <!-- Company Goals Section -->
+        <div style="background:white;border-radius:12px;padding:16px;margin-top:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div>
+              <div style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:700;color:#131333;">Company Goals</div>
+              <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#9ca3af;margin-top:1px;">6-week + 12-month rolling view</div>
+            </div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#001bfa;cursor:pointer;">View all →</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <!-- Chart placeholder 1 -->
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;">
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">GGR vs Target</div>
+              <div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+                <span style="font-size:10px;color:#9ca3af;font-family:'Work Sans',sans-serif;">Chart placeholder</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +8.3%</span>
+                <span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span>
+                <span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +12.1%</span>
+              </div>
+            </div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;">
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Active Users</div>
+              <div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+                <span style="font-size:10px;color:#9ca3af;font-family:'Work Sans',sans-serif;">Chart placeholder</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <span style="font-size:9px;color:#2ff3c1;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +3.7%</span>
+                <span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span>
+                <span style="font-size:9px;color:#FF6B6B;font-family:'Work Sans',sans-serif;font-weight:600;">YoY -2.1%</span>
+              </div>
+            </div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;">
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Total Wagered</div>
+              <div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+                <span style="font-size:10px;color:#9ca3af;font-family:'Work Sans',sans-serif;">Chart placeholder</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +5.1%</span>
+                <span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span>
+                <span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +9.4%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end variation 1 -->
+
+
+  <!-- ==================== VARIATION 2: GRADIENT MESH BANNER ==================== -->
+  <div style="margin-bottom:32px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <span style="background:#001bfa;color:white;font-family:'Raleway',sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;">02</span>
+      <span style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:600;color:#131333;">Gradient Mesh Banner</span>
+      <span style="font-size:12px;color:#9ca3af;font-family:'Work Sans',sans-serif;">Flowing diagonal gradient · KPIs partially overlap banner</span>
+    </div>
+
+    <div style="background:#edf0f4;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);height:800px;position:relative;">
+
+      <!-- Gradient Mesh Banner 100px -->
+      <div style="position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(135deg, #001bfa 0%, #4040ff 25%, #807cff 50%, #5ffade 80%, #2ff3c1 100%);z-index:1;overflow:hidden;">
+        <!-- Mesh noise layer -->
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%, rgba(128,124,255,0.6) 0%, transparent 60%), radial-gradient(ellipse at 75% 20%, rgba(47,243,193,0.5) 0%, transparent 50%), radial-gradient(ellipse at 90% 90%, rgba(0,27,250,0.7) 0%, transparent 40%);"></div>
+        <!-- Subtle grid overlay -->
+        <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);background-size:20px 20px;"></div>
+        <!-- Light streak -->
+        <div style="position:absolute;top:-20px;left:30%;width:300px;height:160px;background:rgba(255,255,255,0.08);transform:rotate(15deg);"></div>
+      </div>
+
+      <!-- Floating Sidebar -->
+      <div style="position:absolute;top:16px;left:16px;width:200px;background:white;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.14);z-index:10;padding:20px 0;box-sizing:border-box;">
+        <div style="padding:0 20px 16px 20px;border-bottom:1px solid #f1f3f8;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:28px;height:28px;background:#001bfa;border-radius:7px;display:flex;align-items:center;justify-content:center;">
+              <div style="width:14px;height:14px;background:white;border-radius:3px;"></div>
+            </div>
+            <div>
+              <div style="font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;color:#131333;line-height:1;">EasyGo</div>
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;color:#807cff;font-weight:600;line-height:1.4;">Data Portal</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 12px 0 12px;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;padding:0 8px;margin-bottom:6px;">SECTIONS</div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#edf1ff;border-radius:10px;margin-bottom:2px;border-left:3px solid #001bfa;">
+            <div style="width:14px;height:14px;background:#001bfa;border-radius:3px;opacity:0.8;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#001bfa;">Analytics</span>
+            <div style="width:6px;height:6px;background:#2ff3c1;border-radius:50%;margin-left:auto;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Data</span>
+            <span style="margin-left:auto;background:#e0e7ff;color:#001bfa;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;font-family:'Work Sans',sans-serif;">3</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Statistics</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Promotions</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Streamers</span>
+          </div>
+        </div>
+        <div style="margin-top:160px;padding:12px 14px 0 14px;border-top:1px solid #f1f3f8;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;margin-bottom:6px;">ACTIVE MARKET</div>
+          <div style="background:#f8f9ff;border:1px solid #e0e7ff;border-radius:8px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#131333;">stake.com</span>
+            <span style="color:#001bfa;font-size:10px;">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div style="position:absolute;top:0;left:232px;right:20px;bottom:0;">
+        <!-- Greeting in banner -->
+        <div style="padding-top:22px;">
+          <div style="font-family:'Raleway',sans-serif;font-size:24px;font-weight:700;color:white;text-shadow:0 2px 10px rgba(0,0,0,0.2);">Good afternoon</div>
+          <div style="font-family:'Work Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.75);margin-top:2px;">Monday, 23 March 2026</div>
+        </div>
+        <!-- KPI Cards overlapping banner bottom -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:40px;">
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 4px 16px rgba(0,27,250,0.12);border-top:3px solid #001bfa;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL GGR</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$4.27M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +8.3%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 4px 16px rgba(128,124,255,0.12);border-top:3px solid #807cff;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL WAGERED</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$182.4M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +5.1%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 4px 16px rgba(47,243,193,0.1);border-top:3px solid #2ff3c1;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL BET COUNT</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">24.8M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#FF6B6B;font-weight:600;margin-top:4px;">↓ -1.2%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 4px 16px rgba(255,107,107,0.1);border-top:3px solid #FF6B6B;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">ACTIVE USERS</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">312,450</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +3.7%</div>
+          </div>
+        </div>
+        <!-- Insight Ticker -->
+        <div style="background:white;border-radius:10px;padding:10px 14px;margin-top:12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="width:8px;height:8px;background:#2ff3c1;border-radius:50%;flex-shrink:0;"></div>
+          <span style="font-family:'Work Sans',sans-serif;font-size:12px;color:#6b7280;">GGR up </span><span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#131333;">+12.4%</span><span style="font-family:'Work Sans',sans-serif;font-size:12px;color:#6b7280;"> vs last week · Slots leading with </span><span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#001bfa;">$2.1M GGR</span>
+        </div>
+        <!-- Company Goals -->
+        <div style="background:white;border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div>
+              <div style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:700;color:#131333;">Company Goals</div>
+              <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#9ca3af;margin-top:1px;">6-week + 12-month rolling view</div>
+            </div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#001bfa;">View all →</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;">
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">GGR vs Target</div>
+              <div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div>
+              <div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +8.3%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +12.1%</span></div>
+            </div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;">
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Active Users</div>
+              <div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div>
+              <div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#2ff3c1;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +3.7%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#FF6B6B;font-family:'Work Sans',sans-serif;font-weight:600;">YoY -2.1%</span></div>
+            </div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;">
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Total Wagered</div>
+              <div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div>
+              <div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +5.1%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +9.4%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end variation 2 -->
+
+
+  <!-- ==================== VARIATION 3: DARK BANNER ==================== -->
+  <div style="margin-bottom:32px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <span style="background:#001bfa;color:white;font-family:'Raleway',sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;">03</span>
+      <span style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:600;color:#131333;">Dark Banner</span>
+      <span style="font-size:12px;color:#9ca3af;font-family:'Work Sans',sans-serif;">Greeting inside dark navy banner · insight ticker floats in banner</span>
+    </div>
+
+    <div style="background:#edf0f4;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);height:800px;position:relative;">
+
+      <!-- Dark Banner 140px -->
+      <div style="position:absolute;top:0;left:0;right:0;height:140px;background:#131333;z-index:1;overflow:hidden;">
+        <!-- Subtle accent lines -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#001bfa,#807cff,#2ff3c1,transparent);"></div>
+        <!-- Dot grid texture -->
+        <div style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(128,124,255,0.15) 1px, transparent 1px);background-size:24px 24px;"></div>
+        <!-- Small teal accent top-right -->
+        <div style="position:absolute;top:0;right:0;width:200px;height:3px;background:linear-gradient(90deg,transparent,#2ff3c1);"></div>
+        <div style="position:absolute;top:0;right:200px;width:120px;height:3px;background:linear-gradient(90deg,transparent,#807cff);"></div>
+      </div>
+
+      <!-- Floating Sidebar -->
+      <div style="position:absolute;top:20px;left:20px;width:200px;background:white;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.18);z-index:10;padding:20px 0;box-sizing:border-box;">
+        <div style="padding:0 20px 16px 20px;border-bottom:1px solid #f1f3f8;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:28px;height:28px;background:#001bfa;border-radius:7px;display:flex;align-items:center;justify-content:center;">
+              <div style="width:14px;height:14px;background:white;border-radius:3px;"></div>
+            </div>
+            <div>
+              <div style="font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;color:#131333;line-height:1;">EasyGo</div>
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;color:#807cff;font-weight:600;line-height:1.4;">Data Portal</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 12px 0 12px;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;padding:0 8px;margin-bottom:6px;">SECTIONS</div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#edf1ff;border-radius:10px;margin-bottom:2px;border-left:3px solid #001bfa;">
+            <div style="width:14px;height:14px;background:#001bfa;border-radius:3px;opacity:0.8;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#001bfa;">Analytics</span>
+            <div style="width:6px;height:6px;background:#2ff3c1;border-radius:50%;margin-left:auto;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Data</span>
+            <span style="margin-left:auto;background:#e0e7ff;color:#001bfa;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;font-family:'Work Sans',sans-serif;">3</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Statistics</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Promotions</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Streamers</span>
+          </div>
+        </div>
+        <div style="margin-top:160px;padding:12px 14px 0 14px;border-top:1px solid #f1f3f8;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;margin-bottom:6px;">ACTIVE MARKET</div>
+          <div style="background:#f8f9ff;border:1px solid #e0e7ff;border-radius:8px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#131333;">stake.com</span>
+            <span style="color:#001bfa;font-size:10px;">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div style="position:absolute;top:0;left:240px;right:20px;bottom:0;">
+        <!-- Greeting INSIDE dark banner -->
+        <div style="padding-top:28px;padding-right:0px;">
+          <div style="font-family:'Raleway',sans-serif;font-size:28px;font-weight:700;color:white;line-height:1.1;">Good afternoon</div>
+          <div style="font-family:'Work Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.5);margin-top:3px;">Monday, 23 March 2026 · Week 12</div>
+        </div>
+        <!-- Insight ticker floating inside banner on right -->
+        <div style="position:absolute;top:28px;right:0;background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;max-width:320px;">
+          <div style="width:8px;height:8px;background:#2ff3c1;border-radius:50%;flex-shrink:0;"></div>
+          <span style="font-family:'Work Sans',sans-serif;font-size:11px;color:rgba(255,255,255,0.85);">GGR up <strong style="color:white;">+12.4%</strong> vs last week · Slots leading</span>
+        </div>
+        <!-- KPIs below dark banner -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:92px;">
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #001bfa;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL GGR</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$4.27M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +8.3%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #807cff;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL WAGERED</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$182.4M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +5.1%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #2ff3c1;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL BET COUNT</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">24.8M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#FF6B6B;font-weight:600;margin-top:4px;">↓ -1.2%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #FF6B6B;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">ACTIVE USERS</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">312,450</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +3.7%</div>
+          </div>
+        </div>
+        <!-- Company Goals -->
+        <div style="background:white;border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div><div style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:700;color:#131333;">Company Goals</div><div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#9ca3af;margin-top:1px;">6-week + 12-month rolling view</div></div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#001bfa;">View all →</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">GGR vs Target</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +8.3%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +12.1%</span></div></div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Active Users</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#2ff3c1;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +3.7%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#FF6B6B;font-family:'Work Sans',sans-serif;font-weight:600;">YoY -2.1%</span></div></div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Total Wagered</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +5.1%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +9.4%</span></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end variation 3 -->
+
+
+  <!-- ==================== VARIATION 4: THIN ACCENT STRIP ==================== -->
+  <div style="margin-bottom:32px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <span style="background:#001bfa;color:white;font-family:'Raleway',sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;">04</span>
+      <span style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:600;color:#131333;">Thin Accent Strip</span>
+      <span style="font-size:12px;color:#9ca3af;font-family:'Work Sans',sans-serif;">Minimal 6px gradient strip · maximum content real estate</span>
+    </div>
+
+    <div style="background:#edf0f4;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);height:800px;position:relative;">
+
+      <!-- 6px accent strip -->
+      <div style="position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#001bfa 0%,#807cff 50%,#2ff3c1 100%);z-index:10;border-radius:16px 16px 0 0;"></div>
+
+      <!-- Floating Sidebar — 12px from top/left -->
+      <div style="position:absolute;top:18px;left:12px;width:200px;background:white;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,0.1);z-index:5;padding:18px 0;box-sizing:border-box;">
+        <div style="padding:0 18px 14px 18px;border-bottom:1px solid #f1f3f8;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:28px;height:28px;background:#001bfa;border-radius:7px;display:flex;align-items:center;justify-content:center;">
+              <div style="width:14px;height:14px;background:white;border-radius:3px;"></div>
+            </div>
+            <div>
+              <div style="font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;color:#131333;line-height:1;">EasyGo</div>
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;color:#807cff;font-weight:600;line-height:1.4;">Data Portal</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 12px 0 12px;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;padding:0 8px;margin-bottom:6px;">SECTIONS</div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#edf1ff;border-radius:10px;margin-bottom:2px;border-left:3px solid #001bfa;">
+            <div style="width:14px;height:14px;background:#001bfa;border-radius:3px;opacity:0.8;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#001bfa;">Analytics</span>
+            <div style="width:6px;height:6px;background:#2ff3c1;border-radius:50%;margin-left:auto;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Data</span>
+            <span style="margin-left:auto;background:#e0e7ff;color:#001bfa;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;font-family:'Work Sans',sans-serif;">3</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Statistics</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Promotions</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Streamers</span>
+          </div>
+        </div>
+        <div style="margin-top:180px;padding:12px 14px 0 14px;border-top:1px solid #f1f3f8;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;margin-bottom:6px;">ACTIVE MARKET</div>
+          <div style="background:#f8f9ff;border:1px solid #e0e7ff;border-radius:8px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#131333;">stake.com</span>
+            <span style="color:#001bfa;font-size:10px;">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div style="position:absolute;top:18px;left:226px;right:16px;bottom:0;padding-top:6px;">
+        <!-- Greeting -->
+        <div style="padding-bottom:0;">
+          <div style="font-family:'Raleway',sans-serif;font-size:26px;font-weight:700;color:#131333;line-height:1.2;">Good afternoon</div>
+          <div style="font-family:'Work Sans',sans-serif;font-size:12px;color:#9ca3af;margin-top:3px;">Monday, 23 March 2026 · Week 12</div>
+        </div>
+        <!-- Insight Ticker -->
+        <div style="background:white;border-radius:10px;padding:10px 14px;margin-top:14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05);border:1px solid #eef0f5;">
+          <div style="width:8px;height:8px;background:#2ff3c1;border-radius:50%;flex-shrink:0;"></div>
+          <span style="font-family:'Work Sans',sans-serif;font-size:12px;color:#6b7280;">GGR up <strong style="color:#131333;">+12.4%</strong> vs last week · Slots leading with <strong style="color:#001bfa;">$2.1M GGR</strong></span>
+        </div>
+        <!-- KPI Cards -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:12px;">
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 6px rgba(0,0,0,0.05);border:1px solid #eef0f5;border-top:3px solid #001bfa;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL GGR</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$4.27M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +8.3%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 6px rgba(0,0,0,0.05);border:1px solid #eef0f5;border-top:3px solid #807cff;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL WAGERED</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$182.4M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +5.1%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 6px rgba(0,0,0,0.05);border:1px solid #eef0f5;border-top:3px solid #2ff3c1;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL BET COUNT</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">24.8M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#FF6B6B;font-weight:600;margin-top:4px;">↓ -1.2%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 2px 6px rgba(0,0,0,0.05);border:1px solid #eef0f5;border-top:3px solid #FF6B6B;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">ACTIVE USERS</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">312,450</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +3.7%</div>
+          </div>
+        </div>
+        <!-- Company Goals -->
+        <div style="background:white;border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 2px 6px rgba(0,0,0,0.05);border:1px solid #eef0f5;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div><div style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:700;color:#131333;">Company Goals</div><div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#9ca3af;margin-top:1px;">6-week + 12-month rolling view</div></div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#001bfa;">View all →</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">GGR vs Target</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +8.3%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +12.1%</span></div></div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Active Users</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#2ff3c1;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +3.7%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#FF6B6B;font-family:'Work Sans',sans-serif;font-weight:600;">YoY -2.1%</span></div></div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Total Wagered</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +5.1%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +9.4%</span></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end variation 4 -->
+
+
+  <!-- ==================== VARIATION 5: PATTERN BANNER ==================== -->
+  <div style="margin-bottom:32px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <span style="background:#001bfa;color:white;font-family:'Raleway',sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;">05</span>
+      <span style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:600;color:#131333;">Pattern Banner</span>
+      <span style="font-size:12px;color:#9ca3af;font-family:'Work Sans',sans-serif;">Subtle dot grid texture · logo centered in banner · understated elegance</span>
+    </div>
+
+    <div style="background:#edf0f4;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);height:800px;position:relative;">
+
+      <!-- Pattern Banner 100px -->
+      <div style="position:absolute;top:0;left:0;right:0;height:100px;background:white;border-bottom:1px solid #e8edf8;z-index:1;overflow:hidden;">
+        <!-- Dot grid pattern -->
+        <div style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(0,27,250,0.08) 1.5px, transparent 1.5px);background-size:16px 16px;"></div>
+        <!-- Subtle gradient fade on sides -->
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0.6),transparent 20%,transparent 80%,rgba(255,255,255,0.6));"></div>
+        <!-- Accent bottom line -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#001bfa,#807cff,#2ff3c1);"></div>
+        <!-- EasyGo logo centered in banner -->
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;background:#001bfa;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,27,250,0.2);">
+            <div style="width:18px;height:18px;background:white;border-radius:4px;"></div>
+          </div>
+          <div>
+            <div style="font-family:'Raleway',sans-serif;font-size:20px;font-weight:700;color:#131333;line-height:1;">EasyGo</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#807cff;font-weight:600;line-height:1.2;">Casino Data Portal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Sidebar — below banner, 20px from left -->
+      <div style="position:absolute;top:116px;left:20px;width:200px;background:white;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,0.09);z-index:5;padding:18px 0;box-sizing:border-box;border:1px solid #f1f3f8;">
+        <div style="padding:0 16px 12px 16px;border-bottom:1px solid #f1f3f8;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;margin-bottom:6px;">SECTIONS</div>
+        </div>
+        <div style="padding:10px 12px 0 12px;">
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#edf1ff;border-radius:10px;margin-bottom:2px;border-left:3px solid #001bfa;">
+            <div style="width:14px;height:14px;background:#001bfa;border-radius:3px;opacity:0.8;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#001bfa;">Analytics</span>
+            <div style="width:6px;height:6px;background:#2ff3c1;border-radius:50%;margin-left:auto;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Data</span>
+            <span style="margin-left:auto;background:#e0e7ff;color:#001bfa;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;font-family:'Work Sans',sans-serif;">3</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Statistics</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Promotions</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Streamers</span>
+          </div>
+        </div>
+        <div style="margin-top:190px;padding:12px 14px 0 14px;border-top:1px solid #f1f3f8;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;margin-bottom:6px;">ACTIVE MARKET</div>
+          <div style="background:#f8f9ff;border:1px solid #e0e7ff;border-radius:8px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#131333;">stake.com</span>
+            <span style="color:#001bfa;font-size:10px;">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content — beside sidebar, below banner -->
+      <div style="position:absolute;top:116px;left:238px;right:20px;bottom:0;padding-top:16px;">
+        <!-- Greeting -->
+        <div style="font-family:'Raleway',sans-serif;font-size:26px;font-weight:700;color:#131333;">Good afternoon</div>
+        <div style="font-family:'Work Sans',sans-serif;font-size:12px;color:#9ca3af;margin-top:3px;">Monday, 23 March 2026 · Week 12</div>
+        <!-- Insight Ticker -->
+        <div style="background:white;border-radius:10px;padding:10px 14px;margin-top:12px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,0.04);border:1px solid #eef0f5;">
+          <div style="width:8px;height:8px;background:#2ff3c1;border-radius:50%;flex-shrink:0;"></div>
+          <span style="font-family:'Work Sans',sans-serif;font-size:12px;color:#6b7280;">GGR up <strong style="color:#131333;">+12.4%</strong> vs last week · Slots leading with <strong style="color:#001bfa;">$2.1M GGR</strong></span>
+        </div>
+        <!-- KPI Cards -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:12px;">
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,0.05);border:1px solid #eef0f5;border-top:3px solid #001bfa;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL GGR</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$4.27M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +8.3%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,0.05);border:1px solid #eef0f5;border-top:3px solid #807cff;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL WAGERED</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$182.4M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +5.1%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,0.05);border:1px solid #eef0f5;border-top:3px solid #2ff3c1;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL BET COUNT</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">24.8M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#FF6B6B;font-weight:600;margin-top:4px;">↓ -1.2%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,0.05);border:1px solid #eef0f5;border-top:3px solid #FF6B6B;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">ACTIVE USERS</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">312,450</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +3.7%</div>
+          </div>
+        </div>
+        <!-- Company Goals -->
+        <div style="background:white;border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,0.05);border:1px solid #eef0f5;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div><div style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:700;color:#131333;">Company Goals</div><div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#9ca3af;margin-top:1px;">6-week + 12-month rolling view</div></div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#001bfa;">View all →</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">GGR vs Target</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +8.3%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +12.1%</span></div></div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Active Users</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#2ff3c1;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +3.7%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#FF6B6B;font-family:'Work Sans',sans-serif;font-weight:600;">YoY -2.1%</span></div></div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Total Wagered</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +5.1%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +9.4%</span></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end variation 5 -->
+
+
+  <!-- ==================== VARIATION 6: SPLIT BANNER ==================== -->
+  <div style="margin-bottom:32px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <span style="background:#001bfa;color:white;font-family:'Raleway',sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;">06</span>
+      <span style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:600;color:#131333;">Split Banner</span>
+      <span style="font-size:12px;color:#9ca3af;font-family:'Work Sans',sans-serif;">Dark left / gradient right · sidebar contrasts dark portion</span>
+    </div>
+
+    <div style="background:#edf0f4;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);height:800px;position:relative;">
+
+      <!-- Split Banner -->
+      <div style="position:absolute;top:0;left:0;right:0;height:110px;z-index:1;overflow:hidden;">
+        <!-- Dark left portion (220px wide for sidebar) -->
+        <div style="position:absolute;top:0;left:0;width:240px;height:110px;background:#131333;"></div>
+        <!-- Gradient right portion -->
+        <div style="position:absolute;top:0;left:220px;right:0;height:110px;background:linear-gradient(135deg,#001bfa 0%,#4040ee 40%,#807cff 100%);overflow:hidden;">
+          <!-- Noise texture -->
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:18px 18px;"></div>
+          <!-- Light sweep -->
+          <div style="position:absolute;top:-20px;left:10%;width:200px;height:160px;background:rgba(255,255,255,0.06);transform:rotate(20deg);"></div>
+          <div style="position:absolute;bottom:-10px;right:80px;width:120px;height:80px;border-radius:50%;background:rgba(47,243,193,0.15);"></div>
+        </div>
+        <!-- Seamless blend at split point -->
+        <div style="position:absolute;top:0;left:210px;width:30px;height:110px;background:linear-gradient(90deg,#131333,#001bfa);"></div>
+        <!-- Bottom separator lines on dark -->
+        <div style="position:absolute;bottom:0;left:0;width:240px;height:1px;background:rgba(128,124,255,0.3);"></div>
+      </div>
+
+      <!-- Floating Sidebar — on dark portion -->
+      <div style="position:absolute;top:20px;left:20px;width:196px;background:white;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,0.25);z-index:10;padding:18px 0;box-sizing:border-box;">
+        <div style="padding:0 18px 14px 18px;border-bottom:1px solid #f1f3f8;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:28px;height:28px;background:#001bfa;border-radius:7px;display:flex;align-items:center;justify-content:center;">
+              <div style="width:14px;height:14px;background:white;border-radius:3px;"></div>
+            </div>
+            <div>
+              <div style="font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;color:#131333;line-height:1;">EasyGo</div>
+              <div style="font-family:'Work Sans',sans-serif;font-size:10px;color:#807cff;font-weight:600;line-height:1.4;">Data Portal</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 12px 0 12px;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;padding:0 8px;margin-bottom:6px;">SECTIONS</div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#edf1ff;border-radius:10px;margin-bottom:2px;border-left:3px solid #001bfa;">
+            <div style="width:14px;height:14px;background:#001bfa;border-radius:3px;opacity:0.8;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:600;color:#001bfa;">Analytics</span>
+            <div style="width:6px;height:6px;background:#2ff3c1;border-radius:50%;margin-left:auto;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Data</span>
+            <span style="margin-left:auto;background:#e0e7ff;color:#001bfa;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;font-family:'Work Sans',sans-serif;">3</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Statistics</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:2px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Promotions</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-family:'Work Sans',sans-serif;font-size:12px;font-weight:500;color:#6b7280;">Streamers</span>
+          </div>
+        </div>
+        <div style="margin-top:160px;padding:12px 14px 0 14px;border-top:1px solid #f1f3f8;">
+          <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:1px;margin-bottom:6px;">ACTIVE MARKET</div>
+          <div style="background:#f8f9ff;border:1px solid #e0e7ff;border-radius:8px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#131333;">stake.com</span>
+            <span style="color:#001bfa;font-size:10px;">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content — on gradient portion of banner -->
+      <div style="position:absolute;top:0;left:240px;right:20px;bottom:0;">
+        <!-- Greeting sits ON the gradient banner -->
+        <div style="padding-top:22px;">
+          <div style="font-family:'Raleway',sans-serif;font-size:28px;font-weight:700;color:white;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,0.15);">Good afternoon</div>
+          <div style="font-family:'Work Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.65);margin-top:3px;">Monday, 23 March 2026 · Week 12</div>
+          <!-- Date range pill -->
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;margin-top:8px;">
+            <span style="font-family:'Work Sans',sans-serif;font-size:11px;color:white;font-weight:500;">Mar 2026</span>
+            <span style="font-size:9px;color:rgba(255,255,255,0.5);">▾</span>
+          </div>
+        </div>
+
+        <!-- KPI cards — just below banner, overlapping slightly -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:30px;">
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 4px 20px rgba(0,0,0,0.1);border-top:3px solid #001bfa;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL GGR</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$4.27M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +8.3%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 4px 20px rgba(0,0,0,0.1);border-top:3px solid #807cff;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL WAGERED</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">$182.4M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +5.1%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 4px 20px rgba(0,0,0,0.1);border-top:3px solid #2ff3c1;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">TOTAL BET COUNT</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">24.8M</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#FF6B6B;font-weight:600;margin-top:4px;">↓ -1.2%</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:14px;box-shadow:0 4px 20px rgba(0,0,0,0.1);border-top:3px solid #FF6B6B;">
+            <div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:0.5px;margin-bottom:8px;">ACTIVE USERS</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;color:#131333;">312,450</div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#2ff3c1;font-weight:600;margin-top:4px;">↑ +3.7%</div>
+          </div>
+        </div>
+        <!-- Insight Ticker -->
+        <div style="background:white;border-radius:10px;padding:10px 14px;margin-top:12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="width:8px;height:8px;background:#2ff3c1;border-radius:50%;flex-shrink:0;"></div>
+          <span style="font-family:'Work Sans',sans-serif;font-size:12px;color:#6b7280;">GGR up <strong style="color:#131333;">+12.4%</strong> vs last week · Slots leading with <strong style="color:#001bfa;">$2.1M GGR</strong></span>
+        </div>
+        <!-- Company Goals -->
+        <div style="background:white;border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div><div style="font-family:'Raleway',sans-serif;font-size:15px;font-weight:700;color:#131333;">Company Goals</div><div style="font-family:'Work Sans',sans-serif;font-size:11px;color:#9ca3af;margin-top:1px;">6-week + 12-month rolling view</div></div>
+            <div style="font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;color:#001bfa;">View all →</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">GGR vs Target</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +8.3%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +12.1%</span></div></div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Active Users</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#2ff3c1;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +3.7%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#FF6B6B;font-family:'Work Sans',sans-serif;font-weight:600;">YoY -2.1%</span></div></div>
+            <div style="background:#f8f9ff;border-radius:10px;padding:12px;border:1px solid #e8edf8;"><div style="font-family:'Work Sans',sans-serif;font-size:10px;font-weight:600;color:#6b7280;margin-bottom:6px;">Total Wagered</div><div style="height:60px;background:linear-gradient(135deg,#e8edf8,#dde5f8);border-radius:6px;"></div><div style="display:flex;gap:6px;margin-top:6px;"><span style="font-size:9px;color:#001bfa;font-family:'Work Sans',sans-serif;font-weight:600;">WoW +5.1%</span><span style="font-size:9px;color:#9ca3af;font-family:'Work Sans',sans-serif;">|</span><span style="font-size:9px;color:#807cff;font-family:'Work Sans',sans-serif;font-weight:600;">MoM +9.4%</span></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end variation 6 -->
+
+</div><!-- end max-width container -->
+</body>
+</html>

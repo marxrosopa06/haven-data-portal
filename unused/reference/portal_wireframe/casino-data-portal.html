@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Casino Data Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0b0c1e;
+    --surface:#131333;
+    --surface2:#1a1b40;
+    --border:#1e2050;
+    --border2:#272860;
+    --text:#e8eaf8;
+    --muted:#6b6f9e;
+    --accent:#2ff3c1;
+    --accent2:#807cff;
+    --teal:#2ff3c1;
+    --coral:#f13560;
+    --pink:#807cff;
+    --blue:#001bfa;
+    --blue-bright:#4d6fff;
+    --font-head:'Plus Jakarta Sans',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+  html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font-head);overflow:hidden}
+
+  /* LAYOUT */
+  .app{display:flex;height:100vh}
+  .sidebar{width:220px;min-width:220px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:0}
+  .main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+
+  /* SIDEBAR */
+  .logo{padding:24px 20px 20px;border-bottom:1px solid var(--border)}
+  .logo-mark{font-size:10px;font-family:var(--font-mono);color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:4px}
+  .logo-name{font-size:16px;font-weight:700;letter-spacing:-0.01em;color:var(--text)}
+  .logo-name span{color:var(--accent)}
+  .nav{padding:16px 12px;flex:1}
+  .nav-label{font-size:10px;font-family:var(--font-mono);color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;padding:0 8px;margin-bottom:8px}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all 0.15s;margin-bottom:2px;letter-spacing:0.01em}
+  .nav-item:hover{background:var(--surface2);color:var(--text)}
+  .nav-item.active{background:var(--surface2);color:var(--text);border-left:2px solid var(--teal)}
+  .nav-item.active .nav-dot{background:var(--accent)}
+  .nav-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);flex-shrink:0;transition:background 0.15s}
+  .nav-badge{margin-left:auto;font-size:10px;font-family:var(--font-mono);background:var(--border2);color:var(--muted);padding:2px 6px;border-radius:3px}
+  .sidebar-footer{padding:16px 20px;border-top:1px solid var(--border)}
+  .market-select{width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-family:var(--font-mono);font-size:11px;padding:7px 10px;border-radius:5px;outline:none;cursor:pointer}
+
+  /* TOPBAR */
+  .topbar{padding:20px 32px 0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+  .page-title{font-size:20px;font-weight:700;letter-spacing:-0.02em}
+  .page-subtitle{font-size:12px;font-family:var(--font-mono);color:var(--muted);margin-top:3px}
+  .topbar-right{display:flex;align-items:center;gap:10px}
+  .chip{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border2);border-radius:5px;padding:6px 12px;font-size:11px;font-family:var(--font-mono);color:var(--muted);cursor:pointer;transition:border-color 0.15s}
+  .chip:hover{border-color:var(--border)}
+  .chip .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .live-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+  /* CONTENT */
+  .content{padding:24px 32px 40px;flex:1}
+  .page{display:none}
+  .page.active{display:block}
+
+  /* KPI GRID */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+  .kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px 20px;position:relative;overflow:hidden;cursor:pointer;transition:border-color 0.15s}
+  .kpi-card:hover{border-color:var(--border2)}
+  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+  .kpi-card.green::before{background:var(--accent)}
+  .kpi-card.yellow::before{background:var(--accent2)}
+  .kpi-card.teal::before{background:var(--teal)}
+  .kpi-card.blue::before{background:var(--blue)}
+  .kpi-label{font-size:10px;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px}
+  .kpi-value{font-size:24px;font-weight:700;letter-spacing:-0.03em;margin-bottom:4px}
+  .kpi-change{font-size:11px;font-family:var(--font-mono);color:var(--muted)}
+  .kpi-change.up{color:var(--accent)}
+  .kpi-change.down{color:var(--coral)}
+
+  /* SECTION HEADER */
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .section-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)}
+  .section-action{font-size:11px;font-family:var(--font-mono);color:var(--teal);cursor:pointer;opacity:0.8}
+  .section-action:hover{opacity:1}
+
+  /* GOALS GRID */
+  .goals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+  .goal-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px}
+  .goal-label{font-size:10px;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px}
+  .goal-value{font-size:18px;font-weight:700;letter-spacing:-0.02em;margin-bottom:10px}
+  .progress-bar{height:3px;background:var(--border2);border-radius:2px;overflow:hidden}
+  .progress-fill{height:100%;border-radius:2px;background:var(--accent)}
+
+  /* GGR SPLIT */
+  .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .split-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px 20px}
+  .split-title{font-size:11px;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px}
+  .split-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .split-label{font-size:12px;font-weight:600;flex:1}
+  .split-bar-wrap{flex:2;height:6px;background:var(--border2);border-radius:3px;overflow:hidden}
+  .split-bar{height:100%;border-radius:3px}
+  .split-pct{font-size:12px;font-family:var(--font-mono);color:var(--muted);min-width:36px;text-align:right}
+
+  /* DATA PAGE */
+  .filter-row{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+  .filter-group{display:flex;flex-direction:column;gap:5px}
+  .filter-label{font-size:10px;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+  .filter-input{background:var(--surface);border:1px solid var(--border2);color:var(--text);font-family:var(--font-mono);font-size:12px;padding:7px 12px;border-radius:5px;outline:none;transition:border-color 0.15s;width:160px}
+  .filter-input:focus{border-color:var(--teal)}
+  .filter-input.wide{width:200px}
+  .filter-input.short{width:120px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:5px;font-family:var(--font-head);font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;border:none;letter-spacing:0.02em}
+  .btn-accent{background:var(--blue-bright);color:#fff}
+  .btn-accent:hover{opacity:0.9}
+  .btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--muted)}
+  .btn-ghost:hover{border-color:var(--border);color:var(--text)}
+
+  /* TABLE */
+  .table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .table-tabs{display:flex;border-bottom:1px solid var(--border);padding:0 20px}
+  .table-tab{font-size:11px;font-family:var(--font-mono);color:var(--muted);padding:12px 14px;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;margin-bottom:-1px}
+  .table-tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+  .table-tab:hover:not(.active){color:var(--text)}
+  table{width:100%;border-collapse:collapse}
+  thead tr{border-bottom:1px solid var(--border)}
+  th{font-size:10px;font-family:var(--font-mono);color:var(--muted);text-align:left;padding:10px 20px;text-transform:uppercase;letter-spacing:0.08em;font-weight:400}
+  td{font-size:12px;font-family:var(--font-mono);padding:11px 20px;border-bottom:1px solid var(--border);color:var(--text)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:var(--surface2)}
+  .tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:0.04em}
+  .tag-green{background:rgba(200,241,53,0.12);color:var(--accent)}
+  .tag-blue{background:rgba(53,145,241,0.12);color:var(--blue)}
+  .tag-pink{background:rgba(209,53,241,0.12);color:var(--pink)}
+  .tag-coral{background:rgba(241,53,96,0.12);color:var(--coral)}
+  .tag-teal{background:rgba(53,241,212,0.12);color:var(--teal)}
+  .table-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--border)}
+  .table-count{font-size:11px;font-family:var(--font-mono);color:var(--muted)}
+  .pagination{display:flex;gap:4px}
+  .page-btn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:11px;font-family:var(--font-mono);cursor:pointer;background:transparent;border:1px solid var(--border2);color:var(--muted);transition:all 0.15s}
+  .page-btn.active{background:var(--accent);color:#0a0c0f;border-color:var(--accent)}
+  .page-btn:hover:not(.active){border-color:var(--border);color:var(--text)}
+
+  /* STATS PAGE */
+  .query-box{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:20px;margin-bottom:20px;transition:border-color 0.2s}
+  .query-box:focus-within{border-color:var(--teal)}
+  .query-label{font-size:10px;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .query-label-badge{background:rgba(47,243,193,0.12);color:var(--teal);padding:2px 8px;border-radius:3px;font-size:10px}
+  textarea.query-input{width:100%;background:transparent;border:none;outline:none;color:var(--text);font-family:var(--font-mono);font-size:13px;line-height:1.6;resize:none;min-height:60px}
+  .query-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .example-queries{margin-bottom:20px}
+  .example-label{font-size:10px;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px}
+  .example-chips{display:flex;flex-direction:column;gap:6px}
+  .example-chip{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12px;font-family:var(--font-mono);color:var(--muted);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:8px}
+  .example-chip:hover{border-color:var(--border2);color:var(--text)}
+  .example-chip::before{content:'›';color:var(--teal);font-size:14px}
+  .result-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:22px;margin-bottom:14px}
+  .result-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .result-icon{width:28px;height:28px;border-radius:5px;background:rgba(47,243,193,0.12);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--teal)}
+  .result-title{font-size:13px;font-weight:700}
+  .result-meta{font-size:11px;font-family:var(--font-mono);color:var(--muted);margin-top:2px}
+  .result-text{font-size:13px;line-height:1.7;color:var(--muted);font-family:var(--font-mono)}
+  .result-text strong{color:var(--text)}
+  .stat-inline-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .stat-inline{background:var(--surface2);border-radius:6px;padding:12px 14px}
+  .stat-inline-label{font-size:10px;font-family:var(--font-mono);color:var(--muted);margin-bottom:4px}
+  .stat-inline-val{font-size:16px;font-weight:700;letter-spacing:-0.02em}
+
+  /* PROMOS PAGE */
+  .promo-filter-bar{display:flex;gap:10px;margin-bottom:20px;align-items:flex-end;flex-wrap:wrap}
+
+  /* STREAMERS PAGE */
+  .streamer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .streamer-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px;cursor:pointer;transition:border-color 0.15s}
+  .streamer-card:hover{border-color:var(--border2)}
+  .streamer-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .streamer-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+  .streamer-name{font-size:13px;font-weight:600}
+  .streamer-market{font-size:11px;font-family:var(--font-mono);color:var(--muted);margin-top:2px}
+  .streamer-stats{display:flex;flex-direction:column;gap:8px}
+  .streamer-stat{display:flex;justify-content:space-between;align-items:center}
+  .streamer-stat-label{font-size:11px;font-family:var(--font-mono);color:var(--muted)}
+  .streamer-stat-val{font-size:13px;font-weight:700;font-family:var(--font-mono)}
+  .streamer-rank{background:rgba(200,241,53,0.12);color:var(--accent);font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;margin-left:auto}
+
+  /* 6-12 GOAL CHARTS */
+  .goals-612-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+  .goal-612-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px 14px;position:relative;overflow:hidden}
+  .goal-612-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+  .goal-612-card.c-teal::before{background:var(--teal)}
+  .goal-612-card.c-purple::before{background:var(--accent2)}
+  .goal-612-card.c-blue::before{background:var(--blue-bright)}
+  .goal-612-card.c-amber::before{background:#f1c835}
+  .goal-612-card.c-pink::before{background:var(--coral)}
+  .goal-612-card.c-green::before{background:var(--teal)}
+  .goal-612-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+  .goal-612-meta{display:flex;flex-direction:column;gap:2px}
+  .goal-612-category{font-size:9px;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
+  .goal-612-title{font-size:12px;font-weight:600;color:var(--text)}
+  .goal-612-value{font-size:20px;font-weight:700;letter-spacing:-0.03em;color:var(--text);margin-top:2px}
+  .goal-612-badges{display:flex;gap:6px;align-items:center;flex-shrink:0}
+  .g-badge{display:flex;align-items:center;gap:3px;font-size:10px;font-family:var(--font-mono);font-weight:500;padding:3px 7px;border-radius:3px}
+  .g-badge-label{font-size:9px;color:var(--muted);font-weight:400}
+  .g-badge.up{background:rgba(47,243,193,0.12);color:#1acd9a}
+  .g-badge.down{background:rgba(241,53,96,0.12);color:#f13560}
+  .g-badge.neutral{background:rgba(128,124,255,0.1);color:var(--accent2)}
+  .goal-612-chart-wrap{position:relative;height:110px;margin:0 -4px}
+  .goal-612-legend{display:flex;gap:14px;margin-top:8px;align-items:center}
+  .legend-item{display:flex;align-items:center;gap:5px;font-size:10px;font-family:var(--font-mono);color:var(--muted)}
+  .legend-line{width:16px;height:2px;border-radius:1px}
+  .legend-line.dashed{background:repeating-linear-gradient(to right,currentColor 0,currentColor 4px,transparent 4px,transparent 7px)}
+  .goal-612-divider{width:1px;height:60%;background:var(--border2);position:absolute;top:20%;left:calc(6/18 * 100%)}
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">Stake BI</div>
+    <div class="logo-name">Data<span>Portal</span></div>
+  </div>
+  <nav class="nav">
+    <div class="nav-label">Sections</div>
+    <div class="nav-item active" onclick="goto('analytics')">
+      <span class="nav-dot"></span> Analytics
+    </div>
+    <div class="nav-item" onclick="goto('data')">
+      <span class="nav-dot"></span> Data
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="nav-item" onclick="goto('statistics')">
+      <span class="nav-dot"></span> Statistics
+    </div>
+    <div class="nav-item" onclick="goto('promotions')">
+      <span class="nav-dot"></span> Promotions
+    </div>
+    <div class="nav-item" onclick="goto('streamers')">
+      <span class="nav-dot"></span> Streamers
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="filter-label" style="margin-bottom:6px">Active Market</div>
+    <select class="market-select">
+      <option>stake.com (Global)</option>
+      <option>stake.dk</option>
+      <option>stake.us</option>
+      <option>stake.ca</option>
+    </select>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ────── ANALYTICS ────── -->
+<div id="page-analytics" class="page active">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Analytics</div>
+      <div class="page-subtitle">Overview · stake.com · Week 12, 2026</div>
+    </div>
+    <div class="topbar-right">
+      <div class="chip"><span class="live-dot"></span> Live</div>
+      <div class="chip">W12 2026</div>
+      <div class="chip">Export ↓</div>
+    </div>
+  </div>
+  <div class="content">
+    <!-- KPIs -->
+    <div class="section-head"><span class="section-title">Top Line</span><span class="section-action">View all →</span></div>
+    <div class="kpi-grid">
+      <div class="kpi-card green">
+        <div class="kpi-label">Total GGR</div>
+        <div class="kpi-value">$4.27M</div>
+        <div class="kpi-change up">↑ 8.3% vs last week</div>
+      </div>
+      <div class="kpi-card yellow">
+        <div class="kpi-label">Total Wagered Value</div>
+        <div class="kpi-value">$182.4M</div>
+        <div class="kpi-change up">↑ 5.1% vs last week</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Total Bet Count</div>
+        <div class="kpi-value">24.8M</div>
+        <div class="kpi-change down">↓ 1.2% vs last week</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Total Active Users</div>
+        <div class="kpi-value">312,450</div>
+        <div class="kpi-change up">↑ 3.6% vs last week</div>
+      </div>
+    </div>
+
+    <!-- Company Goals — 6-12 Charts -->
+    <div class="section-head"><span class="section-title">Company Goals</span><span class="section-action">W11 2026</span></div>
+    <div class="goals-612-grid" id="goals-612-grid"></div>
+
+    <!-- GGR & Active Split -->
+    <div class="section-head"><span class="section-title">Casino Breakdown</span></div>
+    <div class="split-grid">
+      <div class="split-card">
+        <div class="split-title">GGR Split by Game Type</div>
+        <div class="split-row">
+          <div class="split-label">Slots / Burst</div>
+          <div class="split-bar-wrap"><div class="split-bar" style="width:54%;background:var(--accent)"></div></div>
+          <div class="split-pct">54%</div>
+        </div>
+        <div class="split-row">
+          <div class="split-label">Live Casino</div>
+          <div class="split-bar-wrap"><div class="split-bar" style="width:22%;background:var(--teal)"></div></div>
+          <div class="split-pct">22%</div>
+        </div>
+        <div class="split-row">
+          <div class="split-label">Only on Stake</div>
+          <div class="split-bar-wrap"><div class="split-bar" style="width:14%;background:var(--accent2)"></div></div>
+          <div class="split-pct">14%</div>
+        </div>
+        <div class="split-row">
+          <div class="split-label">Originals</div>
+          <div class="split-bar-wrap"><div class="split-bar" style="width:10%;background:var(--pink)"></div></div>
+          <div class="split-pct">10%</div>
+        </div>
+      </div>
+      <div class="split-card">
+        <div class="split-title">Active Users Split by Game Type</div>
+        <div class="split-row">
+          <div class="split-label">Slots / Burst</div>
+          <div class="split-bar-wrap"><div class="split-bar" style="width:48%;background:var(--accent)"></div></div>
+          <div class="split-pct">48%</div>
+        </div>
+        <div class="split-row">
+          <div class="split-label">Originals</div>
+          <div class="split-bar-wrap"><div class="split-bar" style="width:26%;background:var(--blue)"></div></div>
+          <div class="split-pct">26%</div>
+        </div>
+        <div class="split-row">
+          <div class="split-label">Live Casino</div>
+          <div class="split-bar-wrap"><div class="split-bar" style="width:16%;background:var(--teal)"></div></div>
+          <div class="split-pct">16%</div>
+        </div>
+        <div class="split-row">
+          <div class="split-label">Only on Stake</div>
+          <div class="split-bar-wrap"><div class="split-bar" style="width:10%;background:var(--accent2)"></div></div>
+          <div class="split-pct">10%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ────── DATA ────── -->
+<div id="page-data" class="page">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Data</div>
+      <div class="page-subtitle">Stakehouse API · Query & Extract</div>
+    </div>
+    <div class="topbar-right">
+      <div class="chip">↓ Export CSV</div>
+      <div class="chip">↓ Export JSON</div>
+    </div>
+  </div>
+  <div class="content">
+    <!-- Table Tabs -->
+    <div class="table-wrap" style="margin-bottom:20px">
+      <div class="table-tabs">
+        <div class="table-tab active">casino_daily_aggregation</div>
+        <div class="table-tab">game-kurator_game</div>
+        <div class="table-tab">user_user</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="section-head"><span class="section-title">Filters</span><span class="section-action">Reset</span></div>
+    <div class="filter-row">
+      <div class="filter-group">
+        <div class="filter-label">Date From</div>
+        <input class="filter-input short" type="date" value="2026-03-01"/>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Date To</div>
+        <input class="filter-input short" type="date" value="2026-03-18"/>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">User ID / Name</div>
+        <input class="filter-input" type="text" placeholder="e.g. usr_4829 or marius"/>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Publisher</div>
+        <input class="filter-input" type="text" placeholder="e.g. Pragmatic Play"/>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Integration</div>
+        <select class="filter-input short">
+          <option value="">All</option>
+          <option>Stake Engine</option>
+          <option>3rd Party</option>
+          <option>Only on Stake</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Market</div>
+        <select class="filter-input short">
+          <option>stake.com</option>
+          <option>stake.dk</option>
+          <option>stake.us</option>
+          <option>stake.ca</option>
+        </select>
+      </div>
+      <div class="filter-group" style="justify-content:flex-end">
+        <div class="filter-label">&nbsp;</div>
+        <button class="btn btn-accent">Run Query</button>
+      </div>
+    </div>
+
+    <!-- Results Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Game</th>
+            <th>Publisher</th>
+            <th>User ID</th>
+            <th>Market</th>
+            <th>Integration</th>
+            <th>Wager ($)</th>
+            <th>GGR ($)</th>
+            <th>Bet Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2026-03-18</td><td>Sweet Bonanza</td><td>Pragmatic Play</td><td>usr_48291</td><td>stake.com</td><td><span class="tag tag-blue">3rd Party</span></td><td>4,820.00</td><td>192.50</td><td>342</td></tr>
+          <tr><td>2026-03-18</td><td>Mines</td><td>Stake Originals</td><td>usr_19302</td><td>stake.com</td><td><span class="tag tag-green">Only on Stake</span></td><td>12,400.00</td><td>496.00</td><td>1,208</td></tr>
+          <tr><td>2026-03-18</td><td>Crazy Time</td><td>Evolution</td><td>usr_73841</td><td>stake.dk</td><td><span class="tag tag-pink">Stake Engine</span></td><td>8,100.00</td><td>405.00</td><td>91</td></tr>
+          <tr><td>2026-03-17</td><td>Gates of Olympus</td><td>Pragmatic Play</td><td>usr_55012</td><td>stake.us</td><td><span class="tag tag-blue">3rd Party</span></td><td>3,200.00</td><td>128.00</td><td>204</td></tr>
+          <tr><td>2026-03-17</td><td>Dice</td><td>Stake Originals</td><td>usr_60041</td><td>stake.com</td><td><span class="tag tag-green">Only on Stake</span></td><td>22,800.00</td><td>456.00</td><td>5,120</td></tr>
+          <tr><td>2026-03-17</td><td>Lightning Roulette</td><td>Evolution</td><td>usr_30891</td><td>stake.ca</td><td><span class="tag tag-pink">Stake Engine</span></td><td>6,700.00</td><td>268.00</td><td>110</td></tr>
+          <tr><td>2026-03-16</td><td>Big Bass Bonanza</td><td>Pragmatic Play</td><td>usr_92011</td><td>stake.com</td><td><span class="tag tag-blue">3rd Party</span></td><td>1,950.00</td><td>97.50</td><td>130</td></tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <div class="table-count">Showing 7 of 84,210 rows</div>
+        <div class="pagination">
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+          <div class="page-btn">…</div>
+          <div class="page-btn">842</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ────── STATISTICS ────── -->
+<div id="page-statistics" class="page">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Statistics</div>
+      <div class="page-subtitle">AI-powered statistical insights · Claude Analyser</div>
+    </div>
+    <div class="topbar-right">
+      <div class="chip">History</div>
+      <div class="chip">Save Query</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="query-box">
+      <div class="query-label">Natural Language Query <span class="query-label-badge">Claude Analyser</span></div>
+      <textarea class="query-input" placeholder="e.g. For Week 1 of 2026, which weekly promos were most efficient in increasing GGR?">For Week 1 of 2026, which of the weekly promos were the most efficient in increasing GGR across the platform?</textarea>
+      <div class="query-footer">
+        <div style="font-size:11px;font-family:var(--font-mono);color:var(--muted)">Analysing casino_daily_aggregation · promotions</div>
+        <button class="btn btn-accent">Analyse ↗</button>
+      </div>
+    </div>
+
+    <!-- Example queries -->
+    <div class="example-queries">
+      <div class="example-label">Example Queries</div>
+      <div class="example-chips">
+        <div class="example-chip">Which publishers drove the highest GGR uplift vs their average in W12?</div>
+        <div class="example-chip">Compare active user retention between Only on Stake vs Slots in Feb 2026</div>
+        <div class="example-chip">What was the correlation between streamer activity and wager volume in Q1 2026?</div>
+      </div>
+    </div>
+
+    <!-- Sample Result -->
+    <div class="section-head"><span class="section-title">Last Result</span><span class="section-action">Clear</span></div>
+    <div class="result-box">
+      <div class="result-header">
+        <div class="result-icon">✦</div>
+        <div>
+          <div class="result-title">W1 2026 — Promo GGR Efficiency Analysis</div>
+          <div class="result-meta">Ran 2 hours ago · casino_daily_aggregation + promotions · 14.2s</div>
+        </div>
+      </div>
+      <div class="result-text">
+        Across W1 2026, <strong>3 promotional campaigns</strong> were active. The highest GGR efficiency was observed in the <strong>Weekly Race (Slots)</strong> promo — delivering a <strong>+22.4% GGR uplift</strong> vs the non-promo baseline, at a cost-per-GGR-dollar of $0.18. The <strong>Live Casino Cashback</strong> promo ranked second (+14.1% uplift) but at a higher cost ratio of $0.31. The <strong>Originals Boost</strong> performed below threshold with +3.2% uplift.
+      </div>
+      <div class="stat-inline-grid">
+        <div class="stat-inline">
+          <div class="stat-inline-label">Best promo uplift</div>
+          <div class="stat-inline-val" style="color:var(--accent)">+22.4%</div>
+        </div>
+        <div class="stat-inline">
+          <div class="stat-inline-label">Cost / GGR $</div>
+          <div class="stat-inline-val" style="color:var(--accent2)">$0.18</div>
+        </div>
+        <div class="stat-inline">
+          <div class="stat-inline-label">Promos analysed</div>
+          <div class="stat-inline-val">3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ────── PROMOTIONS ────── -->
+<div id="page-promotions" class="page">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Promotions</div>
+      <div class="page-subtitle">Filtered promo activity · game-level view</div>
+    </div>
+    <div class="topbar-right">
+      <div class="chip">↓ Export</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="section-head"><span class="section-title">Filters</span><span class="section-action">Reset</span></div>
+    <div class="promo-filter-bar">
+      <div class="filter-group">
+        <div class="filter-label">Game Name / Slug</div>
+        <input class="filter-input wide" type="text" placeholder="e.g. sweet-bonanza or Mines"/>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Date From</div>
+        <input class="filter-input short" type="date" value="2026-03-01"/>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Date To</div>
+        <input class="filter-input short" type="date" value="2026-03-18"/>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Min Bet Value ($)</div>
+        <input class="filter-input short" type="number" placeholder="0.00" min="0"/>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Min Payout Multiplier</div>
+        <input class="filter-input short" type="number" placeholder="1.00" min="1"/>
+      </div>
+      <div class="filter-group" style="justify-content:flex-end">
+        <div class="filter-label">&nbsp;</div>
+        <button class="btn btn-accent">Apply Filters</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Game</th>
+            <th>Slug</th>
+            <th>Publisher</th>
+            <th>Market</th>
+            <th>Bet ($)</th>
+            <th>Payout Mult.</th>
+            <th>GGR ($)</th>
+            <th>Promo Tag</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2026-03-18</td><td>Sweet Bonanza</td><td>sweet-bonanza</td><td>Pragmatic Play</td><td>stake.com</td><td>250.00</td><td>480×</td><td>-87,750.00</td><td><span class="tag tag-teal">Weekly Race</span></td></tr>
+          <tr><td>2026-03-18</td><td>Mines</td><td>mines</td><td>Stake Originals</td><td>stake.com</td><td>100.00</td><td>320×</td><td>-31,900.00</td><td><span class="tag tag-green">Originals Boost</span></td></tr>
+          <tr><td>2026-03-17</td><td>Crazy Time</td><td>crazy-time</td><td>Evolution</td><td>stake.dk</td><td>500.00</td><td>200×</td><td>-99,500.00</td><td><span class="tag tag-pink">Live Cashback</span></td></tr>
+          <tr><td>2026-03-17</td><td>Book of Dead</td><td>book-of-dead</td><td>Play'n GO</td><td>stake.us</td><td>150.00</td><td>5,000×</td><td>-749,850.00</td><td><span class="tag tag-teal">Weekly Race</span></td></tr>
+          <tr><td>2026-03-16</td><td>Lightning Roulette</td><td>lightning-roulette</td><td>Evolution</td><td>stake.ca</td><td>200.00</td><td>500×</td><td>-99,800.00</td><td><span class="tag tag-pink">Live Cashback</span></td></tr>
+          <tr><td>2026-03-15</td><td>Dice</td><td>dice</td><td>Stake Originals</td><td>stake.com</td><td>50.00</td><td>990×</td><td>-49,450.00</td><td><span class="tag tag-green">Originals Boost</span></td></tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <div class="table-count">Showing 6 of 18,420 promo events</div>
+        <div class="pagination">
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+          <div class="page-btn">…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ────── STREAMERS ────── -->
+<div id="page-streamers" class="page">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Streamers</div>
+      <div class="page-subtitle">All markets · W12 2026</div>
+    </div>
+    <div class="topbar-right">
+      <select class="filter-input short">
+        <option>All Markets</option>
+        <option>stake.com</option>
+        <option>stake.dk</option>
+        <option>stake.us</option>
+        <option>stake.ca</option>
+      </select>
+      <div class="chip">↓ Export</div>
+    </div>
+  </div>
+  <div class="content">
+    <!-- Summary bar -->
+    <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:24px">
+      <div class="kpi-card green">
+        <div class="kpi-label">Total Streamers</div>
+        <div class="kpi-value">48</div>
+        <div class="kpi-change up">↑ 4 vs last week</div>
+      </div>
+      <div class="kpi-card yellow">
+        <div class="kpi-label">Total Streamer GGR</div>
+        <div class="kpi-value">$842K</div>
+        <div class="kpi-change up">↑ 12.1% vs last week</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Total Wagered</div>
+        <div class="kpi-value">$28.4M</div>
+        <div class="kpi-change up">↑ 9.4% vs last week</div>
+      </div>
+    </div>
+
+    <div class="section-head"><span class="section-title">Streamers</span><span class="section-action">Sort by GGR ↓</span></div>
+    <div class="streamer-grid">
+      <div class="streamer-card">
+        <div class="streamer-head">
+          <div class="streamer-avatar" style="background:rgba(200,241,53,0.15);color:var(--accent)">TR</div>
+          <div>
+            <div class="streamer-name">TrainwreckTV</div>
+            <div class="streamer-market">stake.com</div>
+          </div>
+          <span class="streamer-rank">#1</span>
+        </div>
+        <div class="streamer-stats">
+          <div class="streamer-stat"><span class="streamer-stat-label">Total GGR</span><span class="streamer-stat-val" style="color:var(--accent)">$142,800</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Total Wagered</span><span class="streamer-stat-val">$4.82M</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Sessions</span><span class="streamer-stat-val">12</span></div>
+        </div>
+      </div>
+      <div class="streamer-card">
+        <div class="streamer-head">
+          <div class="streamer-avatar" style="background:rgba(53,241,212,0.15);color:var(--teal)">XQ</div>
+          <div>
+            <div class="streamer-name">xQc</div>
+            <div class="streamer-market">stake.com</div>
+          </div>
+          <span class="streamer-rank">#2</span>
+        </div>
+        <div class="streamer-stats">
+          <div class="streamer-stat"><span class="streamer-stat-label">Total GGR</span><span class="streamer-stat-val" style="color:var(--accent)">$98,400</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Total Wagered</span><span class="streamer-stat-val">$3.31M</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Sessions</span><span class="streamer-stat-val">8</span></div>
+        </div>
+      </div>
+      <div class="streamer-card">
+        <div class="streamer-head">
+          <div class="streamer-avatar" style="background:rgba(241,200,53,0.15);color:var(--accent2)">SL</div>
+          <div>
+            <div class="streamer-name">Sliker</div>
+            <div class="streamer-market">stake.dk</div>
+          </div>
+          <span class="streamer-rank">#3</span>
+        </div>
+        <div class="streamer-stats">
+          <div class="streamer-stat"><span class="streamer-stat-label">Total GGR</span><span class="streamer-stat-val" style="color:var(--accent)">$74,200</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Total Wagered</span><span class="streamer-stat-val">$2.47M</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Sessions</span><span class="streamer-stat-val">15</span></div>
+        </div>
+      </div>
+      <div class="streamer-card">
+        <div class="streamer-head">
+          <div class="streamer-avatar" style="background:rgba(209,53,241,0.15);color:var(--pink)">IK</div>
+          <div>
+            <div class="streamer-name">IcedKofii</div>
+            <div class="streamer-market">stake.us</div>
+          </div>
+          <span class="streamer-rank">#4</span>
+        </div>
+        <div class="streamer-stats">
+          <div class="streamer-stat"><span class="streamer-stat-label">Total GGR</span><span class="streamer-stat-val" style="color:var(--accent)">$61,000</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Total Wagered</span><span class="streamer-stat-val">$2.03M</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Sessions</span><span class="streamer-stat-val">9</span></div>
+        </div>
+      </div>
+      <div class="streamer-card">
+        <div class="streamer-head">
+          <div class="streamer-avatar" style="background:rgba(53,145,241,0.15);color:var(--blue)">MT</div>
+          <div>
+            <div class="streamer-name">MontanaBlack</div>
+            <div class="streamer-market">stake.dk</div>
+          </div>
+          <span class="streamer-rank">#5</span>
+        </div>
+        <div class="streamer-stats">
+          <div class="streamer-stat"><span class="streamer-stat-label">Total GGR</span><span class="streamer-stat-val" style="color:var(--accent)">$52,900</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Total Wagered</span><span class="streamer-stat-val">$1.76M</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Sessions</span><span class="streamer-stat-val">11</span></div>
+        </div>
+      </div>
+      <div class="streamer-card">
+        <div class="streamer-head">
+          <div class="streamer-avatar" style="background:rgba(241,53,96,0.15);color:var(--coral)">NK</div>
+          <div>
+            <div class="streamer-name">Nickmercs</div>
+            <div class="streamer-market">stake.ca</div>
+          </div>
+          <span class="streamer-rank">#6</span>
+        </div>
+        <div class="streamer-stats">
+          <div class="streamer-stat"><span class="streamer-stat-label">Total GGR</span><span class="streamer-stat-val" style="color:var(--accent)">$48,100</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Total Wagered</span><span class="streamer-stat-val">$1.60M</span></div>
+          <div class="streamer-stat"><span class="streamer-stat-label">Sessions</span><span class="streamer-stat-val">7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full table below -->
+    <div class="section-head"><span class="section-title">All Streamers</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th><th>Streamer</th><th>Market</th><th>Sessions</th><th>Wagered ($)</th><th>GGR ($)</th><th>GGR / Session</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>#1</td><td>TrainwreckTV</td><td><span class="tag tag-green">stake.com</span></td><td>12</td><td>4,820,000</td><td style="color:var(--accent)">142,800</td><td>11,900</td></tr>
+          <tr><td>#2</td><td>xQc</td><td><span class="tag tag-green">stake.com</span></td><td>8</td><td>3,310,000</td><td style="color:var(--accent)">98,400</td><td>12,300</td></tr>
+          <tr><td>#3</td><td>Sliker</td><td><span class="tag tag-teal">stake.dk</span></td><td>15</td><td>2,470,000</td><td style="color:var(--accent)">74,200</td><td>4,947</td></tr>
+          <tr><td>#4</td><td>IcedKofii</td><td><span class="tag tag-pink">stake.us</span></td><td>9</td><td>2,030,000</td><td style="color:var(--accent)">61,000</td><td>6,778</td></tr>
+          <tr><td>#5</td><td>MontanaBlack</td><td><span class="tag tag-teal">stake.dk</span></td><td>11</td><td>1,760,000</td><td style="color:var(--accent)">52,900</td><td>4,809</td></tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <div class="table-count">Showing 5 of 48 streamers</div>
+        <div class="pagination">
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ── 6-12 CHART DATA ──────────────────────────────────────────────
+const WEEKS  = ['W6','W7','W8','W9','W10','W11'];
+const MONTHS = ['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb'];
+const LABELS = [...WEEKS, ...MONTHS];
+
+const metrics = [
+  {
+    id:'g1', cls:'c-teal', category:'Wager Share', title:'Only on Stake',
+    currentVal:'18.4%', wow:'+1.2%', wowUp:true, mom:'-0.8%', momUp:false, yoy:'+4.1%', yoyUp:true,
+    cur: [16.1,17.4,15.8,16.9,17.6,18.4, 14.2,14.8,15.1,15.6,16.0,16.4,16.9,17.1,17.5,17.8,18.0,18.4],
+    prev:[12.3,12.8,12.1,13.0,13.4,13.9, 11.0,11.4,11.8,12.0,12.5,12.8,13.0,13.3,13.5,13.8,14.0,14.2],
+    fmt: v => v.toFixed(1)+'%'
+  },
+  {
+    id:'g2', cls:'c-purple', category:'Wager Share', title:'Stake Engine',
+    currentVal:'31.2%', wow:'+0.6%', wowUp:true, mom:'-1.4%', momUp:false, yoy:'+7.8%', yoyUp:true,
+    cur: [29.0,30.1,28.4,29.8,30.5,31.2, 24.0,24.8,25.4,26.0,26.8,27.4,27.9,28.5,29.0,29.4,30.1,31.2],
+    prev:[22.0,22.8,22.1,23.0,23.4,23.9, 20.0,20.4,20.8,21.2,21.6,22.0,22.2,22.6,22.9,23.1,23.4,23.8],
+    fmt: v => v.toFixed(1)+'%'
+  },
+  {
+    id:'g3', cls:'c-blue', category:'Publishers', title:'Active Publishers',
+    currentVal:'142', wow:'+3', wowUp:true, mom:'+5', momUp:true, yoy:'+22', yoyUp:true,
+    cur: [128,132,129,135,138,142, 108,110,112,114,116,118,120,124,128,132,136,142],
+    prev:[104,106,105,108,110,112, 96,97,98,100,101,102,104,105,107,108,110,112],
+    fmt: v => Math.round(v).toString()
+  },
+  {
+    id:'g4', cls:'c-amber', category:'Publishers', title:'Active 3rd Party',
+    currentVal:'89', wow:'+2', wowUp:true, mom:'-1', momUp:false, yoy:'+14', yoyUp:true,
+    cur: [81,83,80,84,86,89, 68,69,70,71,72,73,74,76,78,80,83,89],
+    prev:[68,69,68,70,71,73, 60,61,62,63,64,65,66,67,68,69,70,73],
+    fmt: v => Math.round(v).toString()
+  },
+  {
+    id:'g5', cls:'c-pink', category:'Casino GGR Split', title:'GGR — Originals',
+    currentVal:'10%', wow:'+0.3%', wowUp:true, mom:'-0.5%', momUp:false, yoy:'+2.1%', yoyUp:true,
+    cur: [8.8,9.2,8.6,9.1,9.5,10.0, 7.0,7.2,7.5,7.7,8.0,8.2,8.4,8.7,9.0,9.2,9.5,10.0],
+    prev:[6.5,6.8,6.4,6.7,7.0,7.3, 5.5,5.7,5.9,6.0,6.2,6.4,6.5,6.7,6.8,7.0,7.1,7.3],
+    fmt: v => v.toFixed(1)+'%'
+  },
+  {
+    id:'g6', cls:'c-green', category:'Casino Active Split', title:'Active — Only on Stake',
+    currentVal:'10%', wow:'+0.5%', wowUp:true, mom:'+0.2%', momUp:true, yoy:'+3.4%', yoyUp:true,
+    cur: [8.0,8.6,8.1,8.9,9.4,10.0, 6.2,6.5,6.8,7.0,7.3,7.6,7.9,8.2,8.5,8.8,9.2,10.0],
+    prev:[5.5,5.8,5.4,5.7,6.0,6.3, 4.5,4.7,4.9,5.0,5.2,5.4,5.5,5.7,5.8,6.0,6.1,6.3],
+    fmt: v => v.toFixed(1)+'%'
+  }
+];
+
+function badge(val, up) {
+  const cls = up ? 'up' : 'down';
+  const arrow = up ? '▲' : '▼';
+  return `<div class="g-badge ${cls}">${arrow} ${val}</div>`;
+}
+
+function buildCard(m) {
+  return `
+  <div class="goal-612-card ${m.cls}">
+    <div class="goal-612-top">
+      <div class="goal-612-meta">
+        <div class="goal-612-category">${m.category}</div>
+        <div class="goal-612-title">${m.title}</div>
+        <div class="goal-612-value">${m.currentVal}</div>
+      </div>
+      <div class="goal-612-badges" style="flex-direction:column;align-items:flex-end;gap:4px">
+        <div style="display:flex;gap:5px;align-items:center">
+          <span class="g-badge-label">WoW</span>${badge(m.wow, m.wowUp)}
+          <span class="g-badge-label">MoM</span>${badge(m.mom, m.momUp)}
+          <span class="g-badge-label">YoY</span>${badge(m.yoy, m.yoyUp)}
+        </div>
+      </div>
+    </div>
+    <div class="goal-612-chart-wrap" style="position:relative">
+      <div class="goal-612-divider"></div>
+      <canvas id="${m.id}" style="display:block;width:100%;height:110px"></canvas>
+    </div>
+    <div class="goal-612-legend">
+      <div class="legend-item"><div class="legend-line" style="background:#4d6fff"></div> Current Year</div>
+      <div class="legend-item"><div class="legend-line" style="background:#f13560;opacity:0.6"></div> Previous Year</div>
+      <div style="margin-left:auto;font-size:9px;font-family:var(--font-mono);color:var(--muted)">W6–W11 · Mar–Feb</div>
+    </div>
+  </div>`;
+}
+
+// Render cards
+const grid = document.getElementById('goals-612-grid');
+grid.innerHTML = metrics.map(buildCard).join('');
+
+// Vertical divider plugin — draws the week/month separator
+const dividerPlugin = {
+  id: 'divider612',
+  afterDraw(chart) {
+    const {ctx, chartArea:{top,bottom}, scales:{x}} = chart;
+    const xPx = x.getPixelForValue(5.5);
+    ctx.save();
+    ctx.setLineDash([3,3]);
+    ctx.strokeStyle = 'rgba(130,135,200,0.25)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(xPx, top);
+    ctx.lineTo(xPx, bottom);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+// Point label plugin — shows value on last current-year point
+const pointLabelPlugin = {
+  id: 'pointLabels',
+  afterDatasetsDraw(chart) {
+    const {ctx, data} = chart;
+    chart.data.datasets.forEach((ds, di) => {
+      if (di !== 0) return; // only label current year
+      const meta = chart.getDatasetMeta(di);
+      const last = meta.data[meta.data.length - 1];
+      if (!last) return;
+      const fmt = chart._customFmt || (v => v);
+      ctx.save();
+      ctx.font = '500 9px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#4d6fff';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(fmt(ds.data[ds.data.length - 1]), last.x + 1, last.y - 3);
+      ctx.restore();
+    });
+  }
+};
+
+Chart.register(dividerPlugin, pointLabelPlugin);
+
+// Build each chart after the DOM is ready
+requestAnimationFrame(() => {
+  metrics.forEach(m => {
+    const canvas = document.getElementById(m.id);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: LABELS,
+        datasets: [
+          {
+            label: 'Current Year',
+            data: m.cur,
+            borderColor: '#4d6fff',
+            borderWidth: 2,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            pointHoverBackgroundColor: '#4d6fff',
+            tension: 0.3,
+            fill: false,
+          },
+          {
+            label: 'Previous Year',
+            data: m.prev,
+            borderColor: 'rgba(241,53,96,0.55)',
+            borderWidth: 1.5,
+            pointRadius: 0,
+            pointHoverRadius: 3,
+            pointHoverBackgroundColor: '#f13560',
+            tension: 0.3,
+            fill: false,
+            borderDash: [],
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        layout: { padding: { top: 14, right: 8, bottom: 0, left: 0 } },
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1a1b40',
+            titleColor: '#e8eaf8',
+            bodyColor: '#6b6f9e',
+            borderColor: '#272860',
+            borderWidth: 1,
+            titleFont: { family: '"JetBrains Mono", monospace', size: 10 },
+            bodyFont: { family: '"JetBrains Mono", monospace', size: 10 },
+            callbacks: {
+              label: item => `  ${item.dataset.label}: ${m.fmt(item.raw)}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(30,32,80,0.8)', lineWidth: 0.5 },
+            border: { display: false },
+            ticks: {
+              color: '#4a4e70',
+              font: { family: '"JetBrains Mono", monospace', size: 8.5 },
+              maxRotation: 0,
+              autoSkip: false,
+              callback(val, i) {
+                const skip = [1,2,3,4, 7,8,9,10,11,12,13,14,15,16];
+                return skip.includes(i) ? '' : LABELS[i];
+              }
+            }
+          },
+          y: {
+            position: 'left',
+            grid: { color: 'rgba(30,32,80,0.8)', lineWidth: 0.5 },
+            border: { display: false },
+            ticks: {
+              color: '#4a4e70',
+              font: { family: '"JetBrains Mono", monospace', size: 8.5 },
+              maxTicksLimit: 4,
+              callback: v => m.fmt(v)
+            }
+          }
+        }
+      }
+    });
+    chart._customFmt = m.fmt;
+  });
+});
+</script>
+
+<script>
+function goto(section) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + section).classList.add('active');
+  const items = document.querySelectorAll('.nav-item');
+  const labels = ['analytics','data','statistics','promotions','streamers'];
+  const idx = labels.indexOf(section);
+  if (idx > -1) items[idx].classList.add('active');
+}
+
+// Table tab switching on Data page
+document.querySelectorAll('.table-tab').forEach((tab, i) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.table-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

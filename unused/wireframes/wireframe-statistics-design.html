@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistics Page — Design Variations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f0f2f5;
+      padding: 40px 24px;
+      min-height: 100vh;
+    }
+    .page-header {
+      max-width: 1100px;
+      margin: 0 auto 32px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .page-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #131333;
+    }
+    .page-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #6b7280;
+    }
+    .variation-wrapper {
+      max-width: 1100px;
+      margin: 0 auto 28px;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .variation-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+    }
+    .variation-badge {
+      background: #001bfa;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+    .variation-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #131333;
+    }
+    .variation-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .variation-body {
+      padding: 28px 24px;
+      background: #edf0f4;
+    }
+
+    /* ── SHARED AREA CHART SVG helper (inline in each variation) ── */
+  </style>
+</head>
+<body>
+
+<div class="page-header">
+  <span class="page-title">Statistics Page — Design Variations</span>
+  <span class="page-sub">6 variations · buttons, fonts, chart styling</span>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- VARIATION 1: Clean Raleway                                      -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="variation-wrapper">
+  <div class="variation-badge-row">
+    <span class="variation-badge">V1</span>
+    <span class="variation-label">Clean Raleway</span>
+    <span class="variation-desc">Raleway throughout · #001bfa buttons 12px radius · smooth area chart · 36px stat values</span>
+  </div>
+  <div class="variation-body">
+
+    <!-- Query card -->
+    <div style="background:#fff; border-radius:20px; padding:24px; margin-bottom:20px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+        <span style="font-family:'Raleway',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; background:#edf0f4; color:#001bfa; border:1px solid #c7d0ff; padding:4px 12px; border-radius:8px;">Claude Analyser</span>
+        <span style="font-family:'Raleway',sans-serif; font-size:12px; color:#9ca3af;">Natural language → statistical insight</span>
+      </div>
+      <textarea
+        placeholder="Ask a statistical question — e.g. 'Is there a correlation between weekly GGR and active user count for stake.com in 2024?'"
+        style="width:100%; height:80px; resize:none; border:1.5px solid #e5e7eb; border-radius:12px; padding:14px 16px; font-family:'Raleway',sans-serif; font-size:14px; font-weight:400; color:#131333; background:#fafbfc; outline:none; line-height:1.5;"
+      ></textarea>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button style="font-family:'Raleway',sans-serif; font-size:12px; font-weight:500; background:#edf0f4; color:#374151; border:1px solid #d1d5db; border-radius:20px; padding:6px 14px; cursor:pointer;">GGR vs Active Users correlation</button>
+          <button style="font-family:'Raleway',sans-serif; font-size:12px; font-weight:500; background:#edf0f4; color:#374151; border:1px solid #d1d5db; border-radius:20px; padding:6px 14px; cursor:pointer;">Bet count trend last 12 weeks</button>
+          <button style="font-family:'Raleway',sans-serif; font-size:12px; font-weight:500; background:#edf0f4; color:#374151; border:1px solid #d1d5db; border-radius:20px; padding:6px 14px; cursor:pointer;">Top game publishers by wagered</button>
+        </div>
+        <button style="font-family:'Raleway',sans-serif; font-size:14px; font-weight:600; background:#001bfa; color:#fff; border:none; border-radius:12px; padding:12px 28px; cursor:pointer; white-space:nowrap;">Analyse</button>
+      </div>
+    </div>
+
+    <!-- Result row: chart + stats -->
+    <div style="display:grid; grid-template-columns:1fr 280px; gap:20px; align-items:start;">
+
+      <!-- Chart card -->
+      <div style="background:#fff; border-radius:20px; padding:24px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-family:'Raleway',sans-serif; font-size:15px; font-weight:700; color:#131333;">GGR vs Active Users — stake.com 2024</span>
+          <span style="font-family:'Raleway',sans-serif; font-size:11px; color:#9ca3af;">Weekly · W1–W52</span>
+        </div>
+        <p style="font-family:'Raleway',sans-serif; font-size:12px; color:#6b7280; margin-bottom:18px;">Strong positive correlation detected between gross gaming revenue and weekly active users.</p>
+        <svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:180px; display:block;">
+          <defs>
+            <linearGradient id="v1grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#001bfa" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#001bfa" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid lines -->
+          <line x1="40" y1="20" x2="620" y2="20" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="40" y1="60" x2="620" y2="60" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="40" y1="100" x2="620" y2="100" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="40" y1="140" x2="620" y2="140" stroke="#f3f4f6" stroke-width="1"/>
+          <!-- Y labels -->
+          <text x="35" y="24" text-anchor="end" font-family="Raleway,sans-serif" font-size="9" fill="#9ca3af">$5M</text>
+          <text x="35" y="64" text-anchor="end" font-family="Raleway,sans-serif" font-size="9" fill="#9ca3af">$4M</text>
+          <text x="35" y="104" text-anchor="end" font-family="Raleway,sans-serif" font-size="9" fill="#9ca3af">$3M</text>
+          <text x="35" y="144" text-anchor="end" font-family="Raleway,sans-serif" font-size="9" fill="#9ca3af">$2M</text>
+          <!-- X labels -->
+          <text x="40" y="165" text-anchor="middle" font-family="Raleway,sans-serif" font-size="9" fill="#9ca3af">Jan</text>
+          <text x="155" y="165" text-anchor="middle" font-family="Raleway,sans-serif" font-size="9" fill="#9ca3af">Apr</text>
+          <text x="270" y="165" text-anchor="middle" font-family="Raleway,sans-serif" font-size="9" fill="#9ca3af">Jul</text>
+          <text x="385" y="165" text-anchor="middle" font-family="Raleway,sans-serif" font-size="9" fill="#9ca3af">Oct</text>
+          <text x="620" y="165" text-anchor="middle" font-family="Raleway,sans-serif" font-size="9" fill="#9ca3af">Dec</text>
+          <!-- Area fill -->
+          <path d="M40,130 C80,120 110,110 155,95 C200,80 230,75 270,65 C310,55 340,50 385,42 C420,36 460,32 500,28 C540,24 580,22 620,20 L620,155 L40,155 Z" fill="url(#v1grad)"/>
+          <!-- Line -->
+          <path d="M40,130 C80,120 110,110 155,95 C200,80 230,75 270,65 C310,55 340,50 385,42 C420,36 460,32 500,28 C540,24 580,22 620,20" fill="none" stroke="#001bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- End dot -->
+          <circle cx="620" cy="20" r="4" fill="#001bfa"/>
+        </svg>
+      </div>
+
+      <!-- Stat cards -->
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#fff; border-radius:16px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #e5e7eb;">
+          <div style="font-family:'Raleway',sans-serif; font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:6px;">Pearson r</div>
+          <div style="font-family:'Raleway',sans-serif; font-size:36px; font-weight:700; color:#001bfa; line-height:1;">0.847</div>
+          <div style="font-family:'Raleway',sans-serif; font-size:11px; color:#6b7280; margin-top:4px;">Strong positive</div>
+        </div>
+        <div style="background:#fff; border-radius:16px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #e5e7eb;">
+          <div style="font-family:'Raleway',sans-serif; font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:6px;">p-value</div>
+          <div style="font-family:'Raleway',sans-serif; font-size:36px; font-weight:700; color:#131333; line-height:1;">&lt;0.001</div>
+          <div style="font-family:'Raleway',sans-serif; font-size:11px; color:#6b7280; margin-top:4px;">Highly significant</div>
+        </div>
+        <div style="background:#fff; border-radius:16px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #e5e7eb;">
+          <div style="font-family:'Raleway',sans-serif; font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:6px;">R² Score</div>
+          <div style="font-family:'Raleway',sans-serif; font-size:36px; font-weight:700; color:#807cff; line-height:1;">0.717</div>
+          <div style="font-family:'Raleway',sans-serif; font-size:11px; color:#6b7280; margin-top:4px;">71.7% variance explained</div>
+        </div>
+        <div style="background:#fff; border-radius:16px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #e5e7eb;">
+          <div style="font-family:'Raleway',sans-serif; font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:6px;">Sample n</div>
+          <div style="font-family:'Raleway',sans-serif; font-size:36px; font-weight:700; color:#131333; line-height:1;">52</div>
+          <div style="font-family:'Raleway',sans-serif; font-size:11px; color:#6b7280; margin-top:4px;">Weekly data points</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interpretation -->
+    <div style="background:#fff; border-radius:16px; padding:18px 22px; margin-top:20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border-left:4px solid #001bfa;">
+      <div style="font-family:'Raleway',sans-serif; font-size:12px; font-weight:700; color:#001bfa; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;">Interpretation</div>
+      <p style="font-family:'Raleway',sans-serif; font-size:13px; color:#374151; line-height:1.6;">There is a <strong>strong positive correlation (r = 0.847)</strong> between weekly GGR and active users on stake.com throughout 2024. The relationship is statistically significant (p &lt; 0.001) and the model explains 71.7% of variance in GGR — suggesting active user growth is a reliable leading indicator of revenue performance.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- VARIATION 2: Compact Modern                                     -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="variation-wrapper">
+  <div class="variation-badge-row">
+    <span class="variation-badge">V2</span>
+    <span class="variation-label">Compact Modern</span>
+    <span class="variation-desc">Figtree · dense layout · inline pill button · horizontal stat strip · thin chart line</span>
+  </div>
+  <div class="variation-body" style="background:#edf0f4;">
+
+    <!-- Query card compact -->
+    <div style="background:#fff; border-radius:20px; padding:18px 20px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <span style="font-family:'Figtree',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; background:#edf0f4; color:#001bfa; border:1px solid #c7d0ff; padding:3px 10px; border-radius:6px;">Claude Analyser</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:flex-start;">
+        <textarea
+          placeholder="Ask a statistical question about your casino data..."
+          style="flex:1; height:60px; resize:none; border:1px solid #e5e7eb; border-radius:8px; padding:10px 12px; font-family:'Figtree',sans-serif; font-size:13px; color:#131333; background:#fafbfc; outline:none; line-height:1.4;"
+        ></textarea>
+        <button style="font-family:'Figtree',sans-serif; font-size:10px; font-weight:600; background:#001bfa; color:#fff; border:none; border-radius:8px; padding:10px 16px; cursor:pointer; white-space:nowrap; margin-top:0; align-self:flex-end;">Analyse →</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;">
+        <button style="font-family:'Figtree',sans-serif; font-size:10px; font-weight:500; background:#f9fafb; color:#6b7280; border:1px solid #e5e7eb; border-radius:8px; padding:4px 10px; cursor:pointer;">GGR vs Users</button>
+        <button style="font-family:'Figtree',sans-serif; font-size:10px; font-weight:500; background:#f9fafb; color:#6b7280; border:1px solid #e5e7eb; border-radius:8px; padding:4px 10px; cursor:pointer;">Bet count trend</button>
+        <button style="font-family:'Figtree',sans-serif; font-size:10px; font-weight:500; background:#f9fafb; color:#6b7280; border:1px solid #e5e7eb; border-radius:8px; padding:4px 10px; cursor:pointer;">Top publishers</button>
+      </div>
+    </div>
+
+    <!-- Stat strip -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px;">
+      <div style="background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+        <div style="font-family:'Figtree',sans-serif; font-size:10px; color:#9ca3af; margin-bottom:4px;">Pearson r</div>
+        <div style="font-family:'Figtree',sans-serif; font-size:22px; font-weight:600; color:#001bfa;">0.847</div>
+        <div style="font-family:'Figtree',sans-serif; font-size:10px; color:#6b7280;">Strong +</div>
+      </div>
+      <div style="background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+        <div style="font-family:'Figtree',sans-serif; font-size:10px; color:#9ca3af; margin-bottom:4px;">p-value</div>
+        <div style="font-family:'Figtree',sans-serif; font-size:22px; font-weight:600; color:#131333;">&lt;0.001</div>
+        <div style="font-family:'Figtree',sans-serif; font-size:10px; color:#6b7280;">Significant</div>
+      </div>
+      <div style="background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+        <div style="font-family:'Figtree',sans-serif; font-size:10px; color:#9ca3af; margin-bottom:4px;">R²</div>
+        <div style="font-family:'Figtree',sans-serif; font-size:22px; font-weight:600; color:#807cff;">0.717</div>
+        <div style="font-family:'Figtree',sans-serif; font-size:10px; color:#6b7280;">71.7% variance</div>
+      </div>
+      <div style="background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+        <div style="font-family:'Figtree',sans-serif; font-size:10px; color:#9ca3af; margin-bottom:4px;">n</div>
+        <div style="font-family:'Figtree',sans-serif; font-size:22px; font-weight:600; color:#131333;">52</div>
+        <div style="font-family:'Figtree',sans-serif; font-size:10px; color:#6b7280;">Data points</div>
+      </div>
+    </div>
+
+    <!-- Chart card compact -->
+    <div style="background:#fff; border-radius:20px; padding:20px 22px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px;">
+        <span style="font-family:'Figtree',sans-serif; font-size:13px; font-weight:600; color:#131333;">GGR vs Active Users — stake.com 2024</span>
+        <span style="font-family:'Figtree',sans-serif; font-size:10px; color:#9ca3af;">W1 – W52</span>
+      </div>
+      <svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:150px; display:block;">
+        <defs>
+          <linearGradient id="v2grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#001bfa" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#001bfa" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Minimal grid: 3 lines -->
+        <line x1="40" y1="20" x2="620" y2="20" stroke="#f3f4f6" stroke-width="1"/>
+        <line x1="40" y1="75" x2="620" y2="75" stroke="#f3f4f6" stroke-width="1"/>
+        <line x1="40" y1="130" x2="620" y2="130" stroke="#f3f4f6" stroke-width="1"/>
+        <!-- Y labels (3 only) -->
+        <text x="35" y="24" text-anchor="end" font-family="Figtree,sans-serif" font-size="9" fill="#9ca3af">$5M</text>
+        <text x="35" y="79" text-anchor="end" font-family="Figtree,sans-serif" font-size="9" fill="#9ca3af">$3M</text>
+        <text x="35" y="134" text-anchor="end" font-family="Figtree,sans-serif" font-size="9" fill="#9ca3af">$1M</text>
+        <!-- X labels -->
+        <text x="40" y="146" text-anchor="middle" font-family="Figtree,sans-serif" font-size="9" fill="#9ca3af">Jan</text>
+        <text x="247" y="146" text-anchor="middle" font-family="Figtree,sans-serif" font-size="9" fill="#9ca3af">Jul</text>
+        <text x="620" y="146" text-anchor="middle" font-family="Figtree,sans-serif" font-size="9" fill="#9ca3af">Dec</text>
+        <!-- Area -->
+        <path d="M40,120 C80,112 120,104 160,90 C200,76 240,70 280,60 C320,50 360,44 400,38 C440,32 480,28 520,24 C560,21 590,20 620,18 L620,130 L40,130 Z" fill="url(#v2grad)"/>
+        <!-- Thin line 1.5px -->
+        <path d="M40,120 C80,112 120,104 160,90 C200,76 240,70 280,60 C320,50 360,44 400,38 C440,32 480,28 520,24 C560,21 590,20 620,18" fill="none" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="620" cy="18" r="3" fill="#001bfa"/>
+      </svg>
+      <p style="font-family:'Figtree',sans-serif; font-size:11px; color:#9ca3af; margin-top:10px;">Strong positive correlation (r = 0.847) — active user growth reliably precedes GGR increases.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- VARIATION 3: Dark Chart                                         -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="variation-wrapper">
+  <div class="variation-badge-row">
+    <span class="variation-badge">V3</span>
+    <span class="variation-label">Dark Chart</span>
+    <span class="variation-desc">Chart on #131333 dark card · teal line + gradient · dark buttons · teal stat values</span>
+  </div>
+  <div class="variation-body" style="background:#edf0f4;">
+
+    <!-- Query card -->
+    <div style="background:#fff; border-radius:20px; padding:22px 24px; margin-bottom:20px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <span style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; background:#edf0f4; color:#001bfa; border:1px solid #c7d0ff; padding:3px 10px; border-radius:6px;">Claude Analyser</span>
+      </div>
+      <textarea
+        placeholder="Ask a statistical question about your casino data..."
+        style="width:100%; height:72px; resize:none; border:1.5px solid #e5e7eb; border-radius:12px; padding:12px 14px; font-family:'Inter',sans-serif; font-size:14px; color:#131333; background:#fafbfc; outline:none; line-height:1.5;"
+      ></textarea>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+        <div style="display:flex; gap:8px;">
+          <button style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; background:#131333; color:#e8eaf8; border:none; border-radius:20px; padding:6px 14px; cursor:pointer;">GGR vs Users</button>
+          <button style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; background:#131333; color:#e8eaf8; border:none; border-radius:20px; padding:6px 14px; cursor:pointer;">Bet count trend</button>
+          <button style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; background:#131333; color:#e8eaf8; border:none; border-radius:20px; padding:6px 14px; cursor:pointer;">Top publishers</button>
+        </div>
+        <button style="font-family:'Inter',sans-serif; font-size:13px; font-weight:600; background:#131333; color:#2ff3c1; border:none; border-radius:12px; padding:11px 26px; cursor:pointer;">Analyse</button>
+      </div>
+    </div>
+
+    <!-- Result row -->
+    <div style="display:grid; grid-template-columns:1fr 260px; gap:20px; align-items:start;">
+
+      <!-- Dark chart card -->
+      <div style="background:#131333; border-radius:20px; padding:24px; box-shadow:0 4px 16px rgba(0,0,0,0.2);">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-family:'Inter',sans-serif; font-size:14px; font-weight:600; color:#e8eaf8;">GGR vs Active Users — stake.com 2024</span>
+          <span style="font-family:'Inter',sans-serif; font-size:10px; color:#6b6f9e;">W1 – W52</span>
+        </div>
+        <p style="font-family:'Inter',sans-serif; font-size:11px; color:#6b6f9e; margin-bottom:18px;">Strong positive correlation detected</p>
+        <svg viewBox="0 0 580 170" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:170px; display:block;">
+          <defs>
+            <linearGradient id="v3grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2ff3c1" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#2ff3c1" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid lines dark -->
+          <line x1="35" y1="20" x2="560" y2="20" stroke="#1e2050" stroke-width="1"/>
+          <line x1="35" y1="60" x2="560" y2="60" stroke="#1e2050" stroke-width="1"/>
+          <line x1="35" y1="100" x2="560" y2="100" stroke="#1e2050" stroke-width="1"/>
+          <line x1="35" y1="140" x2="560" y2="140" stroke="#1e2050" stroke-width="1"/>
+          <!-- Y labels teal -->
+          <text x="30" y="24" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#6b6f9e">$5M</text>
+          <text x="30" y="64" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#6b6f9e">$4M</text>
+          <text x="30" y="104" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#6b6f9e">$3M</text>
+          <text x="30" y="144" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#6b6f9e">$2M</text>
+          <!-- X labels -->
+          <text x="35" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6b6f9e">Jan</text>
+          <text x="180" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6b6f9e">Apr</text>
+          <text x="298" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6b6f9e">Jul</text>
+          <text x="416" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6b6f9e">Oct</text>
+          <text x="560" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6b6f9e">Dec</text>
+          <!-- Teal area -->
+          <path d="M35,128 C80,118 115,108 160,93 C205,78 240,72 280,60 C320,48 355,43 400,36 C435,30 475,26 520,23 C540,21 550,20 560,19 L560,145 L35,145 Z" fill="url(#v3grad)"/>
+          <!-- Teal line -->
+          <path d="M35,128 C80,118 115,108 160,93 C205,78 240,72 280,60 C320,48 355,43 400,36 C435,30 475,26 520,23 C540,21 550,20 560,19" fill="none" stroke="#2ff3c1" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="560" cy="19" r="4" fill="#2ff3c1"/>
+        </svg>
+      </div>
+
+      <!-- Stat cards dark values teal -->
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#131333; border-radius:16px; padding:16px 18px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#6b6f9e; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:6px;">Pearson r</div>
+          <div style="font-family:'Inter',sans-serif; font-size:32px; font-weight:700; color:#2ff3c1; line-height:1;">0.847</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#6b6f9e; margin-top:4px;">Strong positive</div>
+        </div>
+        <div style="background:#131333; border-radius:16px; padding:16px 18px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#6b6f9e; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:6px;">p-value</div>
+          <div style="font-family:'Inter',sans-serif; font-size:32px; font-weight:700; color:#e8eaf8; line-height:1;">&lt;0.001</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#6b6f9e; margin-top:4px;">Highly significant</div>
+        </div>
+        <div style="background:#131333; border-radius:16px; padding:16px 18px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#6b6f9e; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:6px;">R²</div>
+          <div style="font-family:'Inter',sans-serif; font-size:32px; font-weight:700; color:#807cff; line-height:1;">0.717</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#6b6f9e; margin-top:4px;">71.7% explained</div>
+        </div>
+        <div style="background:#131333; border-radius:16px; padding:16px 18px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#6b6f9e; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:6px;">n</div>
+          <div style="font-family:'Inter',sans-serif; font-size:32px; font-weight:700; color:#e8eaf8; line-height:1;">52</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#6b6f9e; margin-top:4px;">Weekly points</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interpretation -->
+    <div style="background:#fff; border-radius:16px; padding:16px 20px; margin-top:20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border-left:4px solid #2ff3c1;">
+      <div style="font-family:'Inter',sans-serif; font-size:11px; font-weight:700; color:#2ff3c1; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;">Interpretation</div>
+      <p style="font-family:'Inter',sans-serif; font-size:13px; color:#374151; line-height:1.6;">Strong positive correlation (r = 0.847) between weekly GGR and active users on stake.com throughout 2024. The model explains 71.7% of GGR variance — active user count is a reliable leading revenue indicator.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- VARIATION 4: Minimal Flat                                       -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="variation-wrapper">
+  <div class="variation-badge-row">
+    <span class="variation-badge">V4</span>
+    <span class="variation-label">Minimal Flat</span>
+    <span class="variation-desc">No shadows · 1px borders only · line + dots chart (no fill) · stats inline · outline buttons</span>
+  </div>
+  <div class="variation-body" style="background:#edf0f4;">
+
+    <!-- Query card flat -->
+    <div style="background:#fff; border-radius:20px; padding:22px 24px; margin-bottom:20px; border:1px solid #d1d5db;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <span style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:#001bfa; border:1px solid #001bfa; padding:3px 10px; border-radius:6px;">Claude Analyser</span>
+      </div>
+      <textarea
+        placeholder="Ask a statistical question about your casino data..."
+        style="width:100%; height:72px; resize:none; border:1px solid #d1d5db; border-radius:8px; padding:12px 14px; font-family:'Inter',sans-serif; font-size:13px; color:#131333; background:#fff; outline:none; line-height:1.5;"
+      ></textarea>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+        <div style="display:flex; gap:8px;">
+          <button style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; background:transparent; color:#001bfa; border:1px solid #001bfa; border-radius:6px; padding:5px 12px; cursor:pointer;">GGR vs Users</button>
+          <button style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; background:transparent; color:#001bfa; border:1px solid #001bfa; border-radius:6px; padding:5px 12px; cursor:pointer;">Bet count trend</button>
+          <button style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; background:transparent; color:#001bfa; border:1px solid #001bfa; border-radius:6px; padding:5px 12px; cursor:pointer;">Top publishers</button>
+        </div>
+        <button style="font-family:'Inter',sans-serif; font-size:13px; font-weight:600; background:transparent; color:#001bfa; border:1.5px solid #001bfa; border-radius:8px; padding:10px 22px; cursor:pointer;">Analyse</button>
+      </div>
+    </div>
+
+    <!-- Chart card flat with inline stats -->
+    <div style="background:#fff; border-radius:20px; padding:24px; border:1px solid #d1d5db;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:4px;">
+        <span style="font-family:'Inter',sans-serif; font-size:14px; font-weight:600; color:#131333;">GGR vs Active Users — stake.com 2024</span>
+        <!-- Inline stats -->
+        <span style="font-family:'Inter',sans-serif; font-size:11px; color:#6b7280;">r=0.847 &nbsp;·&nbsp; p&lt;0.001 &nbsp;·&nbsp; R²=0.717 &nbsp;·&nbsp; n=52</span>
+      </div>
+      <p style="font-family:'Inter',sans-serif; font-size:11px; color:#9ca3af; margin-bottom:18px;">Weekly data points · 2024</p>
+      <svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:170px; display:block;">
+        <!-- Minimal grid -->
+        <line x1="40" y1="20" x2="620" y2="20" stroke="#f3f4f6" stroke-width="1"/>
+        <line x1="40" y1="95" x2="620" y2="95" stroke="#f3f4f6" stroke-width="1"/>
+        <line x1="40" y1="150" x2="620" y2="150" stroke="#f3f4f6" stroke-width="1"/>
+        <!-- Y labels -->
+        <text x="35" y="24" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$5M</text>
+        <text x="35" y="99" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$3M</text>
+        <text x="35" y="154" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$1M</text>
+        <!-- X labels -->
+        <text x="40" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Jan</text>
+        <text x="180" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Apr</text>
+        <text x="330" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Jul</text>
+        <text x="480" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Oct</text>
+        <text x="620" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Dec</text>
+        <!-- Line only, no fill -->
+        <path d="M40,130 C90,120 130,110 180,95 C230,80 270,73 320,62 C370,51 410,44 460,37 C500,31 550,26 590,22 C600,21 610,20 620,19" fill="none" stroke="#001bfa" stroke-width="2" stroke-linecap="round"/>
+        <!-- Dots at data points -->
+        <circle cx="40" cy="130" r="3.5" fill="#fff" stroke="#001bfa" stroke-width="1.5"/>
+        <circle cx="130" cy="110" r="3.5" fill="#fff" stroke="#001bfa" stroke-width="1.5"/>
+        <circle cx="230" cy="80" r="3.5" fill="#fff" stroke="#001bfa" stroke-width="1.5"/>
+        <circle cx="330" cy="62" r="3.5" fill="#fff" stroke="#001bfa" stroke-width="1.5"/>
+        <circle cx="430" cy="41" r="3.5" fill="#fff" stroke="#001bfa" stroke-width="1.5"/>
+        <circle cx="530" cy="25" r="3.5" fill="#fff" stroke="#001bfa" stroke-width="1.5"/>
+        <circle cx="620" cy="19" r="3.5" fill="#001bfa" stroke="#001bfa" stroke-width="1.5"/>
+      </svg>
+      <div style="border-top:1px solid #f3f4f6; margin-top:16px; padding-top:14px;">
+        <p style="font-family:'Inter',sans-serif; font-size:12px; color:#374151; line-height:1.6;">Strong positive correlation (r = 0.847) — active user growth is a reliable leading indicator of GGR. The model explains 71.7% of revenue variance (R² = 0.717, p &lt; 0.001).</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- VARIATION 5: Bold Accent                                        -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="variation-wrapper">
+  <div class="variation-badge-row">
+    <span class="variation-badge">V5</span>
+    <span class="variation-label">Bold Accent</span>
+    <span class="variation-desc">Full-width Analyse button · thick 3px chart line · hero stat 48px · prominent analysis badge</span>
+  </div>
+  <div class="variation-body" style="background:#edf0f4;">
+
+    <!-- Query card bold -->
+    <div style="background:#fff; border-radius:20px; padding:24px; margin-bottom:20px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+        <span style="font-family:'Inter',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; background:#001bfa; color:#fff; padding:5px 14px; border-radius:8px;">Claude Analyser</span>
+        <span style="font-family:'Inter',sans-serif; font-size:12px; color:#9ca3af;">Correlation · Trend · Distribution</span>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+        <button style="font-family:'Inter',sans-serif; font-size:12px; font-weight:500; background:#edf0f4; color:#374151; border:1px solid #d1d5db; border-radius:20px; padding:7px 16px; cursor:pointer;">GGR vs Active Users correlation</button>
+        <button style="font-family:'Inter',sans-serif; font-size:12px; font-weight:500; background:#edf0f4; color:#374151; border:1px solid #d1d5db; border-radius:20px; padding:7px 16px; cursor:pointer;">Bet count trend last 12 weeks</button>
+        <button style="font-family:'Inter',sans-serif; font-size:12px; font-weight:500; background:#edf0f4; color:#374151; border:1px solid #d1d5db; border-radius:20px; padding:7px 16px; cursor:pointer;">Top publishers by wagered</button>
+      </div>
+      <textarea
+        placeholder="Ask a statistical question about your casino data — e.g. 'Is there a correlation between weekly GGR and active user count?'"
+        style="width:100%; height:80px; resize:none; border:1.5px solid #e5e7eb; border-radius:12px; padding:14px 16px; font-family:'Inter',sans-serif; font-size:14px; color:#131333; background:#fafbfc; outline:none; line-height:1.5;"
+      ></textarea>
+      <!-- Full-width button -->
+      <button style="width:100%; font-family:'Inter',sans-serif; font-size:16px; font-weight:600; background:#001bfa; color:#fff; border:none; border-radius:12px; padding:16px; cursor:pointer; margin-top:12px; letter-spacing:0.01em;">Analyse</button>
+    </div>
+
+    <!-- Result row -->
+    <div style="display:grid; grid-template-columns:1fr 280px; gap:20px; align-items:start;">
+
+      <!-- Chart card bold -->
+      <div style="background:#fff; border-radius:20px; padding:24px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-family:'Inter',sans-serif; font-size:15px; font-weight:700; color:#131333;">GGR vs Active Users — stake.com 2024</span>
+          <span style="font-family:'Inter',sans-serif; font-size:10px; color:#9ca3af;">W1 – W52</span>
+        </div>
+        <p style="font-family:'Inter',sans-serif; font-size:12px; color:#6b7280; margin-bottom:18px;">Strong positive correlation — active users drives GGR</p>
+        <svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:180px; display:block;">
+          <defs>
+            <linearGradient id="v5grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#001bfa" stop-opacity="0.20"/>
+              <stop offset="100%" stop-color="#001bfa" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid -->
+          <line x1="40" y1="20" x2="620" y2="20" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="40" y1="65" x2="620" y2="65" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="40" y1="110" x2="620" y2="110" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="40" y1="150" x2="620" y2="150" stroke="#f3f4f6" stroke-width="1"/>
+          <!-- Y labels -->
+          <text x="35" y="24" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$5M</text>
+          <text x="35" y="69" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$4M</text>
+          <text x="35" y="114" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$3M</text>
+          <text x="35" y="154" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$2M</text>
+          <!-- X labels -->
+          <text x="40" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Jan</text>
+          <text x="185" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Apr</text>
+          <text x="330" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Jul</text>
+          <text x="480" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Oct</text>
+          <text x="620" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Dec</text>
+          <!-- Bold area gradient -->
+          <path d="M40,132 C85,121 125,110 175,95 C220,80 260,73 305,61 C350,49 390,43 435,36 C470,30 510,26 555,22 C575,21 598,20 620,19 L620,155 L40,155 Z" fill="url(#v5grad)"/>
+          <!-- Thick line 3px -->
+          <path d="M40,132 C85,121 125,110 175,95 C220,80 260,73 305,61 C350,49 390,43 435,36 C470,30 510,26 555,22 C575,21 598,20 620,19" fill="none" stroke="#001bfa" stroke-width="3" stroke-linecap="round"/>
+          <!-- Large end dot -->
+          <circle cx="620" cy="19" r="7" fill="#001bfa" opacity="0.2"/>
+          <circle cx="620" cy="19" r="4.5" fill="#001bfa"/>
+        </svg>
+      </div>
+
+      <!-- Stat cards: hero first -->
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <!-- Hero stat -->
+        <div style="background:#fff; border-radius:16px; padding:22px 20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #e5e7eb;">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:700; color:#9ca3af; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px;">Pearson r</div>
+          <div style="font-family:'Inter',sans-serif; font-size:48px; font-weight:700; color:#001bfa; line-height:1;">0.847</div>
+          <div style="font-family:'Inter',sans-serif; font-size:12px; color:#6b7280; margin-top:6px;">Strong positive correlation</div>
+        </div>
+        <!-- Rest at 24px -->
+        <div style="background:#fff; border-radius:16px; padding:14px 18px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #e5e7eb;">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#9ca3af; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:4px;">p-value</div>
+          <div style="font-family:'Inter',sans-serif; font-size:24px; font-weight:700; color:#131333; line-height:1;">&lt;0.001</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#6b7280; margin-top:3px;">Highly significant</div>
+        </div>
+        <div style="background:#fff; border-radius:16px; padding:14px 18px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #e5e7eb;">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#9ca3af; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:4px;">R²</div>
+          <div style="font-family:'Inter',sans-serif; font-size:24px; font-weight:700; color:#807cff; line-height:1;">0.717</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#6b7280; margin-top:3px;">71.7% variance explained</div>
+        </div>
+        <div style="background:#fff; border-radius:16px; padding:14px 18px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #e5e7eb;">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#9ca3af; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:4px;">n</div>
+          <div style="font-family:'Inter',sans-serif; font-size:24px; font-weight:700; color:#131333; line-height:1;">52</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#6b7280; margin-top:3px;">Weekly data points</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interpretation -->
+    <div style="background:#fff; border-radius:16px; padding:16px 22px; margin-top:20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border-left:4px solid #001bfa;">
+      <div style="font-family:'Inter',sans-serif; font-size:11px; font-weight:700; color:#001bfa; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;">Interpretation</div>
+      <p style="font-family:'Inter',sans-serif; font-size:13px; color:#374151; line-height:1.6;">Strong positive correlation (r = 0.847) between weekly GGR and active users on stake.com throughout 2024. The model explains 71.7% of GGR variance — active user count is a reliable leading revenue indicator.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- VARIATION 6: Split Accent                                       -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="variation-wrapper">
+  <div class="variation-badge-row">
+    <span class="variation-badge">V6</span>
+    <span class="variation-label">Split Accent</span>
+    <span class="variation-desc">Left-border chart card · colored left-borders per stat · pill buttons · dashed mean reference line</span>
+  </div>
+  <div class="variation-body" style="background:#edf0f4;">
+
+    <!-- Query card -->
+    <div style="background:#fff; border-radius:20px; padding:22px 24px; margin-bottom:20px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <span style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; background:#edf0f4; color:#001bfa; border:1px solid #c7d0ff; padding:3px 12px; border-radius:999px;">Claude Analyser</span>
+      </div>
+      <textarea
+        placeholder="Ask a statistical question about your casino data..."
+        style="width:100%; height:72px; resize:none; border:1.5px solid #e5e7eb; border-radius:12px; padding:12px 14px; font-family:'Inter',sans-serif; font-size:14px; color:#131333; background:#fafbfc; outline:none; line-height:1.5;"
+      ></textarea>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; background:#edf0f4; color:#374151; border:1px solid #d1d5db; border-radius:999px; padding:6px 14px; cursor:pointer;">GGR vs Users</button>
+          <button style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; background:#edf0f4; color:#374151; border:1px solid #d1d5db; border-radius:999px; padding:6px 14px; cursor:pointer;">Bet count trend</button>
+          <button style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; background:#edf0f4; color:#374151; border:1px solid #d1d5db; border-radius:999px; padding:6px 14px; cursor:pointer;">Top publishers</button>
+        </div>
+        <button style="font-family:'Inter',sans-serif; font-size:13px; font-weight:600; background:#001bfa; color:#fff; border:none; border-radius:999px; padding:11px 26px; cursor:pointer;">Analyse</button>
+      </div>
+    </div>
+
+    <!-- Result row -->
+    <div style="display:grid; grid-template-columns:1fr 260px; gap:20px; align-items:start;">
+
+      <!-- Chart card with left border -->
+      <div style="background:#fff; border-radius:20px; padding:24px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border-left:4px solid #001bfa;">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-family:'Inter',sans-serif; font-size:14px; font-weight:700; color:#131333;">GGR vs Active Users — stake.com 2024</span>
+          <span style="font-family:'Inter',sans-serif; font-size:10px; color:#9ca3af;">W1 – W52</span>
+        </div>
+        <p style="font-family:'Inter',sans-serif; font-size:11px; color:#6b7280; margin-bottom:18px;">Area chart · dashed line = mean GGR ($3.2M)</p>
+        <svg viewBox="0 0 620 175" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:175px; display:block;">
+          <defs>
+            <linearGradient id="v6grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#001bfa" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#001bfa" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid -->
+          <line x1="35" y1="20" x2="600" y2="20" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="35" y1="60" x2="600" y2="60" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="35" y1="100" x2="600" y2="100" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="35" y1="140" x2="600" y2="140" stroke="#f3f4f6" stroke-width="1"/>
+          <!-- Dashed mean reference line at ~$3.2M (y=90) -->
+          <line x1="35" y1="90" x2="600" y2="90" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5,4"/>
+          <text x="602" y="94" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">mean</text>
+          <!-- Y labels -->
+          <text x="30" y="24" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$5M</text>
+          <text x="30" y="64" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$4M</text>
+          <text x="30" y="104" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$3M</text>
+          <text x="30" y="144" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">$2M</text>
+          <!-- X labels -->
+          <text x="35" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Jan</text>
+          <text x="175" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Apr</text>
+          <text x="315" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Jul</text>
+          <text x="460" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Oct</text>
+          <text x="600" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">Dec</text>
+          <!-- Area -->
+          <path d="M35,128 C80,118 115,108 160,93 C205,78 245,72 290,60 C335,48 375,43 420,36 C455,30 490,26 535,22 C555,21 580,20 600,19 L600,145 L35,145 Z" fill="url(#v6grad)"/>
+          <!-- Line -->
+          <path d="M35,128 C80,118 115,108 160,93 C205,78 245,72 290,60 C335,48 375,43 420,36 C455,30 490,26 535,22 C555,21 580,20 600,19" fill="none" stroke="#001bfa" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="600" cy="19" r="4" fill="#001bfa"/>
+        </svg>
+      </div>
+
+      <!-- Stat cards with colored left borders -->
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <!-- Teal border for r -->
+        <div style="background:#fff; border-radius:16px; padding:16px 18px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border-left:4px solid #2ff3c1;">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#9ca3af; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:5px;">Pearson r</div>
+          <div style="font-family:'Inter',sans-serif; font-size:30px; font-weight:700; color:#131333; line-height:1;">0.847</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#2ff3c1; margin-top:4px;">Strong positive</div>
+        </div>
+        <!-- Purple border for p-value -->
+        <div style="background:#fff; border-radius:16px; padding:16px 18px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border-left:4px solid #807cff;">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#9ca3af; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:5px;">p-value</div>
+          <div style="font-family:'Inter',sans-serif; font-size:30px; font-weight:700; color:#131333; line-height:1;">&lt;0.001</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#807cff; margin-top:4px;">Highly significant</div>
+        </div>
+        <!-- Blue border for R² -->
+        <div style="background:#fff; border-radius:16px; padding:16px 18px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border-left:4px solid #001bfa;">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#9ca3af; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:5px;">R² Score</div>
+          <div style="font-family:'Inter',sans-serif; font-size:30px; font-weight:700; color:#131333; line-height:1;">0.717</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#001bfa; margin-top:4px;">71.7% variance</div>
+        </div>
+        <!-- Gray border for n -->
+        <div style="background:#fff; border-radius:16px; padding:16px 18px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border-left:4px solid #d1d5db;">
+          <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#9ca3af; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:5px;">Sample n</div>
+          <div style="font-family:'Inter',sans-serif; font-size:30px; font-weight:700; color:#131333; line-height:1;">52</div>
+          <div style="font-family:'Inter',sans-serif; font-size:10px; color:#9ca3af; margin-top:4px;">Weekly points</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interpretation -->
+    <div style="background:#fff; border-radius:16px; padding:16px 20px; margin-top:20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border-left:4px solid #001bfa;">
+      <div style="font-family:'Inter',sans-serif; font-size:11px; font-weight:700; color:#001bfa; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;">Interpretation</div>
+      <p style="font-family:'Inter',sans-serif; font-size:13px; color:#374151; line-height:1.6;">Strong positive correlation (r = 0.847) between weekly GGR and active users on stake.com throughout 2024. The mean GGR of $3.2M serves as a reference — the trend crosses and stays above the mean from Q2 onward. The model explains 71.7% of revenue variance.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Footer spacer -->
+<div style="height:40px;"></div>
+
+</body>
+</html>

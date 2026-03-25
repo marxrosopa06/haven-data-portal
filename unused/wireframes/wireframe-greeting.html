@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Greeting — Design Options</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f0f2f5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 40px 20px;
+    }
+    .page-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b7280;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .card-label-row {
+      padding: 14px 20px 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .option-badge {
+      background: #001bfa;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .option-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .topbar-wrap {
+      padding: 12px 20px 16px 20px;
+      background: #f9fafb;
+    }
+    .topbar {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      justify-content: space-between;
+    }
+    .ticker-placeholder {
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: #9ca3af;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-title">Dashboard Greeting — 6 Design Options</div>
+
+  <div class="wrapper">
+
+    <!-- OPTION 1: Bold greeting + inline date -->
+    <div class="card">
+      <div class="card-label-row">
+        <span class="option-badge">Option 1</span>
+        <span class="option-title">Bold greeting + inline date</span>
+      </div>
+      <div class="topbar-wrap">
+        <div class="topbar">
+          <!-- Left: greeting + inline date -->
+          <div style="display:flex; align-items:baseline; gap:16px; flex:1; min-width:0;">
+            <span style="font-size:28px; font-weight:700; color:#111827; line-height:1; white-space:nowrap;">Good afternoon</span>
+            <span style="font-size:14px; color:#6b7280; font-weight:400; white-space:nowrap;">Sunday, Mar 22 &middot; Week 12</span>
+          </div>
+          <!-- Right: ticker -->
+          <div class="ticker-placeholder">Insight ticker →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 2: Greeting with emoji + date below -->
+    <div class="card">
+      <div class="card-label-row">
+        <span class="option-badge">Option 2</span>
+        <span class="option-title">Greeting with emoji + date below</span>
+      </div>
+      <div class="topbar-wrap">
+        <div class="topbar">
+          <!-- Left: greeting stacked -->
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:3px; flex:1; min-width:0;">
+            <span style="font-size:24px; font-weight:700; color:#111827; line-height:1.1;">Good afternoon ☀️</span>
+            <span style="font-size:12px; color:#9ca3af; font-weight:400;">Sunday, Mar 22 &middot; Week 12</span>
+          </div>
+          <!-- Right: ticker -->
+          <div class="ticker-placeholder">Insight ticker →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 3: Date-first, greeting secondary -->
+    <div class="card">
+      <div class="card-label-row">
+        <span class="option-badge">Option 3</span>
+        <span class="option-title">Date-first, greeting secondary</span>
+      </div>
+      <div class="topbar-wrap">
+        <div class="topbar">
+          <!-- Left: date primary -->
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:3px; flex:1; min-width:0;">
+            <span style="font-size:22px; font-weight:700; color:#111827; line-height:1.1;">Sunday, March 22</span>
+            <span style="font-size:13px; color:#6b7280; font-weight:400;">Good afternoon &middot; Week 12, 2026</span>
+          </div>
+          <!-- Right: ticker -->
+          <div class="ticker-placeholder">Insight ticker →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 4: Minimal — just the date -->
+    <div class="card">
+      <div class="card-label-row">
+        <span class="option-badge">Option 4</span>
+        <span class="option-title">Minimal — just the date</span>
+      </div>
+      <div class="topbar-wrap">
+        <div class="topbar">
+          <!-- Left: date only -->
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:3px; flex:1; min-width:0;">
+            <span style="font-size:20px; font-weight:700; color:#111827; line-height:1.1;">Mar 22, 2026</span>
+            <span style="font-size:12px; color:#9ca3af; font-weight:400;">Week 12 &middot; Sunday</span>
+          </div>
+          <!-- Right: ticker -->
+          <div class="ticker-placeholder">Insight ticker →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 5: Greeting as badge + big date -->
+    <div class="card">
+      <div class="card-label-row">
+        <span class="option-badge">Option 5</span>
+        <span class="option-title">Greeting as badge + big date</span>
+      </div>
+      <div class="topbar-wrap">
+        <div class="topbar">
+          <!-- Left: pill badge + big date -->
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:6px; flex:1; min-width:0;">
+            <span style="display:inline-block; background:#001bfa; color:#ffffff; font-size:10px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:3px 10px; border-radius:12px; width:fit-content;">Good afternoon</span>
+            <span style="font-size:26px; font-weight:700; color:#111827; line-height:1;">Sunday, March 22</span>
+          </div>
+          <!-- Right: ticker -->
+          <div class="ticker-placeholder">Insight ticker →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 6: Split layout -->
+    <div class="card">
+      <div class="card-label-row">
+        <span class="option-badge">Option 6</span>
+        <span class="option-title">Split layout</span>
+      </div>
+      <div class="topbar-wrap">
+        <div class="topbar">
+          <!-- Left: greeting -->
+          <div style="display:flex; align-items:center; flex:1; min-width:0;">
+            <span style="font-size:24px; font-weight:700; color:#111827; line-height:1;">Good afternoon</span>
+          </div>
+          <!-- Center-right: date block -->
+          <div style="display:flex; align-items:center; gap:12px; margin-right:20px; flex-shrink:0;">
+            <div style="border:1px solid #e5e7eb; border-radius:6px; padding:6px 14px; text-align:center;">
+              <div style="font-size:13px; font-weight:700; color:#111827; line-height:1.2;">Week 12</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-start; gap:1px;">
+              <span style="font-size:13px; color:#6b7280; font-weight:400;">Mar 22, 2026</span>
+              <span style="font-size:11px; color:#9ca3af; font-weight:400;">Sunday</span>
+            </div>
+          </div>
+          <!-- Right: ticker -->
+          <div class="ticker-placeholder">Insight ticker →</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

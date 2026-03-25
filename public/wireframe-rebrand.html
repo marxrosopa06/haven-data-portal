@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven Home — Rebrand Wireframe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #f5f5f0;
+      color: #333;
+      padding: 48px 24px;
+    }
+
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      margin-bottom: 56px;
+      border-bottom: 2px solid #d6d4cb;
+      padding-bottom: 32px;
+    }
+    .page-header .badge {
+      display: inline-block;
+      background: #333;
+      color: #f5f5f0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .page-header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+    .page-header p {
+      font-size: 15px;
+      color: #666;
+      font-weight: 400;
+      max-width: 620px;
+    }
+
+    /* ─── SECTION HEADINGS ─── */
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+    .section-divider {
+      height: 1px;
+      background: #d6d4cb;
+      margin: 64px 0 56px;
+    }
+
+    /* ─── PALETTE CARD ─── */
+    .palette-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid #e4e2db;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .palette-card-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid #eeece6;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .palette-card-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    .palette-card-header span {
+      font-size: 12px;
+      color: #999;
+      font-weight: 400;
+    }
+    .palette-card-body {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 720px) {
+      .palette-card-body { grid-template-columns: 1fr; }
+    }
+
+    /* Swatches */
+    .swatches {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+    }
+    .swatch-hex {
+      font-size: 9.5px;
+      color: #888;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      font-family: monospace;
+    }
+    .swatch-role {
+      font-size: 9px;
+      color: #aaa;
+      font-weight: 500;
+      text-align: center;
+      max-width: 58px;
+      line-height: 1.3;
+    }
+
+    /* UI Mock */
+    .ui-mock {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mock-banner {
+      height: 52px;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 8px;
+    }
+    .mock-banner-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .mock-banner-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      opacity: 0.7;
+      position: absolute;
+    }
+    .mock-sidebar-kpi {
+      display: flex;
+      gap: 8px;
+    }
+    .mock-sidebar {
+      width: 110px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mock-sidebar-logo {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 0 4px 6px;
+      border-bottom-width: 1px;
+      border-bottom-style: solid;
+      margin-bottom: 2px;
+    }
+    .mock-nav-item {
+      font-size: 9px;
+      font-weight: 500;
+      padding: 5px 6px;
+      border-radius: 5px;
+      cursor: default;
+    }
+    .mock-nav-item.active {
+      font-weight: 700;
+      border-left: 2.5px solid;
+    }
+    .mock-kpis {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .mock-kpi {
+      border-radius: 7px;
+      padding: 9px 10px;
+      border-top: 2.5px solid;
+    }
+    .mock-kpi-label {
+      font-size: 8.5px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      opacity: 0.65;
+    }
+    .mock-kpi-value {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .mock-kpi-change {
+      font-size: 8px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* ─── LOGO SECTION ─── */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 720px) {
+      .logo-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .logo-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e4e2db;
+      overflow: hidden;
+    }
+    .logo-card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eeece6;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .logo-card-header h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    .logo-card-header span {
+      font-size: 11px;
+      color: #aaa;
+      font-weight: 400;
+    }
+    .logo-bg-light {
+      background: #f8f7f4;
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+    }
+    .logo-bg-dark {
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+    }
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-text-block .logo-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+    }
+    .logo-text-block .logo-sub {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+    .bg-label {
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.4;
+      padding: 3px 16px 5px;
+      display: block;
+    }
+
+    /* Logo shapes */
+    .logo-h-square {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-h-square svg {
+      width: 20px;
+      height: 20px;
+    }
+    .logo-house {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-leaf-h {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .logo-circle-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-window {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .logo-window-pane {
+      border-radius: 2px;
+    }
+    .logo-arch {
+      width: 32px;
+      height: 36px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ─── BANNER SECTION ─── */
+    .banner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 720px) {
+      .banner-grid { grid-template-columns: 1fr; }
+    }
+    .banner-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e4e2db;
+      overflow: hidden;
+    }
+    .banner-card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eeece6;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .banner-card-header h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    .banner-card-header span {
+      font-size: 11px;
+      color: #aaa;
+    }
+    .banner-scene {
+      padding: 20px 16px;
+      background: #f8f7f4;
+    }
+    .banner-scene-inner {
+      position: relative;
+      height: 80px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .banner-canvas {
+      position: absolute;
+      inset: 0;
+    }
+    .banner-sidebar-float {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 58px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      z-index: 2;
+    }
+    .banner-sidebar-logo-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+    .banner-sidebar-label {
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .banner-portal-text {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      text-align: right;
+    }
+    .banner-portal-name {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .banner-portal-sub {
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.55;
+      margin-top: 2px;
+    }
+
+    /* Constellation / gradient canvas overlay */
+    .banner-constellation {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .c-dot {
+      position: absolute;
+      border-radius: 50%;
+    }
+    .c-line {
+      position: absolute;
+      height: 1px;
+      transform-origin: 0 50%;
+      opacity: 0.3;
+    }
+    .gradient-mesh {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="badge">Rebrand Wireframe</div>
+    <h1>Haven Home — Portal Rebrand</h1>
+    <p>Color palette options, logo concepts, and banner treatments for transitioning the Casino Data Portal to a homeware brand. Layout and component structure remain unchanged.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 1: COLOR PALETTES              -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="section-label">Section 01</div>
+  <div class="section-title">Color Palettes</div>
+  <div class="section-desc">Six brand palette options with UI mock previews — banner, sidebar, and KPI cards.</div>
+
+  <!-- ─── PALETTE 1: Terracotta & Sage ─── -->
+  <div class="palette-card">
+    <div class="palette-card-header">
+      <h3>01 — Terracotta &amp; Sage</h3>
+      <span>Earthy, warm</span>
+    </div>
+    <div class="palette-card-body">
+      <div>
+        <div class="swatches">
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#C45A3C;"></div>
+            <div class="swatch-hex">#C45A3C</div>
+            <div class="swatch-role">Primary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#6B8F71;"></div>
+            <div class="swatch-hex">#6B8F71</div>
+            <div class="swatch-role">Secondary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#D4A574;"></div>
+            <div class="swatch-hex">#D4A574</div>
+            <div class="swatch-role">Accent</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#2D2420;"></div>
+            <div class="swatch-hex">#2D2420</div>
+            <div class="swatch-role">Dark BG</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#6B8F71; outline: 2px solid #6B8F71; outline-offset:2px;"></div>
+            <div class="swatch-hex">#6B8F71</div>
+            <div class="swatch-role">Positive</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#C45A3C; outline: 2px solid #C45A3C; outline-offset:2px;"></div>
+            <div class="swatch-hex">#C45A3C</div>
+            <div class="swatch-role">Negative</div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-mock">
+        <!-- Banner -->
+        <div class="mock-banner" style="background:#2D2420;">
+          <div class="mock-banner-dot" style="background:#C45A3C; top:14px; left:20px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#D4A574; top:32px; left:55px; width:4px; height:4px;"></div>
+          <div class="mock-banner-dot" style="background:#6B8F71; top:10px; left:90px; width:2.5px; height:2.5px;"></div>
+          <div class="mock-banner-dot" style="background:#C45A3C; top:38px; left:140px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#D4A574; top:18px; left:200px; width:3.5px; height:3.5px;"></div>
+          <span class="mock-banner-title" style="color:#f5f0eb; margin-left:auto;">Haven Home <span style="color:#D4A574;">Data Portal</span></span>
+        </div>
+        <!-- Sidebar + KPIs -->
+        <div class="mock-sidebar-kpi">
+          <div class="mock-sidebar" style="background:#3a2e2a; border:1px solid #4a3c37;">
+            <div class="mock-sidebar-logo" style="color:#D4A574; border-bottom-color:#4a3c37;">Haven Home</div>
+            <div class="mock-nav-item active" style="color:#D4A574; background:rgba(196,90,60,0.18); border-left-color:#C45A3C;">Analytics</div>
+            <div class="mock-nav-item" style="color:#c4b8b0;">Data</div>
+            <div class="mock-nav-item" style="color:#c4b8b0;">Reports</div>
+            <div class="mock-nav-item" style="color:#c4b8b0;">Streamers</div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi" style="background:#fff; border-top-color:#C45A3C;">
+              <div class="mock-kpi-label" style="color:#888;">Total Revenue</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$4.27M</div>
+              <div class="mock-kpi-change" style="color:#6B8F71;">▲ 12.4%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#D4A574;">
+              <div class="mock-kpi-label" style="color:#888;">Active Orders</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">24.8K</div>
+              <div class="mock-kpi-change" style="color:#C45A3C;">▼ 2.1%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#6B8F71;">
+              <div class="mock-kpi-label" style="color:#888;">New Customers</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">312K</div>
+              <div class="mock-kpi-change" style="color:#6B8F71;">▲ 8.7%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#2D2420;">
+              <div class="mock-kpi-label" style="color:#888;">Avg. Basket</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$182</div>
+              <div class="mock-kpi-change" style="color:#6B8F71;">▲ 5.2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PALETTE 2: Navy & Gold ─── -->
+  <div class="palette-card">
+    <div class="palette-card-header">
+      <h3>02 — Navy &amp; Gold</h3>
+      <span>Classic, premium</span>
+    </div>
+    <div class="palette-card-body">
+      <div>
+        <div class="swatches">
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#1B2838;"></div>
+            <div class="swatch-hex">#1B2838</div>
+            <div class="swatch-role">Primary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#D4A853;"></div>
+            <div class="swatch-hex">#D4A853</div>
+            <div class="swatch-role">Secondary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#7BA4C7;"></div>
+            <div class="swatch-hex">#7BA4C7</div>
+            <div class="swatch-role">Accent</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#1B2838;"></div>
+            <div class="swatch-hex">#1B2838</div>
+            <div class="swatch-role">Dark BG</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#4CAF7D; outline: 2px solid #4CAF7D; outline-offset:2px;"></div>
+            <div class="swatch-hex">#4CAF7D</div>
+            <div class="swatch-role">Positive</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#E06B5E; outline: 2px solid #E06B5E; outline-offset:2px;"></div>
+            <div class="swatch-hex">#E06B5E</div>
+            <div class="swatch-role">Negative</div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-mock">
+        <div class="mock-banner" style="background:#1B2838;">
+          <div class="mock-banner-dot" style="background:#D4A853; top:12px; left:25px; width:3.5px; height:3.5px;"></div>
+          <div class="mock-banner-dot" style="background:#7BA4C7; top:34px; left:60px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#D4A853; top:8px; left:100px; width:2.5px; height:2.5px;"></div>
+          <div class="mock-banner-dot" style="background:#7BA4C7; top:40px; left:160px; width:4px; height:4px;"></div>
+          <div class="mock-banner-dot" style="background:#D4A853; top:22px; left:220px; width:3px; height:3px;"></div>
+          <span class="mock-banner-title" style="color:#e8eef5; margin-left:auto;">Haven Home <span style="color:#D4A853;">Data Portal</span></span>
+        </div>
+        <div class="mock-sidebar-kpi">
+          <div class="mock-sidebar" style="background:#243447; border:1px solid #2e4158;">
+            <div class="mock-sidebar-logo" style="color:#D4A853; border-bottom-color:#2e4158;">Haven Home</div>
+            <div class="mock-nav-item active" style="color:#D4A853; background:rgba(212,168,83,0.12); border-left-color:#D4A853;">Analytics</div>
+            <div class="mock-nav-item" style="color:#8fa8be;">Data</div>
+            <div class="mock-nav-item" style="color:#8fa8be;">Reports</div>
+            <div class="mock-nav-item" style="color:#8fa8be;">Streamers</div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi" style="background:#fff; border-top-color:#1B2838;">
+              <div class="mock-kpi-label" style="color:#888;">Total Revenue</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$4.27M</div>
+              <div class="mock-kpi-change" style="color:#4CAF7D;">▲ 12.4%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#D4A853;">
+              <div class="mock-kpi-label" style="color:#888;">Active Orders</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">24.8K</div>
+              <div class="mock-kpi-change" style="color:#E06B5E;">▼ 2.1%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#7BA4C7;">
+              <div class="mock-kpi-label" style="color:#888;">New Customers</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">312K</div>
+              <div class="mock-kpi-change" style="color:#4CAF7D;">▲ 8.7%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#4CAF7D;">
+              <div class="mock-kpi-label" style="color:#888;">Avg. Basket</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$182</div>
+              <div class="mock-kpi-change" style="color:#4CAF7D;">▲ 5.2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PALETTE 3: Scandinavian Blue ─── -->
+  <div class="palette-card">
+    <div class="palette-card-header">
+      <h3>03 — Scandinavian Blue</h3>
+      <span>Clean, Nordic</span>
+    </div>
+    <div class="palette-card-body">
+      <div>
+        <div class="swatches">
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#4A6FA5;"></div>
+            <div class="swatch-hex">#4A6FA5</div>
+            <div class="swatch-role">Primary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#E8B4B8;"></div>
+            <div class="swatch-hex">#E8B4B8</div>
+            <div class="swatch-role">Secondary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#94B8D0;"></div>
+            <div class="swatch-hex">#94B8D0</div>
+            <div class="swatch-role">Accent</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#2A3441;"></div>
+            <div class="swatch-hex">#2A3441</div>
+            <div class="swatch-role">Dark BG</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#6BAF8D; outline: 2px solid #6BAF8D; outline-offset:2px;"></div>
+            <div class="swatch-hex">#6BAF8D</div>
+            <div class="swatch-role">Positive</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#D47B7B; outline: 2px solid #D47B7B; outline-offset:2px;"></div>
+            <div class="swatch-hex">#D47B7B</div>
+            <div class="swatch-role">Negative</div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-mock">
+        <div class="mock-banner" style="background:#2A3441;">
+          <div class="mock-banner-dot" style="background:#4A6FA5; top:15px; left:30px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#E8B4B8; top:36px; left:70px; width:4px; height:4px;"></div>
+          <div class="mock-banner-dot" style="background:#94B8D0; top:10px; left:110px; width:2.5px; height:2.5px;"></div>
+          <div class="mock-banner-dot" style="background:#4A6FA5; top:40px; left:175px; width:3.5px; height:3.5px;"></div>
+          <div class="mock-banner-dot" style="background:#E8B4B8; top:20px; left:230px; width:3px; height:3px;"></div>
+          <span class="mock-banner-title" style="color:#dce8f0; margin-left:auto;">Haven Home <span style="color:#94B8D0;">Data Portal</span></span>
+        </div>
+        <div class="mock-sidebar-kpi">
+          <div class="mock-sidebar" style="background:#333f4e; border:1px solid #3e4e60;">
+            <div class="mock-sidebar-logo" style="color:#94B8D0; border-bottom-color:#3e4e60;">Haven Home</div>
+            <div class="mock-nav-item active" style="color:#94B8D0; background:rgba(74,111,165,0.2); border-left-color:#4A6FA5;">Analytics</div>
+            <div class="mock-nav-item" style="color:#8ea5ba;">Data</div>
+            <div class="mock-nav-item" style="color:#8ea5ba;">Reports</div>
+            <div class="mock-nav-item" style="color:#8ea5ba;">Streamers</div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi" style="background:#fff; border-top-color:#4A6FA5;">
+              <div class="mock-kpi-label" style="color:#888;">Total Revenue</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$4.27M</div>
+              <div class="mock-kpi-change" style="color:#6BAF8D;">▲ 12.4%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#E8B4B8;">
+              <div class="mock-kpi-label" style="color:#888;">Active Orders</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">24.8K</div>
+              <div class="mock-kpi-change" style="color:#D47B7B;">▼ 2.1%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#94B8D0;">
+              <div class="mock-kpi-label" style="color:#888;">New Customers</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">312K</div>
+              <div class="mock-kpi-change" style="color:#6BAF8D;">▲ 8.7%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#6BAF8D;">
+              <div class="mock-kpi-label" style="color:#888;">Avg. Basket</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$182</div>
+              <div class="mock-kpi-change" style="color:#6BAF8D;">▲ 5.2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PALETTE 4: Forest & Copper ─── -->
+  <div class="palette-card">
+    <div class="palette-card-header">
+      <h3>04 — Forest &amp; Copper</h3>
+      <span>Natural, organic</span>
+    </div>
+    <div class="palette-card-body">
+      <div>
+        <div class="swatches">
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#2D5F4A;"></div>
+            <div class="swatch-hex">#2D5F4A</div>
+            <div class="swatch-role">Primary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#C17F4E;"></div>
+            <div class="swatch-hex">#C17F4E</div>
+            <div class="swatch-role">Secondary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#8FB89A;"></div>
+            <div class="swatch-hex">#8FB89A</div>
+            <div class="swatch-role">Accent</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#1E2B25;"></div>
+            <div class="swatch-hex">#1E2B25</div>
+            <div class="swatch-role">Dark BG</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#6BAF8D; outline: 2px solid #6BAF8D; outline-offset:2px;"></div>
+            <div class="swatch-hex">#6BAF8D</div>
+            <div class="swatch-role">Positive</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#D47B7B; outline: 2px solid #D47B7B; outline-offset:2px;"></div>
+            <div class="swatch-hex">#D47B7B</div>
+            <div class="swatch-role">Negative</div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-mock">
+        <div class="mock-banner" style="background:#1E2B25;">
+          <div class="mock-banner-dot" style="background:#2D5F4A; top:14px; left:22px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#C17F4E; top:35px; left:65px; width:4px; height:4px;"></div>
+          <div class="mock-banner-dot" style="background:#8FB89A; top:9px; left:105px; width:2.5px; height:2.5px;"></div>
+          <div class="mock-banner-dot" style="background:#C17F4E; top:42px; left:155px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#8FB89A; top:18px; left:210px; width:3.5px; height:3.5px;"></div>
+          <span class="mock-banner-title" style="color:#d4e5d8; margin-left:auto;">Haven Home <span style="color:#8FB89A;">Data Portal</span></span>
+        </div>
+        <div class="mock-sidebar-kpi">
+          <div class="mock-sidebar" style="background:#263830; border:1px solid #324840;">
+            <div class="mock-sidebar-logo" style="color:#C17F4E; border-bottom-color:#324840;">Haven Home</div>
+            <div class="mock-nav-item active" style="color:#8FB89A; background:rgba(45,95,74,0.25); border-left-color:#2D5F4A;">Analytics</div>
+            <div class="mock-nav-item" style="color:#7a9e88;">Data</div>
+            <div class="mock-nav-item" style="color:#7a9e88;">Reports</div>
+            <div class="mock-nav-item" style="color:#7a9e88;">Streamers</div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi" style="background:#fff; border-top-color:#2D5F4A;">
+              <div class="mock-kpi-label" style="color:#888;">Total Revenue</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$4.27M</div>
+              <div class="mock-kpi-change" style="color:#6BAF8D;">▲ 12.4%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#C17F4E;">
+              <div class="mock-kpi-label" style="color:#888;">Active Orders</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">24.8K</div>
+              <div class="mock-kpi-change" style="color:#D47B7B;">▼ 2.1%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#8FB89A;">
+              <div class="mock-kpi-label" style="color:#888;">New Customers</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">312K</div>
+              <div class="mock-kpi-change" style="color:#6BAF8D;">▲ 8.7%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#6BAF8D;">
+              <div class="mock-kpi-label" style="color:#888;">Avg. Basket</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$182</div>
+              <div class="mock-kpi-change" style="color:#6BAF8D;">▲ 5.2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PALETTE 5: Charcoal & Coral ─── -->
+  <div class="palette-card">
+    <div class="palette-card-header">
+      <h3>05 — Charcoal &amp; Coral</h3>
+      <span>Modern, bold</span>
+    </div>
+    <div class="palette-card-body">
+      <div>
+        <div class="swatches">
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#3D3D3D;"></div>
+            <div class="swatch-hex">#3D3D3D</div>
+            <div class="swatch-role">Primary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#E8856E;"></div>
+            <div class="swatch-hex">#E8856E</div>
+            <div class="swatch-role">Secondary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#F4C67A;"></div>
+            <div class="swatch-hex">#F4C67A</div>
+            <div class="swatch-role">Accent</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#2A2A2A;"></div>
+            <div class="swatch-hex">#2A2A2A</div>
+            <div class="swatch-role">Dark BG</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#7BC5A3; outline: 2px solid #7BC5A3; outline-offset:2px;"></div>
+            <div class="swatch-hex">#7BC5A3</div>
+            <div class="swatch-role">Positive</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#E8856E; outline: 2px solid #E8856E; outline-offset:2px;"></div>
+            <div class="swatch-hex">#E8856E</div>
+            <div class="swatch-role">Negative</div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-mock">
+        <div class="mock-banner" style="background:#2A2A2A;">
+          <div class="mock-banner-dot" style="background:#E8856E; top:14px; left:28px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#F4C67A; top:36px; left:72px; width:4px; height:4px;"></div>
+          <div class="mock-banner-dot" style="background:#E8856E; top:10px; left:115px; width:2.5px; height:2.5px;"></div>
+          <div class="mock-banner-dot" style="background:#F4C67A; top:42px; left:170px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#7BC5A3; top:20px; left:225px; width:3.5px; height:3.5px;"></div>
+          <span class="mock-banner-title" style="color:#f0eeec; margin-left:auto;">Haven Home <span style="color:#F4C67A;">Data Portal</span></span>
+        </div>
+        <div class="mock-sidebar-kpi">
+          <div class="mock-sidebar" style="background:#353535; border:1px solid #444;">
+            <div class="mock-sidebar-logo" style="color:#F4C67A; border-bottom-color:#444;">Haven Home</div>
+            <div class="mock-nav-item active" style="color:#E8856E; background:rgba(232,133,110,0.15); border-left-color:#E8856E;">Analytics</div>
+            <div class="mock-nav-item" style="color:#aaa;">Data</div>
+            <div class="mock-nav-item" style="color:#aaa;">Reports</div>
+            <div class="mock-nav-item" style="color:#aaa;">Streamers</div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi" style="background:#fff; border-top-color:#3D3D3D;">
+              <div class="mock-kpi-label" style="color:#888;">Total Revenue</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$4.27M</div>
+              <div class="mock-kpi-change" style="color:#7BC5A3;">▲ 12.4%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#E8856E;">
+              <div class="mock-kpi-label" style="color:#888;">Active Orders</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">24.8K</div>
+              <div class="mock-kpi-change" style="color:#E8856E;">▼ 2.1%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#F4C67A;">
+              <div class="mock-kpi-label" style="color:#888;">New Customers</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">312K</div>
+              <div class="mock-kpi-change" style="color:#7BC5A3;">▲ 8.7%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#7BC5A3;">
+              <div class="mock-kpi-label" style="color:#888;">Avg. Basket</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$182</div>
+              <div class="mock-kpi-change" style="color:#7BC5A3;">▲ 5.2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PALETTE 6: Warm Minimal ─── -->
+  <div class="palette-card">
+    <div class="palette-card-header">
+      <h3>06 — Warm Minimal</h3>
+      <span>Minimal, warm</span>
+    </div>
+    <div class="palette-card-body">
+      <div>
+        <div class="swatches">
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#8B6F4E;"></div>
+            <div class="swatch-hex">#8B6F4E</div>
+            <div class="swatch-role">Primary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#C9B99A;"></div>
+            <div class="swatch-hex">#C9B99A</div>
+            <div class="swatch-role">Secondary</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#D4886B;"></div>
+            <div class="swatch-hex">#D4886B</div>
+            <div class="swatch-role">Accent</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#33291E;"></div>
+            <div class="swatch-hex">#33291E</div>
+            <div class="swatch-role">Dark BG</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#7AA87E; outline: 2px solid #7AA87E; outline-offset:2px;"></div>
+            <div class="swatch-hex">#7AA87E</div>
+            <div class="swatch-role">Positive</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-circle" style="background:#C97B6B; outline: 2px solid #C97B6B; outline-offset:2px;"></div>
+            <div class="swatch-hex">#C97B6B</div>
+            <div class="swatch-role">Negative</div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-mock">
+        <div class="mock-banner" style="background:#33291E;">
+          <div class="mock-banner-dot" style="background:#D4886B; top:13px; left:24px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#C9B99A; top:35px; left:62px; width:4px; height:4px;"></div>
+          <div class="mock-banner-dot" style="background:#8B6F4E; top:9px; left:100px; width:2.5px; height:2.5px;"></div>
+          <div class="mock-banner-dot" style="background:#D4886B; top:40px; left:155px; width:3px; height:3px;"></div>
+          <div class="mock-banner-dot" style="background:#C9B99A; top:18px; left:205px; width:3.5px; height:3.5px;"></div>
+          <span class="mock-banner-title" style="color:#ede6de; margin-left:auto;">Haven Home <span style="color:#C9B99A;">Data Portal</span></span>
+        </div>
+        <div class="mock-sidebar-kpi">
+          <div class="mock-sidebar" style="background:#3e3228; border:1px solid #4e3e30;">
+            <div class="mock-sidebar-logo" style="color:#D4886B; border-bottom-color:#4e3e30;">Haven Home</div>
+            <div class="mock-nav-item active" style="color:#D4886B; background:rgba(139,111,78,0.2); border-left-color:#8B6F4E;">Analytics</div>
+            <div class="mock-nav-item" style="color:#b8a898;">Data</div>
+            <div class="mock-nav-item" style="color:#b8a898;">Reports</div>
+            <div class="mock-nav-item" style="color:#b8a898;">Streamers</div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi" style="background:#fff; border-top-color:#8B6F4E;">
+              <div class="mock-kpi-label" style="color:#888;">Total Revenue</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$4.27M</div>
+              <div class="mock-kpi-change" style="color:#7AA87E;">▲ 12.4%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#D4886B;">
+              <div class="mock-kpi-label" style="color:#888;">Active Orders</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">24.8K</div>
+              <div class="mock-kpi-change" style="color:#C97B6B;">▼ 2.1%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#C9B99A;">
+              <div class="mock-kpi-label" style="color:#888;">New Customers</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">312K</div>
+              <div class="mock-kpi-change" style="color:#7AA87E;">▲ 8.7%</div>
+            </div>
+            <div class="mock-kpi" style="background:#fff; border-top-color:#7AA87E;">
+              <div class="mock-kpi-label" style="color:#888;">Avg. Basket</div>
+              <div class="mock-kpi-value" style="color:#1a1a1a;">$182</div>
+              <div class="mock-kpi-change" style="color:#7AA87E;">▲ 5.2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 2: LOGO CONCEPTS               -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="section-label">Section 02</div>
+  <div class="section-title">Logo Concepts</div>
+  <div class="section-desc">Six logo directions shown on light and dark backgrounds. All shapes built from CSS — no images required. Scales to sidebar size.</div>
+
+  <div class="logo-grid">
+
+    <!-- LOGO 1: H Monogram -->
+    <div class="logo-card">
+      <div class="logo-card-header">
+        <h4>01 — H Monogram</h4>
+        <span>Airbnb-style bold mark</span>
+      </div>
+      <span class="bg-label" style="background:#f8f7f4; color:#aaa;">Light</span>
+      <div class="logo-bg-light">
+        <div class="logo-mark">
+          <div class="logo-h-square" style="background:#C45A3C;">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="3" height="14" fill="white"/>
+              <rect x="3" y="9" width="14" height="2.5" fill="white"/>
+              <rect x="14" y="3" width="3" height="14" fill="white"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#2D2420;">Haven Home</div>
+            <div class="logo-sub" style="color:#2D2420;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+      <span class="bg-label" style="background:#2D2420; color:#6b5e58;">Dark</span>
+      <div class="logo-bg-dark" style="background:#2D2420;">
+        <div class="logo-mark">
+          <div class="logo-h-square" style="background:#C45A3C;">
+            <svg viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="3" width="3" height="14" fill="white"/>
+              <rect x="3" y="9" width="14" height="2.5" fill="white"/>
+              <rect x="14" y="3" width="3" height="14" fill="white"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#ede6de;">Haven Home</div>
+            <div class="logo-sub" style="color:#D4A574;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGO 2: House Icon -->
+    <div class="logo-card">
+      <div class="logo-card-header">
+        <h4>02 — House Icon</h4>
+        <span>Minimal line-art house</span>
+      </div>
+      <span class="bg-label" style="background:#f8f7f4; color:#aaa;">Light</span>
+      <div class="logo-bg-light">
+        <div class="logo-mark">
+          <div class="logo-house">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <polygon points="18,4 33,18 3,18" fill="none" stroke="#1B2838" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="10" y="18" width="16" height="12" fill="none" stroke="#1B2838" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="15" y="23" width="6" height="7" fill="#1B2838" rx="1"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#1B2838;">Haven</div>
+            <div class="logo-sub" style="color:#1B2838;">Home</div>
+          </div>
+        </div>
+      </div>
+      <span class="bg-label" style="background:#1B2838; color:#3e4e62;">Dark</span>
+      <div class="logo-bg-dark" style="background:#1B2838;">
+        <div class="logo-mark">
+          <div class="logo-house">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <polygon points="18,4 33,18 3,18" fill="none" stroke="#D4A853" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="10" y="18" width="16" height="12" fill="none" stroke="#D4A853" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="15" y="23" width="6" height="7" fill="#D4A853" rx="1"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#e8eef5;">Haven</div>
+            <div class="logo-sub" style="color:#7BA4C7;">Home</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGO 3: Leaf + H -->
+    <div class="logo-card">
+      <div class="logo-card-header">
+        <h4>03 — Leaf + H</h4>
+        <span>Nature / home blend</span>
+      </div>
+      <span class="bg-label" style="background:#f8f7f4; color:#aaa;">Light</span>
+      <div class="logo-bg-light">
+        <div class="logo-mark">
+          <div class="logo-leaf-h" style="position:relative; width:36px; height:36px;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="5" y="6" width="5" height="24" fill="#2D5F4A" rx="1.5"/>
+              <rect x="5" y="16" width="21" height="4" fill="#2D5F4A" rx="1"/>
+              <rect x="21" y="6" width="5" height="24" fill="#2D5F4A" rx="1.5"/>
+              <!-- leaf -->
+              <ellipse cx="26" cy="7" rx="6" ry="4" fill="#8FB89A" transform="rotate(-30 26 7)"/>
+              <line x1="26" y1="7" x2="22" y2="3" stroke="#2D5F4A" stroke-width="1" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#2D5F4A;">Haven Home</div>
+            <div class="logo-sub" style="color:#2D5F4A;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+      <span class="bg-label" style="background:#1E2B25; color:#3a4e40;">Dark</span>
+      <div class="logo-bg-dark" style="background:#1E2B25;">
+        <div class="logo-mark">
+          <div style="position:relative; width:36px; height:36px; flex-shrink:0;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="5" y="6" width="5" height="24" fill="#8FB89A" rx="1.5"/>
+              <rect x="5" y="16" width="21" height="4" fill="#8FB89A" rx="1"/>
+              <rect x="21" y="6" width="5" height="24" fill="#8FB89A" rx="1.5"/>
+              <ellipse cx="26" cy="7" rx="6" ry="4" fill="#C17F4E" transform="rotate(-30 26 7)"/>
+              <line x1="26" y1="7" x2="22" y2="3" stroke="#8FB89A" stroke-width="1" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#d4e5d8;">Haven Home</div>
+            <div class="logo-sub" style="color:#C17F4E;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGO 4: Circle HH -->
+    <div class="logo-card">
+      <div class="logo-card-header">
+        <h4>04 — Circle Mark</h4>
+        <span>HH monogram, modern</span>
+      </div>
+      <span class="bg-label" style="background:#f8f7f4; color:#aaa;">Light</span>
+      <div class="logo-bg-light">
+        <div class="logo-mark">
+          <div class="logo-circle-mark" style="border-color:#3D3D3D; width:36px; height:36px; position:relative; overflow:hidden;">
+            <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
+              <rect x="0" y="0" width="3.5" height="20" fill="#3D3D3D" rx="1"/>
+              <rect x="0" y="8" width="10" height="3" fill="#3D3D3D" rx="0.5"/>
+              <rect x="6.5" y="0" width="3.5" height="20" fill="#3D3D3D" rx="1"/>
+              <rect x="14" y="0" width="3.5" height="20" fill="#E8856E" rx="1"/>
+              <rect x="14" y="8" width="10" height="3" fill="#E8856E" rx="0.5"/>
+              <rect x="20.5" y="0" width="3.5" height="20" fill="#E8856E" rx="1"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#3D3D3D;">Haven Home</div>
+            <div class="logo-sub" style="color:#3D3D3D;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+      <span class="bg-label" style="background:#2A2A2A; color:#444;">Dark</span>
+      <div class="logo-bg-dark" style="background:#2A2A2A;">
+        <div class="logo-mark">
+          <div style="width:36px; height:36px; border-radius:50%; border:2.5px solid #E8856E; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden;">
+            <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
+              <rect x="0" y="0" width="3.5" height="20" fill="#f0eeec" rx="1"/>
+              <rect x="0" y="8" width="10" height="3" fill="#f0eeec" rx="0.5"/>
+              <rect x="6.5" y="0" width="3.5" height="20" fill="#f0eeec" rx="1"/>
+              <rect x="14" y="0" width="3.5" height="20" fill="#E8856E" rx="1"/>
+              <rect x="14" y="8" width="10" height="3" fill="#E8856E" rx="0.5"/>
+              <rect x="20.5" y="0" width="3.5" height="20" fill="#E8856E" rx="1"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#f0eeec;">Haven Home</div>
+            <div class="logo-sub" style="color:#F4C67A;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGO 5: Window Grid -->
+    <div class="logo-card">
+      <div class="logo-card-header">
+        <h4>05 — Window Grid</h4>
+        <span>Architectural 2×2</span>
+      </div>
+      <span class="bg-label" style="background:#f8f7f4; color:#aaa;">Light</span>
+      <div class="logo-bg-light">
+        <div class="logo-mark">
+          <div class="logo-window" style="width:32px; height:32px; gap:4px; flex-shrink:0;">
+            <div class="logo-window-pane" style="background:#8B6F4E;"></div>
+            <div class="logo-window-pane" style="background:#C9B99A;"></div>
+            <div class="logo-window-pane" style="background:#D4886B;"></div>
+            <div class="logo-window-pane" style="background:#8B6F4E;"></div>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#33291E;">Haven</div>
+            <div class="logo-sub" style="color:#33291E;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+      <span class="bg-label" style="background:#33291E; color:#50402e;">Dark</span>
+      <div class="logo-bg-dark" style="background:#33291E;">
+        <div class="logo-mark">
+          <div class="logo-window" style="width:32px; height:32px; gap:4px; flex-shrink:0;">
+            <div class="logo-window-pane" style="background:#D4886B;"></div>
+            <div class="logo-window-pane" style="background:#C9B99A; opacity:0.7;"></div>
+            <div class="logo-window-pane" style="background:#C9B99A; opacity:0.7;"></div>
+            <div class="logo-window-pane" style="background:#D4886B;"></div>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#ede6de;">Haven</div>
+            <div class="logo-sub" style="color:#C9B99A;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGO 6: Arch -->
+    <div class="logo-card">
+      <div class="logo-card-header">
+        <h4>06 — Arch</h4>
+        <span>Doorway silhouette, elegant</span>
+      </div>
+      <span class="bg-label" style="background:#f8f7f4; color:#aaa;">Light</span>
+      <div class="logo-bg-light">
+        <div class="logo-mark">
+          <div class="logo-arch" style="flex-shrink:0;">
+            <svg width="28" height="36" viewBox="0 0 28 36" fill="none">
+              <path d="M3 36 L3 16 Q3 3 14 3 Q25 3 25 16 L25 36" fill="none" stroke="#4A6FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="3" y1="36" x2="25" y2="36" stroke="#4A6FA5" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- door interior hint -->
+              <path d="M9 36 L9 20 Q9 12 14 12 Q19 12 19 20 L19 36" fill="rgba(74,111,165,0.15)" stroke="none"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#2A3441;">Haven Home</div>
+            <div class="logo-sub" style="color:#4A6FA5;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+      <span class="bg-label" style="background:#2A3441; color:#3e4e60;">Dark</span>
+      <div class="logo-bg-dark" style="background:#2A3441;">
+        <div class="logo-mark">
+          <div class="logo-arch" style="flex-shrink:0;">
+            <svg width="28" height="36" viewBox="0 0 28 36" fill="none">
+              <path d="M3 36 L3 16 Q3 3 14 3 Q25 3 25 16 L25 36" fill="none" stroke="#94B8D0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="3" y1="36" x2="25" y2="36" stroke="#94B8D0" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M9 36 L9 20 Q9 12 14 12 Q19 12 19 20 L19 36" fill="rgba(148,184,208,0.15)" stroke="none"/>
+            </svg>
+          </div>
+          <div class="logo-text-block">
+            <div class="logo-name" style="color:#dce8f0;">Haven Home</div>
+            <div class="logo-sub" style="color:#94B8D0;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end logo-grid -->
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 3: BANNER CONCEPTS             -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="section-label">Section 03</div>
+  <div class="section-title">Banner Concepts</div>
+  <div class="section-desc">80px dark banner treatments for the top 2 palettes. A = constellation dots in brand colors. B = ambient gradient mesh. Floating sidebar overlaps on the left.</div>
+
+  <div class="banner-grid">
+
+    <!-- ── P1-A: Terracotta Constellation ── -->
+    <div class="banner-card">
+      <div class="banner-card-header">
+        <h4>Palette 01-A</h4>
+        <span>Terracotta &amp; Sage — Constellation</span>
+      </div>
+      <div class="banner-scene">
+        <div class="banner-scene-inner">
+          <!-- BG -->
+          <div style="position:absolute;inset:0;background:#2D2420;"></div>
+          <!-- Constellation dots -->
+          <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 900 80" preserveAspectRatio="none">
+            <!-- lines -->
+            <line x1="80" y1="20" x2="160" y2="45" stroke="#C45A3C" stroke-width="0.6" opacity="0.25"/>
+            <line x1="160" y1="45" x2="260" y2="15" stroke="#D4A574" stroke-width="0.6" opacity="0.2"/>
+            <line x1="260" y1="15" x2="370" y2="55" stroke="#6B8F71" stroke-width="0.6" opacity="0.2"/>
+            <line x1="370" y1="55" x2="480" y2="22" stroke="#C45A3C" stroke-width="0.6" opacity="0.22"/>
+            <line x1="480" y1="22" x2="580" y2="60" stroke="#D4A574" stroke-width="0.6" opacity="0.18"/>
+            <line x1="580" y1="60" x2="680" y2="18" stroke="#6B8F71" stroke-width="0.6" opacity="0.2"/>
+            <line x1="680" y1="18" x2="800" y2="48" stroke="#C45A3C" stroke-width="0.6" opacity="0.2"/>
+            <line x1="160" y1="45" x2="370" y2="55" stroke="#6B8F71" stroke-width="0.5" opacity="0.15"/>
+            <line x1="480" y1="22" x2="680" y2="18" stroke="#D4A574" stroke-width="0.5" opacity="0.15"/>
+            <!-- dots -->
+            <circle cx="80" cy="20" r="2" fill="#C45A3C" opacity="0.85"/>
+            <circle cx="160" cy="45" r="2.5" fill="#D4A574" opacity="0.9"/>
+            <circle cx="260" cy="15" r="1.8" fill="#6B8F71" opacity="0.8"/>
+            <circle cx="370" cy="55" r="2" fill="#C45A3C" opacity="0.75"/>
+            <circle cx="480" cy="22" r="3" fill="#D4A574" opacity="0.85"/>
+            <circle cx="580" cy="60" r="1.8" fill="#6B8F71" opacity="0.8"/>
+            <circle cx="680" cy="18" r="2.2" fill="#C45A3C" opacity="0.7"/>
+            <circle cx="800" cy="48" r="2.5" fill="#D4A574" opacity="0.8"/>
+            <circle cx="200" cy="8" r="1.5" fill="#D4A574" opacity="0.5"/>
+            <circle cx="430" cy="70" r="1.5" fill="#6B8F71" opacity="0.45"/>
+            <circle cx="630" cy="7" r="1.8" fill="#C45A3C" opacity="0.5"/>
+            <circle cx="750" cy="68" r="1.5" fill="#D4A574" opacity="0.4"/>
+          </svg>
+          <!-- Floating sidebar -->
+          <div class="banner-sidebar-float" style="background:#3a2e2a; border-color:rgba(196,90,60,0.3);">
+            <div class="banner-sidebar-logo-dot" style="background:#C45A3C; border-radius:6px;"></div>
+            <div class="banner-sidebar-label" style="color:#D4A574;">Haven Home</div>
+          </div>
+          <!-- Portal text -->
+          <div class="banner-portal-text">
+            <div class="banner-portal-name" style="color:#ede6de;">Haven Home</div>
+            <div class="banner-portal-sub" style="color:#D4A574;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── P1-B: Terracotta Gradient Mesh ── -->
+    <div class="banner-card">
+      <div class="banner-card-header">
+        <h4>Palette 01-B</h4>
+        <span>Terracotta &amp; Sage — Gradient Mesh</span>
+      </div>
+      <div class="banner-scene">
+        <div class="banner-scene-inner">
+          <div style="position:absolute;inset:0;background:#2D2420;"></div>
+          <!-- Gradient orbs -->
+          <div style="position:absolute; top:-30px; left:80px; width:160px; height:100px; border-radius:50%; background:radial-gradient(circle, rgba(196,90,60,0.22) 0%, transparent 70%); filter:blur(18px);"></div>
+          <div style="position:absolute; top:10px; left:300px; width:200px; height:80px; border-radius:50%; background:radial-gradient(circle, rgba(212,165,116,0.18) 0%, transparent 65%); filter:blur(20px);"></div>
+          <div style="position:absolute; top:-20px; left:500px; width:150px; height:90px; border-radius:50%; background:radial-gradient(circle, rgba(107,143,113,0.16) 0%, transparent 70%); filter:blur(16px);"></div>
+          <div style="position:absolute; top:20px; left:650px; width:180px; height:70px; border-radius:50%; background:radial-gradient(circle, rgba(196,90,60,0.14) 0%, transparent 65%); filter:blur(22px);"></div>
+          <!-- Subtle grain overlay -->
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 3px); pointer-events:none;"></div>
+          <!-- Floating sidebar -->
+          <div class="banner-sidebar-float" style="background:#3a2e2a; border-color:rgba(196,90,60,0.3);">
+            <div class="banner-sidebar-logo-dot" style="background:#C45A3C; border-radius:6px;"></div>
+            <div class="banner-sidebar-label" style="color:#D4A574;">Haven Home</div>
+          </div>
+          <!-- Portal text -->
+          <div class="banner-portal-text">
+            <div class="banner-portal-name" style="color:#ede6de;">Haven Home</div>
+            <div class="banner-portal-sub" style="color:#D4A574;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── P2-A: Navy & Gold Constellation ── -->
+    <div class="banner-card">
+      <div class="banner-card-header">
+        <h4>Palette 02-A</h4>
+        <span>Navy &amp; Gold — Constellation</span>
+      </div>
+      <div class="banner-scene">
+        <div class="banner-scene-inner">
+          <div style="position:absolute;inset:0;background:#1B2838;"></div>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 900 80" preserveAspectRatio="none">
+            <line x1="70" y1="25" x2="170" y2="50" stroke="#D4A853" stroke-width="0.6" opacity="0.22"/>
+            <line x1="170" y1="50" x2="280" y2="12" stroke="#7BA4C7" stroke-width="0.6" opacity="0.2"/>
+            <line x1="280" y1="12" x2="400" y2="58" stroke="#D4A853" stroke-width="0.6" opacity="0.2"/>
+            <line x1="400" y1="58" x2="510" y2="20" stroke="#7BA4C7" stroke-width="0.6" opacity="0.22"/>
+            <line x1="510" y1="20" x2="620" y2="55" stroke="#D4A853" stroke-width="0.6" opacity="0.18"/>
+            <line x1="620" y1="55" x2="730" y2="15" stroke="#7BA4C7" stroke-width="0.6" opacity="0.2"/>
+            <line x1="730" y1="15" x2="840" y2="50" stroke="#D4A853" stroke-width="0.6" opacity="0.2"/>
+            <line x1="170" y1="50" x2="400" y2="58" stroke="#7BA4C7" stroke-width="0.5" opacity="0.12"/>
+            <line x1="510" y1="20" x2="730" y2="15" stroke="#D4A853" stroke-width="0.5" opacity="0.12"/>
+            <circle cx="70" cy="25" r="2.2" fill="#D4A853" opacity="0.9"/>
+            <circle cx="170" cy="50" r="2.5" fill="#7BA4C7" opacity="0.85"/>
+            <circle cx="280" cy="12" r="1.8" fill="#D4A853" opacity="0.8"/>
+            <circle cx="400" cy="58" r="2" fill="#7BA4C7" opacity="0.75"/>
+            <circle cx="510" cy="20" r="3" fill="#D4A853" opacity="0.9"/>
+            <circle cx="620" cy="55" r="1.8" fill="#7BA4C7" opacity="0.8"/>
+            <circle cx="730" cy="15" r="2.2" fill="#D4A853" opacity="0.75"/>
+            <circle cx="840" cy="50" r="2" fill="#7BA4C7" opacity="0.7"/>
+            <circle cx="220" cy="7" r="1.5" fill="#D4A853" opacity="0.5"/>
+            <circle cx="455" cy="70" r="1.5" fill="#7BA4C7" opacity="0.45"/>
+            <circle cx="660" cy="8" r="1.8" fill="#D4A853" opacity="0.5"/>
+            <circle cx="780" cy="68" r="1.5" fill="#7BA4C7" opacity="0.4"/>
+          </svg>
+          <!-- Floating sidebar -->
+          <div class="banner-sidebar-float" style="background:#243447; border-color:rgba(212,168,83,0.3);">
+            <div class="banner-sidebar-logo-dot" style="background:#D4A853; border-radius:5px;"></div>
+            <div class="banner-sidebar-label" style="color:#D4A853;">Haven Home</div>
+          </div>
+          <!-- Portal text -->
+          <div class="banner-portal-text">
+            <div class="banner-portal-name" style="color:#e8eef5;">Haven Home</div>
+            <div class="banner-portal-sub" style="color:#D4A853;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── P2-B: Navy & Gold Gradient Mesh ── -->
+    <div class="banner-card">
+      <div class="banner-card-header">
+        <h4>Palette 02-B</h4>
+        <span>Navy &amp; Gold — Gradient Mesh</span>
+      </div>
+      <div class="banner-scene">
+        <div class="banner-scene-inner">
+          <div style="position:absolute;inset:0;background:#1B2838;"></div>
+          <!-- Gradient orbs -->
+          <div style="position:absolute; top:-25px; left:100px; width:180px; height:100px; border-radius:50%; background:radial-gradient(circle, rgba(212,168,83,0.2) 0%, transparent 70%); filter:blur(20px);"></div>
+          <div style="position:absolute; top:15px; left:320px; width:160px; height:80px; border-radius:50%; background:radial-gradient(circle, rgba(123,164,199,0.16) 0%, transparent 65%); filter:blur(18px);"></div>
+          <div style="position:absolute; top:-15px; left:520px; width:200px; height:90px; border-radius:50%; background:radial-gradient(circle, rgba(212,168,83,0.14) 0%, transparent 68%); filter:blur(22px);"></div>
+          <div style="position:absolute; top:25px; left:720px; width:160px; height:70px; border-radius:50%; background:radial-gradient(circle, rgba(123,164,199,0.18) 0%, transparent 65%); filter:blur(16px);"></div>
+          <!-- Grain overlay -->
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.035) 2px,rgba(0,0,0,0.035) 3px); pointer-events:none;"></div>
+          <!-- Floating sidebar -->
+          <div class="banner-sidebar-float" style="background:#243447; border-color:rgba(212,168,83,0.3);">
+            <div class="banner-sidebar-logo-dot" style="background:#D4A853; border-radius:5px;"></div>
+            <div class="banner-sidebar-label" style="color:#D4A853;">Haven Home</div>
+          </div>
+          <!-- Portal text -->
+          <div class="banner-portal-text">
+            <div class="banner-portal-name" style="color:#e8eef5;">Haven Home</div>
+            <div class="banner-portal-sub" style="color:#D4A853;">Data Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end banner-grid -->
+
+  <!-- FOOTER -->
+  <div style="margin-top:64px; padding-top:24px; border-top:1px solid #d6d4cb; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <div style="font-size:13px; font-weight:600; color:#666;">Haven Home — Portal Rebrand Wireframe</div>
+    <div style="font-size:11px; color:#aaa; font-weight:500;">March 2026 &nbsp;·&nbsp; 6 Palettes &nbsp;·&nbsp; 6 Logos &nbsp;·&nbsp; 4 Banner Treatments</div>
+  </div>
+
+</div><!-- end page-wrap -->
+</body>
+</html>

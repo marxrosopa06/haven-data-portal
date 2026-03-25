@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greeting Typography — v6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,300;9..144,700&family=Space+Grotesk:wght@300;700&family=Outfit:wght@200;700&family=Sora:wght@800&family=Manrope:wght@200;800&family=Plus+Jakarta+Sans:wght@800&family=Poppins:wght@100;800&family=Nunito:wght@300;900&family=Quicksand:wght@300;700&family=Raleway:wght@100;900&family=Work+Sans:wght@900&family=Barlow+Condensed:wght@700&family=Rubik:wght@300&family=Lato:wght@100;900&family=Source+Serif+4:wght@300;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0f2f5;
+      font-family: -apple-system, sans-serif;
+      padding: 32px 20px 48px;
+      min-height: 100vh;
+    }
+
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── Mock topbar ── */
+    .topbar {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 0 22px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .topbar-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: #111827;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: #9ca3af;
+      letter-spacing: 0.01em;
+    }
+
+    .topbar-pill {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 99px;
+      padding: 7px 16px;
+      font-family: -apple-system, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #6b7280;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-pill:hover { background: #e9eaec; }
+
+    .topbar-pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #001bfa;
+      flex-shrink: 0;
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      font-family: -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 14px;
+      padding-left: 2px;
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 4px 14px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: default;
+    }
+
+    .card:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.09);
+      transform: translateY(-2px);
+    }
+
+    /* ── Badge ── */
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .badge-num {
+      background: #001bfa;
+      color: #ffffff;
+      font-family: -apple-system, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: 6px;
+      padding: 2px 6px;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+
+    .badge-label {
+      font-family: -apple-system, sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #9ca3af;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ── Greeting text ── */
+    .greeting { line-height: 1.15; color: #111827; }
+    .subtitle { margin-top: 5px; font-size: 12px; color: #6b7280; line-height: 1.4; }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: #f3f4f6;
+      margin: 14px 0;
+    }
+
+    /* ── Mock sparkline ── */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+
+    .spark-label {
+      font-family: -apple-system, sans-serif;
+      font-size: 10px;
+      color: #d1d5db;
+      font-weight: 500;
+    }
+
+    .spark {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+    }
+
+    .spark-bar {
+      width: 3px;
+      border-radius: 1px;
+      background: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">Casino Data Portal</span>
+      <span class="topbar-sub">Typography exploration — 18 greeting variants</span>
+    </div>
+    <div class="topbar-pill">
+      <span class="topbar-pill-dot"></span>
+      Insight ticker →
+    </div>
+  </div>
+
+  <!-- Section label -->
+  <div class="section-header">Greeting variants — font × weight × size</div>
+
+  <!-- Grid -->
+  <div class="grid">
+
+    <!-- 1. Playfair Display 700 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">01</span>
+        <span class="badge-label">Playfair Display · 700 · 30px</span>
+      </div>
+      <div class="greeting" style="font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:30px; letter-spacing:-0.01em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Playfair Display',Georgia,serif; font-weight:400;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Bold serif · editorial</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:6px;"></div>
+          <div class="spark-bar" style="height:10px;"></div>
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:14px;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Cormorant Garamond 300 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">02</span>
+        <span class="badge-label">Cormorant Garamond · 300 · 32px</span>
+      </div>
+      <div class="greeting" style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:32px; letter-spacing:0.01em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:300;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Light serif · delicate</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:5px;"></div>
+          <div class="spark-bar" style="height:12px;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:13px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. DM Serif Display 400 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">03</span>
+        <span class="badge-label">DM Serif Display · 400 · 28px</span>
+      </div>
+      <div class="greeting" style="font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:28px;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'DM Serif Display',Georgia,serif; font-weight:400;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Display serif · classic</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:14px;"></div>
+          <div class="spark-bar" style="height:7px;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:10px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Fraunces 300 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">04</span>
+        <span class="badge-label">Fraunces · 300 · 28px</span>
+      </div>
+      <div class="greeting" style="font-family:'Fraunces',Georgia,serif; font-weight:300; font-size:28px; font-variation-settings:'opsz' 9;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Fraunces',Georgia,serif; font-weight:300; font-variation-settings:'opsz' 9;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Optical serif · quirky</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:7px;"></div>
+          <div class="spark-bar" style="height:15px;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:13px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Space Grotesk 300 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">05</span>
+        <span class="badge-label">Space Grotesk · 300 · 26px</span>
+      </div>
+      <div class="greeting" style="font-family:'Space Grotesk',sans-serif; font-weight:300; font-size:26px; letter-spacing:-0.01em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Space Grotesk',sans-serif; font-weight:300;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Thin geometric · airy</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:6px;"></div>
+          <div class="spark-bar" style="height:12px;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:14px;"></div>
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Space Grotesk 700 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">06</span>
+        <span class="badge-label">Space Grotesk · 700 · 22px</span>
+      </div>
+      <div class="greeting" style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.02em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Space Grotesk',sans-serif; font-weight:300;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Bold geometric · compact</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:10px;"></div>
+          <div class="spark-bar" style="height:13px;"></div>
+          <div class="spark-bar" style="height:7px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Outfit 200 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">07</span>
+        <span class="badge-label">Outfit · 200 · 34px</span>
+      </div>
+      <div class="greeting" style="font-family:'Outfit',sans-serif; font-weight:200; font-size:34px; letter-spacing:0.01em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Outfit',sans-serif; font-weight:200;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Ultra-thin · whisper</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:5px;"></div>
+          <div class="spark-bar" style="height:10px;"></div>
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:14px;"></div>
+          <div class="spark-bar" style="height:12px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Outfit 700 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">08</span>
+        <span class="badge-label">Outfit · 700 · 22px</span>
+      </div>
+      <div class="greeting" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.02em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Outfit',sans-serif; font-weight:400;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Bold rounded · punchy</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:12px;"></div>
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:14px;"></div>
+          <div class="spark-bar" style="height:10px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:7px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Sora 800 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">09</span>
+        <span class="badge-label">Sora · 800 · 24px</span>
+      </div>
+      <div class="greeting" style="font-family:'Sora',sans-serif; font-weight:800; font-size:24px; letter-spacing:-0.03em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Sora',sans-serif; font-weight:400;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Extra-bold · chunky</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:7px;"></div>
+          <div class="spark-bar" style="height:13px;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Manrope 200 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">10</span>
+        <span class="badge-label">Manrope · 200 · 30px</span>
+      </div>
+      <div class="greeting" style="font-family:'Manrope',sans-serif; font-weight:200; font-size:30px; letter-spacing:0.02em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Manrope',sans-serif; font-weight:200;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Ultra-light · elegant</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:6px;"></div>
+          <div class="spark-bar" style="height:12px;"></div>
+          <div class="spark-bar" style="height:15px;"></div>
+          <div class="spark-bar" style="height:10px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Manrope 800 uppercase -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">11</span>
+        <span class="badge-label">Manrope · 800 · 20px · UC</span>
+      </div>
+      <div class="greeting" style="font-family:'Manrope',sans-serif; font-weight:800; font-size:20px; letter-spacing:0.15em; text-transform:uppercase;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Manrope',sans-serif; font-weight:300; letter-spacing:0.05em; text-transform:uppercase; font-size:10px;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Spaced caps · architectural</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:14px;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. Poppins 100 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">12</span>
+        <span class="badge-label">Poppins · 100 · 36px</span>
+      </div>
+      <div class="greeting" style="font-family:'Poppins',sans-serif; font-weight:100; font-size:36px; letter-spacing:0.01em; line-height:1.1;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Poppins',sans-serif; font-weight:100;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Ultra-thin · giant minimal</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:7px;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:13px;"></div>
+          <div class="spark-bar" style="height:6px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. Poppins 800 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">13</span>
+        <span class="badge-label">Poppins · 800 · 22px</span>
+      </div>
+      <div class="greeting" style="font-family:'Poppins',sans-serif; font-weight:800; font-size:22px; letter-spacing:-0.02em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Poppins',sans-serif; font-weight:400;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Extra-bold · dense</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:10px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:12px;"></div>
+          <div class="spark-bar" style="height:14px;"></div>
+          <div class="spark-bar" style="height:7px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. Raleway 100 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">14</span>
+        <span class="badge-label">Raleway · 100 · 34px</span>
+      </div>
+      <div class="greeting" style="font-family:'Raleway',sans-serif; font-weight:100; font-size:34px; letter-spacing:0.04em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Raleway',sans-serif; font-weight:100; letter-spacing:0.06em;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Hairline · tall graceful</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:6px;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:13px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:8px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15. Raleway 900 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">15</span>
+        <span class="badge-label">Raleway · 900 · 20px</span>
+      </div>
+      <div class="greeting" style="font-family:'Raleway',sans-serif; font-weight:900; font-size:20px; letter-spacing:-0.01em; text-transform:uppercase;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Raleway',sans-serif; font-weight:500; letter-spacing:0.02em;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Black · compressed heavy</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:13px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:10px;"></div>
+          <div class="spark-bar" style="height:7px;"></div>
+          <div class="spark-bar" style="height:12px;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16. Playfair Display italic 400 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">16</span>
+        <span class="badge-label">Playfair Display · italic 400 · 28px</span>
+      </div>
+      <div class="greeting" style="font-family:'Playfair Display',Georgia,serif; font-weight:400; font-style:italic; font-size:28px; letter-spacing:0.01em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Playfair Display',Georgia,serif; font-weight:400; font-style:italic;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Italic serif · calligraphic</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:7px;"></div>
+          <div class="spark-bar" style="height:14px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:10px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17. Barlow Condensed 700 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">17</span>
+        <span class="badge-label">Barlow Condensed · 700 · 28px</span>
+      </div>
+      <div class="greeting" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:28px; letter-spacing:0.06em; text-transform:uppercase;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Barlow Condensed',sans-serif; font-weight:400; letter-spacing:0.1em; text-transform:uppercase; font-size:11px;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Condensed caps · industrial</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:14px;"></div>
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:7px;"></div>
+          <div class="spark-bar" style="height:13px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. Source Serif 4 700 -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-num">18</span>
+        <span class="badge-label">Source Serif 4 · 700 · 26px</span>
+      </div>
+      <div class="greeting" style="font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:26px; letter-spacing:-0.01em;">Good afternoon</div>
+      <div class="subtitle" style="font-family:'Source Serif 4',Georgia,serif; font-weight:300;">Sunday, Mar 22 · Week 12</div>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="spark-label">Bold serif · authoritative</span>
+        <div class="spark">
+          <div class="spark-bar" style="height:9px;"></div>
+          <div class="spark-bar" style="height:13px;"></div>
+          <div class="spark-bar" style="height:16px;background:#001bfa;opacity:0.25;"></div>
+          <div class="spark-bar" style="height:8px;"></div>
+          <div class="spark-bar" style="height:11px;"></div>
+          <div class="spark-bar" style="height:14px;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+</div><!-- /page-wrap -->
+</body>
+</html>

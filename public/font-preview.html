@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Font Preview — Value Font Round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Electrolize&family=Oxanium:wght@300;500;700;800&family=Saira+Condensed:wght@700;800&family=Barlow+Condensed:wght@700;800&family=Kanit:wght@700;800&family=Russo+One&family=Coda:wght@800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0f0f12; color: #e0e2f0; padding: 40px; }
+  h1 { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5a5e7a; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.15em; }
+  p.sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5e7a; margin-bottom: 40px; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1200px; }
+  .card {
+    background: #131316;
+    border: 1px solid #1e1e24;
+    border-radius: 12px;
+    padding: 24px 28px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: #4d6fff;
+    border-radius: 12px 12px 0 0;
+  }
+  .font-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #4d6fff;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
+    padding: 5px 10px;
+    background: rgba(77,111,255,0.1);
+    border: 1px solid rgba(77,111,255,0.2);
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .font-combo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #5a5e7a;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+  .meta { display: flex; flex-direction: column; gap: 1px; }
+  .category {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    color: #4d6fff;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 3px 8px;
+    background: rgba(77,111,255,0.08);
+    border: 1px solid rgba(77,111,255,0.15);
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 6px;
+    width: fit-content;
+  }
+  .title { font-family: 'Electrolize', sans-serif; font-size: 20px; color: #e0e2f0; }
+  .value { font-size: 24px; letter-spacing: -0.03em; color: #e0e2f0; margin-top: 2px; }
+  .badges { display: flex; gap: 6px; align-items: center; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 5px;
+  }
+  .badge.up { background: rgba(42,173,138,0.12); color: #2aad8a; }
+  .badge.down { background: rgba(196,48,80,0.12); color: #c43050; }
+  .chart-placeholder {
+    height: 120px;
+    margin: 0 -4px;
+    background: repeating-linear-gradient(90deg,transparent,transparent 48%,rgba(255,255,255,0.04) 48%,rgba(255,255,255,0.04) 52%,transparent 52%);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chart-placeholder > span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #2e2e3a;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .axes-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .axes-label { font-family: 'Oxanium', sans-serif; font-weight: 300; font-size: 9px; color: #ffffff; text-transform: uppercase; letter-spacing: 0.08em; }
+  .x-labels { display: flex; justify-content: space-between; padding: 6px 4px 0; }
+  .x-label { font-family: 'Oxanium', sans-serif; font-weight: 300; font-size: 9px; color: rgba(255,255,255,0.5); }
+  .pt-label { position: absolute; font-family: 'Oxanium', sans-serif; font-weight: 500; font-size: 13px; color: #fff; }
+  .pt-label.muted { color: rgba(255,255,255,0.5); font-size: 11px; }
+  .legend { display: flex; gap: 18px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #1e1e24; align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-family: 'Oxanium', sans-serif; font-weight: 300; font-size: 11px; color: #5a5e7a; }
+  .legend-line { width: 20px; height: 2px; border-radius: 1px; }
+</style>
+</head>
+<body>
+
+<h1>Font Preview — Value Round 2</h1>
+<p class="sub">Oxanium 700 is #1. Five new alternatives for "31.2%".</p>
+
+<div class="grid">
+
+  <!-- #1 Oxanium 700 -->
+  <div class="card">
+    <div class="font-label">#1 — Oxanium 700</div>
+    <div class="font-combo">Current pick</div>
+    <div class="top">
+      <div class="meta">
+        <div class="category">Wager Share</div>
+        <div class="title">Stake Engine</div>
+        <div class="value" style="font-family:'Oxanium',sans-serif; font-weight:700;">31.2%</div>
+      </div>
+      <div class="badges">
+        <div class="badge up">W ▲ +0.6%</div>
+        <div class="badge down">M ▼ -1.4%</div>
+        <div class="badge up">Y ▲ +7.8%</div>
+      </div>
+    </div>
+    <div class="axes-row"><span class="axes-label">Last 6 Weeks</span><span class="axes-label">Last 12 Months</span></div>
+    <div class="chart-placeholder"><span>chart area</span><div class="pt-label" style="top:10px;left:8px;">28.4%</div><div class="pt-label" style="top:4px;right:40%;">31.2%</div><div class="pt-label muted" style="bottom:20px;left:8px;">22.1%</div></div>
+    <div class="x-labels"><span class="x-label">W6</span><span class="x-label">W11</span><span class="x-label">Mar</span><span class="x-label">Feb</span></div>
+    <div class="legend"><div class="legend-item"><div class="legend-line" style="background:#4d6fff;"></div>Current Year</div><div class="legend-item"><div class="legend-line" style="background:rgba(255,76,76,0.55);"></div>Previous Year</div></div>
+  </div>
+
+  <!-- Oxanium 800 -->
+  <div class="card">
+    <div class="font-label">Oxanium 800</div>
+    <div class="font-combo">Same family, extra bold</div>
+    <div class="top">
+      <div class="meta">
+        <div class="category">Wager Share</div>
+        <div class="title">Stake Engine</div>
+        <div class="value" style="font-family:'Oxanium',sans-serif; font-weight:800;">31.2%</div>
+      </div>
+      <div class="badges">
+        <div class="badge up">W ▲ +0.6%</div>
+        <div class="badge down">M ▼ -1.4%</div>
+        <div class="badge up">Y ▲ +7.8%</div>
+      </div>
+    </div>
+    <div class="axes-row"><span class="axes-label">Last 6 Weeks</span><span class="axes-label">Last 12 Months</span></div>
+    <div class="chart-placeholder"><span>chart area</span><div class="pt-label" style="top:10px;left:8px;">28.4%</div><div class="pt-label" style="top:4px;right:40%;">31.2%</div><div class="pt-label muted" style="bottom:20px;left:8px;">22.1%</div></div>
+    <div class="x-labels"><span class="x-label">W6</span><span class="x-label">W11</span><span class="x-label">Mar</span><span class="x-label">Feb</span></div>
+    <div class="legend"><div class="legend-item"><div class="legend-line" style="background:#4d6fff;"></div>Current Year</div><div class="legend-item"><div class="legend-line" style="background:rgba(255,76,76,0.55);"></div>Previous Year</div></div>
+  </div>
+
+  <!-- Saira Condensed 800 -->
+  <div class="card">
+    <div class="font-label">Saira Condensed 800</div>
+    <div class="font-combo">Narrow, dense, impactful</div>
+    <div class="top">
+      <div class="meta">
+        <div class="category">Wager Share</div>
+        <div class="title">Stake Engine</div>
+        <div class="value" style="font-family:'Saira Condensed',sans-serif; font-weight:800; font-size:28px;">31.2%</div>
+      </div>
+      <div class="badges">
+        <div class="badge up">W ▲ +0.6%</div>
+        <div class="badge down">M ▼ -1.4%</div>
+        <div class="badge up">Y ▲ +7.8%</div>
+      </div>
+    </div>
+    <div class="axes-row"><span class="axes-label">Last 6 Weeks</span><span class="axes-label">Last 12 Months</span></div>
+    <div class="chart-placeholder"><span>chart area</span><div class="pt-label" style="top:10px;left:8px;">28.4%</div><div class="pt-label" style="top:4px;right:40%;">31.2%</div><div class="pt-label muted" style="bottom:20px;left:8px;">22.1%</div></div>
+    <div class="x-labels"><span class="x-label">W6</span><span class="x-label">W11</span><span class="x-label">Mar</span><span class="x-label">Feb</span></div>
+    <div class="legend"><div class="legend-item"><div class="legend-line" style="background:#4d6fff;"></div>Current Year</div><div class="legend-item"><div class="legend-line" style="background:rgba(255,76,76,0.55);"></div>Previous Year</div></div>
+  </div>
+
+  <!-- Barlow Condensed 800 -->
+  <div class="card">
+    <div class="font-label">Barlow Condensed 800</div>
+    <div class="font-combo">Clean industrial condensed</div>
+    <div class="top">
+      <div class="meta">
+        <div class="category">Wager Share</div>
+        <div class="title">Stake Engine</div>
+        <div class="value" style="font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:28px;">31.2%</div>
+      </div>
+      <div class="badges">
+        <div class="badge up">W ▲ +0.6%</div>
+        <div class="badge down">M ▼ -1.4%</div>
+        <div class="badge up">Y ▲ +7.8%</div>
+      </div>
+    </div>
+    <div class="axes-row"><span class="axes-label">Last 6 Weeks</span><span class="axes-label">Last 12 Months</span></div>
+    <div class="chart-placeholder"><span>chart area</span><div class="pt-label" style="top:10px;left:8px;">28.4%</div><div class="pt-label" style="top:4px;right:40%;">31.2%</div><div class="pt-label muted" style="bottom:20px;left:8px;">22.1%</div></div>
+    <div class="x-labels"><span class="x-label">W6</span><span class="x-label">W11</span><span class="x-label">Mar</span><span class="x-label">Feb</span></div>
+    <div class="legend"><div class="legend-item"><div class="legend-line" style="background:#4d6fff;"></div>Current Year</div><div class="legend-item"><div class="legend-line" style="background:rgba(255,76,76,0.55);"></div>Previous Year</div></div>
+  </div>
+
+  <!-- Kanit 700 -->
+  <div class="card">
+    <div class="font-label">Kanit 700</div>
+    <div class="font-combo">Rounded geometric, techy Thai-inspired</div>
+    <div class="top">
+      <div class="meta">
+        <div class="category">Wager Share</div>
+        <div class="title">Stake Engine</div>
+        <div class="value" style="font-family:'Kanit',sans-serif; font-weight:700;">31.2%</div>
+      </div>
+      <div class="badges">
+        <div class="badge up">W ▲ +0.6%</div>
+        <div class="badge down">M ▼ -1.4%</div>
+        <div class="badge up">Y ▲ +7.8%</div>
+      </div>
+    </div>
+    <div class="axes-row"><span class="axes-label">Last 6 Weeks</span><span class="axes-label">Last 12 Months</span></div>
+    <div class="chart-placeholder"><span>chart area</span><div class="pt-label" style="top:10px;left:8px;">28.4%</div><div class="pt-label" style="top:4px;right:40%;">31.2%</div><div class="pt-label muted" style="bottom:20px;left:8px;">22.1%</div></div>
+    <div class="x-labels"><span class="x-label">W6</span><span class="x-label">W11</span><span class="x-label">Mar</span><span class="x-label">Feb</span></div>
+    <div class="legend"><div class="legend-item"><div class="legend-line" style="background:#4d6fff;"></div>Current Year</div><div class="legend-item"><div class="legend-line" style="background:rgba(255,76,76,0.55);"></div>Previous Year</div></div>
+  </div>
+
+  <!-- Russo One -->
+  <div class="card">
+    <div class="font-label">Russo One</div>
+    <div class="font-combo">Bold industrial, Soviet-tech</div>
+    <div class="top">
+      <div class="meta">
+        <div class="category">Wager Share</div>
+        <div class="title">Stake Engine</div>
+        <div class="value" style="font-family:'Russo One',sans-serif;">31.2%</div>
+      </div>
+      <div class="badges">
+        <div class="badge up">W ▲ +0.6%</div>
+        <div class="badge down">M ▼ -1.4%</div>
+        <div class="badge up">Y ▲ +7.8%</div>
+      </div>
+    </div>
+    <div class="axes-row"><span class="axes-label">Last 6 Weeks</span><span class="axes-label">Last 12 Months</span></div>
+    <div class="chart-placeholder"><span>chart area</span><div class="pt-label" style="top:10px;left:8px;">28.4%</div><div class="pt-label" style="top:4px;right:40%;">31.2%</div><div class="pt-label muted" style="bottom:20px;left:8px;">22.1%</div></div>
+    <div class="x-labels"><span class="x-label">W6</span><span class="x-label">W11</span><span class="x-label">Mar</span><span class="x-label">Feb</span></div>
+    <div class="legend"><div class="legend-item"><div class="legend-line" style="background:#4d6fff;"></div>Current Year</div><div class="legend-item"><div class="legend-line" style="background:rgba(255,76,76,0.55);"></div>Previous Year</div></div>
+  </div>
+
+</div>
+</body>
+</html>

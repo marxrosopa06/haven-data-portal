@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Header — 18 Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@300;400;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Figtree:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f0f2f5; padding: 40px 20px 80px; min-height: 100vh; }
+    .page-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b7280;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .page-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #001bfa;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+    .mockbar {
+      width: 100%;
+      min-height: 70px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ticker-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 6px 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-arrow {
+      color: #9ca3af;
+      font-size: 11px;
+    }
+    .ticker-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="page-title">Casino Data Portal · Stake BI Team</p>
+  <p class="page-subtitle">Dashboard Header — 18 Design Options</p>
+
+  <div class="grid">
+
+    <!-- OPTION 1: Minimal Mono -->
+    <div class="card">
+      <div class="card-label">01 · Minimal Mono</div>
+      <div class="mockbar" style="background:#0d0d14; border:1px solid #1e2050; min-height:70px;">
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <span style="font-family:'Space Grotesk',monospace;font-size:20px;font-weight:500;color:#e8eaf8;letter-spacing:-0.02em;">analytics_overview</span>
+          <span style="font-family:'Space Grotesk',monospace;font-size:12px;font-weight:400;color:#6b6f9e;letter-spacing:0.04em;">2026.03.22 — w12</span>
+        </div>
+        <div class="ticker-pill" style="background:#111128;border-color:#1e2050;">
+          <span class="ticker-label" style="color:#6b6f9e;font-family:'Space Grotesk',monospace;">insight ticker</span>
+          <span class="ticker-arrow" style="color:#2ff3c1;">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 2: Big Number Focus -->
+    <div class="card">
+      <div class="card-label">02 · Big Number Focus</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;">
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#111827;line-height:1;letter-spacing:-0.03em;">$4.27M</span>
+          <span style="font-family:'Outfit',sans-serif;font-size:12px;font-weight:400;color:#9ca3af;letter-spacing:0.01em;margin-top:2px;">Total GGR · Week 12</span>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'Outfit',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 3: Gradient Text -->
+    <div class="card">
+      <div class="card-label">03 · Gradient Text</div>
+      <div class="mockbar" style="background:#fafafa;border:1px solid #e5e7eb;min-height:70px;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <span style="font-family:'Sora',sans-serif;font-size:26px;font-weight:700;background:linear-gradient(90deg,#001bfa,#807cff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;letter-spacing:-0.02em;">Casino Analytics</span>
+          <span style="font-family:'Sora',sans-serif;font-size:12px;font-weight:400;color:#9ca3af;letter-spacing:0.02em;">Mar 22, 2026</span>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'Sora',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 4: Pill Tabs -->
+    <div class="card">
+      <div class="card-label">04 · Pill Tabs</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px;">
+        <div style="display:flex;gap:6px;align-items:center;width:100%;">
+          <div style="display:flex;gap:6px;flex:1;">
+            <button style="font-family:'Inter',sans-serif;font-size:12px;font-weight:600;background:#001bfa;color:#fff;border:none;border-radius:20px;padding:6px 14px;cursor:pointer;letter-spacing:0.01em;">Overview</button>
+            <button style="font-family:'Inter',sans-serif;font-size:12px;font-weight:500;background:#f3f4f6;color:#6b7280;border:none;border-radius:20px;padding:6px 14px;cursor:pointer;">Trends</button>
+            <button style="font-family:'Inter',sans-serif;font-size:12px;font-weight:500;background:#f3f4f6;color:#6b7280;border:none;border-radius:20px;padding:6px 14px;cursor:pointer;">Reports</button>
+          </div>
+          <div class="ticker-pill" style="margin-left:auto;">
+            <span class="ticker-label" style="font-family:'Inter',sans-serif;">Insight ticker</span>
+            <span class="ticker-arrow">→</span>
+          </div>
+        </div>
+        <span style="font-family:'Inter',sans-serif;font-size:11px;color:#9ca3af;">Mar 22, 2026 · Week 12</span>
+      </div>
+    </div>
+
+    <!-- OPTION 5: Left Accent Bar -->
+    <div class="card">
+      <div class="card-label">05 · Left Accent Bar</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;border-top:4px solid #001bfa;align-items:center;">
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <span style="font-family:'DM Sans',sans-serif;font-size:20px;font-weight:700;color:#111827;letter-spacing:-0.02em;">Week 12</span>
+          <span style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:#6b7280;">Casino Performance · March 2026</span>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'DM Sans',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 6: Split Halves -->
+    <div class="card">
+      <div class="card-label">06 · Split Halves</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;">
+        <span style="font-family:'Figtree',sans-serif;font-size:24px;font-weight:800;color:#111827;letter-spacing:-0.03em;">Analytics</span>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div style="width:1px;height:32px;background:#e5e7eb;"></div>
+          <div style="display:flex;flex-direction:column;gap:2px;text-align:right;">
+            <span style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:600;color:#374151;">W12 · Mar 22</span>
+            <span style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:400;color:#9ca3af;">stake.com</span>
+          </div>
+          <div style="width:1px;height:32px;background:#e5e7eb;"></div>
+          <div class="ticker-pill" style="margin-left:0;">
+            <span class="ticker-label" style="font-family:'Figtree',sans-serif;">Insight ticker</span>
+            <span class="ticker-arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 7: Icon + Title -->
+    <div class="card">
+      <div class="card-label">07 · Icon + Title</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;">
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;">
+              <rect x="1" y="9" width="3" height="6" rx="1" fill="#001bfa"/>
+              <rect x="6" y="5" width="3" height="10" rx="1" fill="#001bfa" opacity="0.6"/>
+              <rect x="11" y="1" width="3" height="14" rx="1" fill="#001bfa" opacity="0.35"/>
+            </svg>
+            <span style="font-family:'Manrope',sans-serif;font-size:20px;font-weight:600;color:#111827;letter-spacing:-0.02em;">Analytics Overview</span>
+            <span style="display:inline-block;width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 2px rgba(34,197,94,0.2);"></span>
+          </div>
+          <span style="font-family:'Manrope',sans-serif;font-size:11px;font-weight:400;color:#9ca3af;padding-left:24px;">Last refreshed 2m ago</span>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'Manrope',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 8: Compact Stat Strip -->
+    <div class="card">
+      <div class="card-label">08 · Compact Stat Strip</div>
+      <div class="mockbar" style="background:#0d1117;border:1px solid #1e2050;min-height:70px;border-radius:10px;">
+        <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
+          <span style="font-family:'Space Grotesk',monospace;font-size:16px;font-weight:600;color:#e8eaf8;white-space:nowrap;">Analytics</span>
+          <div style="width:1px;height:22px;background:#1e2050;flex-shrink:0;"></div>
+          <span style="font-family:'Space Grotesk',monospace;font-size:11px;font-weight:400;color:#9ca3af;white-space:nowrap;">GGR <span style="color:#2ff3c1;font-weight:600;">$4.27M↑</span></span>
+          <div style="width:1px;height:22px;background:#1e2050;flex-shrink:0;"></div>
+          <span style="font-family:'Space Grotesk',monospace;font-size:11px;font-weight:400;color:#9ca3af;white-space:nowrap;">Users <span style="color:#2ff3c1;font-weight:600;">312K↑</span></span>
+          <div style="width:1px;height:22px;background:#1e2050;flex-shrink:0;"></div>
+          <span style="font-family:'Space Grotesk',monospace;font-size:11px;font-weight:400;color:#9ca3af;white-space:nowrap;">Bets <span style="color:#f13560;font-weight:600;">24.8M↓</span></span>
+          <div style="width:1px;height:22px;background:#1e2050;flex-shrink:0;"></div>
+          <span style="font-family:'Space Grotesk',monospace;font-size:11px;font-weight:400;color:#9ca3af;white-space:nowrap;">Wager <span style="color:#2ff3c1;font-weight:600;">$182M↑</span></span>
+        </div>
+        <div class="ticker-pill" style="background:#111128;border-color:#1e2050;margin-left:12px;">
+          <span class="ticker-label" style="color:#6b6f9e;font-family:'Space Grotesk',monospace;">ticker</span>
+          <span class="ticker-arrow" style="color:#2ff3c1;">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 9: Centered -->
+    <div class="card">
+      <div class="card-label">09 · Centered</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;flex-direction:column;align-items:center;justify-content:center;gap:4px;">
+          <span style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:#111827;text-align:center;letter-spacing:-0.02em;">Casino Data Portal</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:400;color:#9ca3af;text-align:center;">Analytics Overview · Week 12, 2026</span>
+        </div>
+        <div style="display:flex;justify-content:center;">
+          <div class="ticker-pill">
+            <span class="ticker-label" style="font-family:'Poppins',sans-serif;">Insight ticker</span>
+            <span class="ticker-arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 10: Dark Header Band -->
+    <div class="card">
+      <div class="card-label">10 · Dark Header Band</div>
+      <div class="mockbar" style="background:#131333;border-radius:10px;min-height:70px;border:1px solid #1e2050;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <span style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.02em;">Analytics</span>
+          <span style="font-family:'Outfit',sans-serif;font-size:12px;font-weight:400;color:rgba(255,255,255,0.4);">Mar 22 · W12</span>
+        </div>
+        <div class="ticker-pill" style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.1);">
+          <span class="ticker-label" style="color:rgba(255,255,255,0.4);font-family:'Outfit',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow" style="color:#2ff3c1;">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 11: Metric Cards Inline -->
+    <div class="card">
+      <div class="card-label">11 · Metric Cards Inline</div>
+      <div class="mockbar" style="background:#f9fafb;border:1px solid #e5e7eb;min-height:70px;gap:10px;align-items:center;">
+        <div style="display:flex;gap:8px;flex:1;">
+          <div style="display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #e5e7eb;border-left:3px solid #001bfa;border-radius:8px;padding:8px 12px;min-height:48px;justify-content:center;">
+            <span style="font-family:'Inter',sans-serif;font-size:10px;font-weight:500;color:#9ca3af;text-transform:uppercase;letter-spacing:0.06em;">GGR</span>
+            <span style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;color:#111827;">$4.27M</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #e5e7eb;border-left:3px solid #2ff3c1;border-radius:8px;padding:8px 12px;min-height:48px;justify-content:center;">
+            <span style="font-family:'Inter',sans-serif;font-size:10px;font-weight:500;color:#9ca3af;text-transform:uppercase;letter-spacing:0.06em;">Users</span>
+            <span style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;color:#111827;">312K</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #e5e7eb;border-left:3px solid #807cff;border-radius:8px;padding:8px 12px;min-height:48px;justify-content:center;">
+            <span style="font-family:'Inter',sans-serif;font-size:10px;font-weight:500;color:#9ca3af;text-transform:uppercase;letter-spacing:0.06em;">Bets</span>
+            <span style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;color:#111827;">24.8M</span>
+          </div>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'Inter',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 12: Breadcrumb + Hero -->
+    <div class="card">
+      <div class="card-label">12 · Breadcrumb + Hero</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;align-items:flex-start;padding:14px 16px;">
+        <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:400;color:#9ca3af;">Home</span>
+            <span style="font-size:11px;color:#d1d5db;">/</span>
+            <span style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:500;color:#6b7280;">Analytics</span>
+          </div>
+          <span style="font-family:'Figtree',sans-serif;font-size:28px;font-weight:800;color:#111827;letter-spacing:-0.03em;line-height:1;">Performance Overview</span>
+        </div>
+        <div class="ticker-pill" style="margin-top:2px;">
+          <span class="ticker-label" style="font-family:'Figtree',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 13: Time-First -->
+    <div class="card">
+      <div class="card-label">13 · Time-First</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;">
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <span style="font-family:'DM Sans',sans-serif;font-size:24px;font-weight:700;color:#111827;letter-spacing:-0.03em;">March 22, 2026</span>
+          <span style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:#9ca3af;">Sunday · Week 12 · Casino Analytics</span>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'DM Sans',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 14: Badge Collection -->
+    <div class="card">
+      <div class="card-label">14 · Badge Collection</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:#111827;letter-spacing:-0.02em;">Analytics</span>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <span style="font-family:'Sora',sans-serif;font-size:10px;font-weight:600;background:#001bfa;color:#fff;border-radius:4px;padding:2px 7px;">W12</span>
+            <span style="font-family:'Sora',sans-serif;font-size:10px;font-weight:500;background:#f3f4f6;color:#6b7280;border-radius:4px;padding:2px 7px;border:1px solid #e5e7eb;">stake.com</span>
+            <span style="font-family:'Sora',sans-serif;font-size:10px;font-weight:500;background:#f3f4f6;color:#374151;border-radius:4px;padding:2px 7px;border:1px solid #e5e7eb;display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:6px;height:6px;background:#22c55e;border-radius:50%;"></span>Live</span>
+          </div>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'Sora',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 15: Underline Accent -->
+    <div class="card">
+      <div class="card-label">15 · Underline Accent</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;">
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <span style="font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;color:#111827;letter-spacing:-0.03em;text-decoration:underline;text-decoration-color:#001bfa;text-decoration-thickness:3px;text-underline-offset:4px;">Analytics</span>
+          <span style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:400;color:#9ca3af;">Week 12 · March 2026</span>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'Manrope',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 16: Two-Tone -->
+    <div class="card">
+      <div class="card-label">16 · Two-Tone</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;align-items:baseline;gap:0;">
+            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:700;color:#6b7280;letter-spacing:-0.02em;">Casino</span>
+            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;color:#001bfa;letter-spacing:-0.02em;">Analytics</span>
+          </div>
+          <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:400;color:#9ca3af;">W12 · Mar 22, 2026</span>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'Plus Jakarta Sans',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 17: Dot Grid -->
+    <div class="card">
+      <div class="card-label">17 · Dot Grid</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;gap:4px;align-items:center;">
+              <span style="display:inline-block;width:8px;height:8px;background:#001bfa;border-radius:50%;"></span>
+              <span style="display:inline-block;width:8px;height:8px;background:#807cff;border-radius:50%;"></span>
+              <span style="display:inline-block;width:8px;height:8px;background:#2ff3c1;border-radius:50%;"></span>
+            </div>
+            <span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:#111827;letter-spacing:-0.02em;">Analytics Overview</span>
+          </div>
+          <div style="padding-left:28px;">
+            <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;color:#374151;border:1px solid #e5e7eb;border-radius:4px;padding:2px 7px;background:#f9fafb;">Week 12</span>
+          </div>
+        </div>
+        <div class="ticker-pill">
+          <span class="ticker-label" style="font-family:'Space Grotesk',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 18: Vertical Stack -->
+    <div class="card">
+      <div class="card-label">18 · Vertical Stack</div>
+      <div class="mockbar" style="background:#fff;border:1px solid #e5e7eb;min-height:70px;align-items:flex-start;padding:12px 16px;">
+        <div style="display:flex;flex-direction:column;gap:3px;flex:1;">
+          <span style="font-family:'Poppins',sans-serif;font-size:10px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.14em;">Analytics</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:24px;font-weight:700;color:#111827;letter-spacing:-0.03em;line-height:1.1;">Week 12 Overview</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:400;color:#9ca3af;">Mar 16–22, 2026 · stake.com</span>
+        </div>
+        <div class="ticker-pill" style="margin-top:4px;">
+          <span class="ticker-label" style="font-family:'Poppins',sans-serif;">Insight ticker</span>
+          <span class="ticker-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div style="max-width:1000px;margin:40px auto 0;text-align:center;">
+    <span style="font-family:'Inter',sans-serif;font-size:11px;color:#9ca3af;letter-spacing:0.03em;">Stake BI · Casino Data Portal · 18 header variants · Mar 2026</span>
+  </div>
+
+</body>
+</html>

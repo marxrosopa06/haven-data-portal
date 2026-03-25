@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Statistics Tool — Wireframe V3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0f2f5;
+    font-family: 'Figtree', sans-serif;
+    color: #1a1a2e;
+    padding: 40px 24px 80px;
+  }
+
+  h1.page-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    text-align: center;
+    color: #131333;
+    margin-bottom: 8px;
+  }
+
+  p.page-subtitle {
+    font-family: 'Figtree', sans-serif;
+    font-size: 15px;
+    color: #6b7280;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Variation container */
+  .variation {
+    background: #edf0f4;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    border: 1px solid #dde1e9;
+  }
+
+  .variation-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #001bfa;
+    color: #fff;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  /* ────────────────────────────────────────────────
+     SHARED ATOMS
+  ──────────────────────────────────────────────── */
+  .query-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+  }
+
+  .query-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'Figtree', sans-serif;
+    font-size: 15px;
+    color: #131333;
+    background: transparent;
+  }
+
+  .query-input::placeholder { color: #9ca3af; }
+
+  .run-btn {
+    background: #001bfa;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  .detected-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0eeff;
+    color: #807cff;
+    border: 1px solid #c7bfff;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+
+  .detected-pill svg { width: 12px; height: 12px; }
+
+  /* ────────────────────────────────────────────────
+     VARIATION 1: Analysis Workspace
+  ──────────────────────────────────────────────── */
+  .v1-results {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .v1-chart-card {
+    flex: 6;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    min-height: 260px;
+  }
+
+  .v1-chart-title {
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  .v1-stat-card {
+    flex: 4;
+    background: #131333;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  }
+
+  .v1-stat-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #807cff;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stat-row:last-child { border-bottom: none; }
+
+  .stat-label {
+    font-size: 13px;
+    color: #9ca3af;
+    font-family: 'Figtree', sans-serif;
+  }
+
+  .stat-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #edf0f4;
+  }
+
+  .stat-value.teal { color: #2ff3c1; }
+  .stat-value.purple { color: #807cff; }
+
+  .interpret-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+  }
+
+  .interpret-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #001bfa;
+    margin-bottom: 8px;
+  }
+
+  .interpret-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #374151;
+  }
+
+  .source-bar {
+    font-size: 11.5px;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .source-chip {
+    background: #f3f4f6;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+
+  /* Scatter SVG */
+  .scatter-svg {
+    width: 100%;
+    height: 200px;
+    display: block;
+  }
+
+  /* ────────────────────────────────────────────────
+     VARIATION 2: Report Generator
+  ──────────────────────────────────────────────── */
+  .report-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: #131333;
+    margin-bottom: 4px;
+  }
+
+  .report-meta {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-bottom: 20px;
+  }
+
+  .report-section {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .report-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0f2f5;
+    cursor: pointer;
+  }
+
+  .report-section-label {
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #131333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+  }
+
+  .icon-blue { background: #e8edff; color: #001bfa; }
+  .icon-purple { background: #f0eeff; color: #807cff; }
+  .icon-teal { background: #e0fdf6; color: #2ff3c1; }
+  .icon-green { background: #e6faf5; color: #10b981; }
+
+  .report-section-body {
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #374151;
+  }
+
+  .apa-stat {
+    font-family: 'Raleway', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #131333;
+    background: #f8f9ff;
+    border-left: 3px solid #001bfa;
+    padding: 10px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    letter-spacing: 0.01em;
+  }
+
+  .rec-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 14px;
+    color: #374151;
+    align-items: flex-start;
+  }
+
+  .rec-item:last-child { border-bottom: none; }
+
+  .rec-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2ff3c1;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .chevron {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  /* ────────────────────────────────────────────────
+     VARIATION 3: Dashboard Output
+  ──────────────────────────────────────────────── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .kpi-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .kpi-card.blue::before { background: #001bfa; }
+  .kpi-card.purple::before { background: #807cff; }
+  .kpi-card.teal::before { background: #2ff3c1; }
+  .kpi-card.dark::before { background: #131333; }
+
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #9ca3af;
+    margin-bottom: 8px;
+  }
+
+  .kpi-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: #131333;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .kpi-sub {
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .dash-grid-bottom {
+    display: grid;
+    grid-template-columns: 5fr 3fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .dash-chart-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .dash-insight-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .insight-card {
+    background: #131333;
+    border-radius: 14px;
+    padding: 18px;
+    flex: 1;
+  }
+
+  .insight-card-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #2ff3c1;
+    margin-bottom: 10px;
+  }
+
+  .insight-card-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #c5c8e8;
+  }
+
+  .action-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .action-card-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #807cff;
+    margin-bottom: 10px;
+  }
+
+  .followup-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .followup-pill {
+    background: #f0eeff;
+    color: #807cff;
+    border: 1px solid #d0c9ff;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 4px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* ────────────────────────────────────────────────
+     VARIATION 4: Terminal Style
+  ──────────────────────────────────────────────── */
+  .terminal-wrapper {
+    background: #131333;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+
+  .terminal-topbar {
+    background: #1a1b40;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #1e2050;
+  }
+
+  .term-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .term-dot.red { background: #f13560; }
+  .term-dot.yellow { background: #f59e0b; }
+  .term-dot.green { background: #2ff3c1; }
+
+  .term-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: #6b6f9e;
+    margin-left: 8px;
+  }
+
+  .terminal-body {
+    padding: 24px 24px 28px;
+    font-family: 'Courier New', monospace;
+  }
+
+  .term-prompt-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .term-prompt {
+    color: #2ff3c1;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .term-query-input {
+    flex: 1;
+    background: #1a1b40;
+    border: 1px solid #1e2050;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #e8eaf8;
+    outline: none;
+    caret-color: #2ff3c1;
+  }
+
+  .term-run-btn {
+    background: #001bfa;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .term-line {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .term-muted { color: #6b6f9e; }
+  .term-white { color: #e8eaf8; }
+  .term-teal { color: #2ff3c1; }
+  .term-purple { color: #807cff; }
+  .term-coral { color: #f13560; }
+  .term-amber { color: #f59e0b; }
+  .term-bright { color: #c5c8e8; font-weight: bold; }
+
+  .term-section-gap { margin-top: 16px; }
+
+  .term-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 12px;
+  }
+
+  .term-table th {
+    color: #6b6f9e;
+    text-align: left;
+    padding: 6px 12px;
+    border-bottom: 1px solid #1e2050;
+    font-weight: 400;
+    font-family: 'Courier New', monospace;
+  }
+
+  .term-table td {
+    color: #c5c8e8;
+    padding: 6px 12px;
+    border-bottom: 1px solid rgba(30,32,80,0.6);
+    font-family: 'Courier New', monospace;
+  }
+
+  .term-table td.highlight { color: #2ff3c1; font-weight: bold; }
+  .term-table td.sig { color: #f59e0b; }
+
+  .term-ai-block {
+    background: rgba(47,243,193,0.06);
+    border: 1px solid rgba(47,243,193,0.15);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+
+  .term-ai-label {
+    font-family: 'Figtree', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #2ff3c1;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .term-ai-text {
+    font-family: 'Figtree', sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #c5c8e8;
+  }
+
+  /* ────────────────────────────────────────────────
+     VARIATION 5: Card Cascade
+  ──────────────────────────────────────────────── */
+  .cascade-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cascade-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+
+  .cascade-card:nth-child(2) { margin-left: 0px; }
+  .cascade-card:nth-child(3) { margin-left: 16px; }
+  .cascade-card:nth-child(4) { margin-left: 32px; }
+  .cascade-card:nth-child(5) { margin-left: 16px; }
+  .cascade-card:nth-child(6) { margin-left: 32px; }
+  .cascade-card:nth-child(7) { margin-left: 16px; }
+
+  .cascade-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: #f8f9ff;
+    border-bottom: 1px solid #edf0f4;
+  }
+
+  .cascade-step {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #001bfa;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cascade-card-title {
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #131333;
+    margin-left: 10px;
+    flex: 1;
+  }
+
+  .cascade-card-body {
+    padding: 16px 18px;
+  }
+
+  .key-finding-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    color: #131333;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .key-finding-label {
+    font-size: 13px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .strength-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #e0fdf6;
+    color: #0f9e7c;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .cascade-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .cascade-stat-item {
+    background: #f8f9ff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+
+  .cascade-stat-val {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #131333;
+    margin-bottom: 2px;
+  }
+
+  .cascade-stat-lbl {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 500;
+  }
+
+  /* ────────────────────────────────────────────────
+     VARIATION 6: Split Analysis
+  ──────────────────────────────────────────────── */
+  .split-layout {
+    display: flex;
+    gap: 16px;
+  }
+
+  .split-left {
+    flex: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .split-right {
+    flex: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .split-panel {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .split-panel-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #6b7280;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .split-panel-label span {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #001bfa;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: #374151;
+    border: 1.5px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .radio-item.active {
+    background: #e8edff;
+    border-color: #001bfa;
+    color: #001bfa;
+    font-weight: 600;
+  }
+
+  .radio-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #d1d5db;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .radio-item.active .radio-dot {
+    border-color: #001bfa;
+    background: #001bfa;
+  }
+
+  .radio-item.active .radio-dot::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+
+  .conf-options {
+    display: flex;
+    gap: 6px;
+  }
+
+  .conf-option {
+    flex: 1;
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid #e5e7eb;
+    color: #6b7280;
+  }
+
+  .conf-option.active {
+    background: #001bfa;
+    border-color: #001bfa;
+    color: #fff;
+  }
+
+  .var-select {
+    width: 100%;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 13px;
+    color: #374151;
+    background: #f9fafb;
+    outline: none;
+    margin-bottom: 8px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  .split-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .split-stat-box {
+    background: #f8f9ff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid #edf0f4;
+  }
+
+  .split-stat-box-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .split-stat-box-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: #131333;
+  }
+
+  .split-stat-box-value.sig { color: #001bfa; }
+  .split-stat-box-value.teal { color: #0f9e7c; }
+
+  /* ────────────────────────────────────────────────
+     CHART SECTION LABEL
+  ──────────────────────────────────────────────── */
+  .chart-label {
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .chart-legend {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    color: #6b7280;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Statistical Analysis Tool — Wireframe V3</h1>
+<p class="page-subtitle">6 design approaches for an AI-powered casino data statistics engine</p>
+
+<div class="wrapper">
+
+  <!-- ══════════════════════════════════════════════════
+       VARIATION 1: Analysis Workspace
+  ══════════════════════════════════════════════════ -->
+  <div class="variation">
+    <div class="variation-badge">Variation 1: Analysis Workspace</div>
+
+    <!-- Query Bar -->
+    <div class="query-card">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" style="flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="query-input" type="text" value="Run a correlation test between streamer activity and wager volume across Q1 2026" readonly />
+      <button class="run-btn">Run Analysis</button>
+    </div>
+
+    <!-- Auto-detected pill -->
+    <div>
+      <span class="detected-pill">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h2l2-5 3 10 2-7 1 2h2"/></svg>
+        Auto-detected · Correlation · Pearson
+      </span>
+    </div>
+
+    <!-- Results row -->
+    <div class="v1-results">
+      <!-- Scatter plot -->
+      <div class="v1-chart-card">
+        <div class="v1-chart-title">Scatter Plot — Streamer Sessions vs. Wager Volume (Q1 2026)</div>
+        <svg class="scatter-svg" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Axes -->
+          <line x1="50" y1="10" x2="50" y2="170" stroke="#e5e7eb" stroke-width="1.5"/>
+          <line x1="50" y1="170" x2="540" y2="170" stroke="#e5e7eb" stroke-width="1.5"/>
+          <!-- Grid lines -->
+          <line x1="50" y1="130" x2="540" y2="130" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="50" y1="90" x2="540" y2="90" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="50" y1="50" x2="540" y2="50" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,3"/>
+          <!-- Axis labels -->
+          <text x="44" y="174" font-size="10" fill="#9ca3af" text-anchor="end">0</text>
+          <text x="44" y="134" font-size="10" fill="#9ca3af" text-anchor="end">25</text>
+          <text x="44" y="94" font-size="10" fill="#9ca3af" text-anchor="end">50</text>
+          <text x="44" y="54" font-size="10" fill="#9ca3af" text-anchor="end">75</text>
+          <text x="295" y="188" font-size="10" fill="#9ca3af" text-anchor="middle">Streamer Sessions</text>
+          <!-- 95% CI band -->
+          <polygon points="70,148 540,42 540,62 70,165" fill="#001bfa" fill-opacity="0.07"/>
+          <!-- Regression line -->
+          <line x1="70" y1="156" x2="540" y2="52" stroke="#001bfa" stroke-width="2" stroke-opacity="0.9"/>
+          <!-- Data points -->
+          <circle cx="78" cy="155" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="102" cy="148" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="125" cy="142" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="148" cy="138" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="165" cy="132" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="188" cy="125" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="210" cy="128" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="228" cy="118" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="248" cy="115" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="265" cy="112" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="285" cy="108" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="302" cy="100" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="320" cy="98" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="338" cy="96" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="355" cy="93" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="372" cy="88" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="390" cy="86" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="408" cy="82" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="425" cy="80" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="442" cy="78" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="460" cy="74" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="478" cy="70" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="495" cy="67" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="512" cy="65" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <circle cx="528" cy="62" r="4" fill="#807cff" fill-opacity="0.8"/>
+          <!-- Outliers -->
+          <circle cx="175" cy="150" r="4" fill="#f13560" fill-opacity="0.7"/>
+          <circle cx="370" cy="105" r="4" fill="#f13560" fill-opacity="0.7"/>
+          <circle cx="450" cy="60" r="4" fill="#f13560" fill-opacity="0.7"/>
+        </svg>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#807cff"></div> Data points (n=84)</div>
+          <div class="legend-item"><div style="width:16px;height:2px;background:#001bfa;border-radius:2px"></div> Regression line</div>
+          <div class="legend-item"><div style="width:16px;height:8px;background:#001bfa;opacity:0.15;border-radius:2px"></div> 95% CI band</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f13560"></div> Outliers</div>
+        </div>
+      </div>
+
+      <!-- Stat table -->
+      <div class="v1-stat-card">
+        <div class="v1-stat-title">Test Statistics</div>
+        <div class="stat-row">
+          <span class="stat-label">Pearson r</span>
+          <span class="stat-value teal">0.847</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">p-value</span>
+          <span class="stat-value teal">&lt; 0.001</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">R²</span>
+          <span class="stat-value purple">0.717</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Sample size (n)</span>
+          <span class="stat-value">84</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">95% CI</span>
+          <span class="stat-value">[0.78, 0.89]</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Degrees of freedom</span>
+          <span class="stat-value">82</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">t-statistic</span>
+          <span class="stat-value">14.21</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Strength</span>
+          <span class="stat-value teal">Strong positive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interpretation -->
+    <div class="interpret-card">
+      <div class="interpret-label">AI Interpretation</div>
+      <div class="interpret-text">
+        A strong positive correlation was found between streamer session count and total wager volume across Q1 2026
+        (<em>r</em>(82) = .847, <em>p</em> &lt; .001). The coefficient of determination (R² = 0.717) indicates that
+        approximately <strong>71.7% of the variance</strong> in wager volume is explained by streamer activity.
+        This relationship is statistically significant and robust across the 84-week observation window.
+        Three outlier weeks (highlighted in red) may reflect promotional events or platform anomalies and warrant
+        separate investigation.
+      </div>
+    </div>
+
+    <!-- Source bar -->
+    <div class="source-bar">
+      Sources:
+      <span class="source-chip">casino_daily_aggregation</span>
+      <span class="source-chip">streamer_sessions</span>
+      <span style="margin-left:auto">8.4s · 84 records · Q1 2026 · stake.com</span>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       VARIATION 2: Report Generator
+  ══════════════════════════════════════════════════ -->
+  <div class="variation">
+    <div class="variation-badge">Variation 2: Report Generator</div>
+
+    <div class="query-card">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" style="flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="query-input" type="text" value="Run a correlation test between streamer activity and wager volume across Q1 2026" readonly />
+      <button class="run-btn">Run Analysis</button>
+    </div>
+
+    <div class="report-title">Correlation Analysis: Streamer Activity × Wager Volume</div>
+    <div class="report-meta">Generated 22 Mar 2026 · stake.com · Q1 2026 (Jan 1 – Mar 22) · 84 observations</div>
+
+    <!-- Method section -->
+    <div class="report-section">
+      <div class="report-section-header">
+        <div class="report-section-label">
+          <div class="section-icon icon-blue">M</div>
+          Method
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="report-section-body">
+        Pearson product-moment correlation coefficient was used to examine the linear relationship between
+        total weekly streamer session count (<em>X</em>) and total weekly wager volume in USD (<em>Y</em>).
+        Both variables passed the Shapiro-Wilk normality test (p = .21 and p = .18 respectively).
+        Outlier detection used the 1.5× IQR method; 3 observations were flagged but retained.
+        Analysis was run at α = .05 significance threshold with a two-tailed test.
+      </div>
+    </div>
+
+    <!-- Results section -->
+    <div class="report-section">
+      <div class="report-section-header">
+        <div class="report-section-label">
+          <div class="section-icon icon-purple">R</div>
+          Results
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="report-section-body">
+        A statistically significant positive correlation was found between streamer session count
+        and wager volume. The APA-formatted result is:
+        <div class="apa-stat">r(82) = .847, p &lt; .001, 95% CI [.78, .89]</div>
+        Additional statistics: R² = .717, t(82) = 14.21, SE = .040.
+        Cohen's classification: <strong>large effect size</strong> (r &gt; .50).
+      </div>
+    </div>
+
+    <!-- Visualization -->
+    <div class="report-section">
+      <div class="report-section-header">
+        <div class="report-section-label">
+          <div class="section-icon icon-teal">V</div>
+          Visualization
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="report-section-body">
+        <div class="chart-label">Figure 1. Scatter plot with regression line and 95% confidence band</div>
+        <svg viewBox="0 0 700 180" width="100%" style="height:180px" xmlns="http://www.w3.org/2000/svg">
+          <line x1="55" y1="10" x2="55" y2="155" stroke="#e5e7eb" stroke-width="1.5"/>
+          <line x1="55" y1="155" x2="680" y2="155" stroke="#e5e7eb" stroke-width="1.5"/>
+          <line x1="55" y1="120" x2="680" y2="120" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="55" y1="85" x2="680" y2="85" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="55" y1="50" x2="680" y2="50" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="290" y="172" font-size="10" fill="#9ca3af" text-anchor="middle" font-family="Figtree,sans-serif">Streamer Sessions per Week →</text>
+          <!-- CI band -->
+          <polygon points="75,142 680,40 680,58 75,158" fill="#001bfa" fill-opacity="0.07"/>
+          <!-- Regression line -->
+          <line x1="75" y1="150" x2="680" y2="49" stroke="#001bfa" stroke-width="2"/>
+          <!-- Points -->
+          <circle cx="82" cy="148" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="108" cy="140" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="134" cy="134" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="158" cy="128" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="183" cy="122" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="208" cy="118" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="232" cy="114" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="256" cy="108" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="280" cy="103" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="305" cy="99" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="328" cy="94" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="353" cy="90" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="377" cy="86" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="400" cy="82" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="424" cy="79" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="448" cy="76" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="472" cy="72" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="496" cy="68" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="520" cy="65" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="544" cy="62" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="568" cy="59" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="592" cy="56" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="616" cy="53" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="640" cy="51" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="664" cy="49" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <!-- Outliers -->
+          <circle cx="190" cy="140" r="3.5" fill="#f13560" fill-opacity="0.8"/>
+          <circle cx="420" cy="96" r="3.5" fill="#f13560" fill-opacity="0.8"/>
+          <circle cx="560" cy="48" r="3.5" fill="#f13560" fill-opacity="0.8"/>
+        </svg>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#807cff"></div> Observed</div>
+          <div class="legend-item"><div style="width:16px;height:2px;background:#001bfa;border-radius:2px"></div> Ŷ = 0.42X + 1.84</div>
+          <div class="legend-item"><div style="width:16px;height:8px;background:#001bfa;opacity:0.15;border-radius:2px"></div> 95% CI</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f13560"></div> Outlier</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interpretation section -->
+    <div class="report-section">
+      <div class="report-section-header">
+        <div class="report-section-label">
+          <div class="section-icon icon-blue">I</div>
+          Interpretation
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="report-section-body">
+        The data provide strong evidence of a positive linear relationship between streamer activity and wager volume.
+        The magnitude (r = .847) classifies this as a large effect under Cohen's (1988) conventions. 71.7% of wager
+        volume variance is attributable to streamer engagement. The relationship was consistent across all three months
+        of Q1, with no significant seasonal moderation detected (Chow test F(2,78) = 1.34, p = .27).
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="report-section">
+      <div class="report-section-header">
+        <div class="report-section-label">
+          <div class="section-icon icon-green">↑</div>
+          Recommendations
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="report-section-body">
+        <div class="rec-item"><div class="rec-bullet"></div>Prioritise scheduling high-session streamers during peak commercial periods to maximise wager volume uplift.</div>
+        <div class="rec-item"><div class="rec-bullet"></div>Investigate 3 outlier weeks — two coincide with platform outages and one with a competitor promotion event.</div>
+        <div class="rec-item"><div class="rec-bullet"></div>Run a partial correlation controlling for day-of-week effects to confirm the relationship holds intra-week.</div>
+        <div class="rec-item"><div class="rec-bullet"></div>Consider a Granger causality test to confirm the directional influence (sessions → volume, not inverse).</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       VARIATION 3: Dashboard Output
+  ══════════════════════════════════════════════════ -->
+  <div class="variation">
+    <div class="variation-badge">Variation 3: Dashboard Output</div>
+
+    <div class="query-card">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" style="flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="query-input" type="text" value="Run a correlation test between streamer activity and wager volume across Q1 2026" readonly />
+      <button class="run-btn">Run Analysis</button>
+    </div>
+
+    <div>
+      <span class="detected-pill">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M2 8h2l2-5 3 10 2-7 1 2h2"/></svg>
+        Pearson Correlation · 84 records · 8.4s
+      </span>
+    </div>
+
+    <!-- 4 KPI cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Pearson r</div>
+        <div class="kpi-value">0.847</div>
+        <div class="kpi-sub">Strong positive</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">p-value</div>
+        <div class="kpi-value" style="font-size:22px">&lt; 0.001</div>
+        <div class="kpi-sub">Highly significant</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">R² (explained variance)</div>
+        <div class="kpi-value">0.717</div>
+        <div class="kpi-sub">71.7% of variance</div>
+      </div>
+      <div class="kpi-card dark">
+        <div class="kpi-label">Sample Size</div>
+        <div class="kpi-value">84</div>
+        <div class="kpi-sub">df = 82</div>
+      </div>
+    </div>
+
+    <!-- Chart + side cards -->
+    <div class="dash-grid-bottom">
+      <div class="dash-chart-card">
+        <div class="chart-label">Scatter — Streamer Sessions vs. Wager Volume</div>
+        <svg viewBox="0 0 420 180" width="100%" style="height:190px" xmlns="http://www.w3.org/2000/svg">
+          <line x1="45" y1="10" x2="45" y2="160" stroke="#e5e7eb" stroke-width="1.5"/>
+          <line x1="45" y1="160" x2="410" y2="160" stroke="#e5e7eb" stroke-width="1.5"/>
+          <line x1="45" y1="120" x2="410" y2="120" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="45" y1="80" x2="410" y2="80" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="45" y1="40" x2="410" y2="40" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="220" y="176" font-size="9.5" fill="#9ca3af" text-anchor="middle" font-family="Figtree,sans-serif">Streamer Sessions →</text>
+          <!-- CI band -->
+          <polygon points="60,148 410,42 410,58 60,162" fill="#001bfa" fill-opacity="0.07"/>
+          <!-- Regression -->
+          <line x1="60" y1="155" x2="410" y2="50" stroke="#001bfa" stroke-width="2"/>
+          <!-- Points -->
+          <circle cx="66" cy="152" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="80" cy="146" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="100" cy="138" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="118" cy="132" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="135" cy="126" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="152" cy="120" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="168" cy="114" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="185" cy="110" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="200" cy="104" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="218" cy="100" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="234" cy="95" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="250" cy="90" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="266" cy="86" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="282" cy="82" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="298" cy="78" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="314" cy="74" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="330" cy="70" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="346" cy="67" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="362" cy="64" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="378" cy="60" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="394" cy="57" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+          <circle cx="168" cy="128" r="3.5" fill="#f13560" fill-opacity="0.8"/>
+          <circle cx="300" cy="90" r="3.5" fill="#f13560" fill-opacity="0.8"/>
+        </svg>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#807cff"></div> Data (n=84)</div>
+          <div class="legend-item"><div style="width:14px;height:2px;background:#001bfa;border-radius:2px"></div> Regression</div>
+          <div class="legend-item"><div style="width:14px;height:7px;background:#001bfa;opacity:0.15;border-radius:2px"></div> 95% CI</div>
+        </div>
+      </div>
+
+      <div class="dash-insight-col">
+        <div class="insight-card">
+          <div class="insight-card-label">AI Insight</div>
+          <div class="insight-card-text">
+            A large, statistically significant positive correlation (r = .847) means streamer session volume is a strong
+            predictor of wager activity. 71.7% of wager variance is explained by streamer engagement. Effect holds across
+            all Q1 months with no seasonal moderation.
+          </div>
+        </div>
+        <div class="action-card">
+          <div class="action-card-label">Suggested Follow-ups</div>
+          <div class="followup-pills">
+            <span class="followup-pill">Granger causality test</span>
+            <span class="followup-pill">ANOVA by market</span>
+            <span class="followup-pill">Control for game type</span>
+            <span class="followup-pill">Run on Q4 2025</span>
+            <span class="followup-pill">Outlier breakdown</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       VARIATION 4: Terminal Style
+  ══════════════════════════════════════════════════ -->
+  <div class="variation" style="background:#0f1028;border-color:#1e2050">
+    <div class="variation-badge">Variation 4: Terminal Style</div>
+
+    <div class="terminal-wrapper">
+      <div class="terminal-topbar">
+        <div class="term-dot red"></div>
+        <div class="term-dot yellow"></div>
+        <div class="term-dot green"></div>
+        <span class="term-title">casino-analyser — stake.com · Q1 2026</span>
+      </div>
+
+      <div class="terminal-body">
+        <!-- Prompt row -->
+        <div class="term-prompt-row">
+          <span class="term-prompt">›</span>
+          <input class="term-query-input" type="text" value="correlation streamer_sessions wager_volume --period=Q1-2026 --market=stake.com" readonly />
+          <button class="term-run-btn">Execute</button>
+        </div>
+
+        <!-- Output lines -->
+        <div class="term-line term-muted">Resolving variables... <span class="term-teal">done</span></div>
+        <div class="term-line term-muted">Loading casino_daily_aggregation × streamer_sessions... <span class="term-teal">84 records</span></div>
+        <div class="term-line term-muted">Testing normality (Shapiro-Wilk)... <span class="term-teal">passed (p=.21, p=.18)</span></div>
+        <div class="term-line term-muted">Detecting outliers (1.5×IQR)... <span class="term-amber">3 flagged</span></div>
+
+        <div class="term-section-gap"></div>
+        <div class="term-line term-white">━━━ <span class="term-teal">Pearson Product-Moment Correlation</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+        <div class="term-section-gap" style="margin-top:8px"></div>
+
+        <!-- Stat table -->
+        <table class="term-table">
+          <thead>
+            <tr>
+              <th>Statistic</th>
+              <th>Value</th>
+              <th>Threshold</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pearson r</td>
+              <td class="highlight">0.847</td>
+              <td>|r| &gt; 0.5</td>
+              <td class="highlight">Strong positive ✓</td>
+            </tr>
+            <tr>
+              <td>p-value (two-tailed)</td>
+              <td class="sig">&lt; 0.001</td>
+              <td>α = 0.05</td>
+              <td class="sig">Reject H₀ ✓</td>
+            </tr>
+            <tr>
+              <td>t-statistic</td>
+              <td>14.21</td>
+              <td>df = 82</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>R²</td>
+              <td class="highlight">0.717</td>
+              <td>—</td>
+              <td>71.7% variance explained</td>
+            </tr>
+            <tr>
+              <td>95% CI</td>
+              <td>[0.78, 0.89]</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Sample size (n)</td>
+              <td>84</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="term-section-gap"></div>
+        <div class="term-line term-white">━━━ <span class="term-purple">Scatter Plot</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+        <div class="term-section-gap" style="margin-top:8px"></div>
+
+        <!-- Dark scatter SVG -->
+        <svg viewBox="0 0 620 160" width="100%" style="height:160px;display:block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="620" height="160" fill="#0f1028" rx="4"/>
+          <line x1="50" y1="10" x2="50" y2="140" stroke="#1e2050" stroke-width="1.5"/>
+          <line x1="50" y1="140" x2="610" y2="140" stroke="#1e2050" stroke-width="1.5"/>
+          <line x1="50" y1="105" x2="610" y2="105" stroke="#1e2050" stroke-width="0.8" stroke-dasharray="4,4"/>
+          <line x1="50" y1="72" x2="610" y2="72" stroke="#1e2050" stroke-width="0.8" stroke-dasharray="4,4"/>
+          <line x1="50" y1="40" x2="610" y2="40" stroke="#1e2050" stroke-width="0.8" stroke-dasharray="4,4"/>
+          <text x="330" y="156" font-size="9" fill="#6b6f9e" text-anchor="middle" font-family="Courier New,monospace">streamer_sessions →</text>
+          <!-- CI band -->
+          <polygon points="65,132 610,38 610,54 65,146" fill="#2ff3c1" fill-opacity="0.05"/>
+          <!-- Regression -->
+          <line x1="65" y1="139" x2="610" y2="45" stroke="#2ff3c1" stroke-width="1.5" stroke-opacity="0.9"/>
+          <!-- Points -->
+          <circle cx="72" cy="136" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="93" cy="130" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="114" cy="124" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="134" cy="118" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="155" cy="113" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="175" cy="108" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="196" cy="103" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="216" cy="99" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="236" cy="95" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="257" cy="91" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="277" cy="87" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="298" cy="83" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="318" cy="79" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="338" cy="76" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="358" cy="73" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="379" cy="70" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="399" cy="67" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="419" cy="64" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="440" cy="61" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="460" cy="58" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="480" cy="55" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="500" cy="53" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="520" cy="51" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="540" cy="49" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <circle cx="560" cy="47" r="3" fill="#807cff" fill-opacity="0.9"/>
+          <!-- Outliers -->
+          <circle cx="162" cy="126" r="3.5" fill="#f13560" fill-opacity="0.9"/>
+          <circle cx="370" cy="86" r="3.5" fill="#f13560" fill-opacity="0.9"/>
+          <circle cx="500" cy="44" r="3.5" fill="#f13560" fill-opacity="0.9"/>
+        </svg>
+
+        <div class="term-section-gap" style="margin-top:12px"></div>
+        <div class="term-line"><span class="term-teal">r</span> <span class="term-white">= 0.847</span> <span class="term-amber">***</span> <span class="term-muted">(p &lt; 0.001)</span></div>
+        <div class="term-line"><span class="term-purple">Ŷ</span> <span class="term-white">= 0.4219 × sessions + 1.8372</span></div>
+        <div class="term-line term-muted">Significance codes: *** p&lt;.001  ** p&lt;.01  * p&lt;.05  . p&lt;.1</div>
+
+        <div class="term-ai-block">
+          <div class="term-ai-label">Claude Interpretation</div>
+          <div class="term-ai-text">
+            A strong positive linear relationship was found. Streamer session count reliably predicts wager volume
+            (r = .847, R² = .717). The slope (0.42) suggests each additional session is associated with a
+            $420K increase in weekly wager volume. Three outliers flagged during promotional events — recommend
+            separate sub-group analysis. Consider running a Granger causality test to confirm directionality.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       VARIATION 5: Card Cascade
+  ══════════════════════════════════════════════════ -->
+  <div class="variation">
+    <div class="variation-badge">Variation 5: Card Cascade</div>
+
+    <div class="query-card">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" style="flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="query-input" type="text" value="Run a correlation test between streamer activity and wager volume across Q1 2026" readonly />
+      <button class="run-btn">Run Analysis</button>
+    </div>
+
+    <div class="cascade-wrap">
+      <!-- Card 1: Auto-detected -->
+      <div class="cascade-card">
+        <div class="cascade-card-header">
+          <div class="cascade-step">1</div>
+          <span class="cascade-card-title">Test Auto-Detected</span>
+          <span style="font-size:12px;color:#9ca3af">0.3s</span>
+        </div>
+        <div class="cascade-card-body">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="detected-pill" style="margin:0">Correlation</span>
+            <span class="detected-pill" style="margin:0;background:#e0fdf6;color:#0f9e7c;border-color:#a7f3d0">Pearson</span>
+            <span class="detected-pill" style="margin:0;background:#f0f2f5;color:#6b7280;border-color:#d1d5db">n = 84 records</span>
+            <span class="detected-pill" style="margin:0;background:#f0f2f5;color:#6b7280;border-color:#d1d5db">α = 0.05 · two-tailed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Key Finding -->
+      <div class="cascade-card">
+        <div class="cascade-card-header">
+          <div class="cascade-step">2</div>
+          <span class="cascade-card-title">Key Finding</span>
+          <span style="font-size:12px;color:#9ca3af">2.1s</span>
+        </div>
+        <div class="cascade-card-body">
+          <div style="display:flex;align-items:flex-end;gap:20px">
+            <div>
+              <div class="key-finding-value">0.847</div>
+              <div class="key-finding-label">
+                Pearson r
+                <span class="strength-badge">Strong positive</span>
+              </div>
+            </div>
+            <div style="padding-bottom:4px">
+              <div style="font-family:'Raleway',sans-serif;font-weight:700;font-size:24px;color:#001bfa">&lt; 0.001</div>
+              <div style="font-size:12px;color:#6b7280">p-value · highly significant</div>
+            </div>
+            <div style="padding-bottom:4px">
+              <div style="font-family:'Raleway',sans-serif;font-weight:700;font-size:24px;color:#807cff">0.717</div>
+              <div style="font-size:12px;color:#6b7280">R² · 71.7% explained</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Chart -->
+      <div class="cascade-card">
+        <div class="cascade-card-header">
+          <div class="cascade-step">3</div>
+          <span class="cascade-card-title">Scatter Plot with Regression</span>
+          <span style="font-size:12px;color:#9ca3af">4.8s</span>
+        </div>
+        <div class="cascade-card-body">
+          <svg viewBox="0 0 600 160" width="100%" style="height:160px;display:block" xmlns="http://www.w3.org/2000/svg">
+            <line x1="45" y1="10" x2="45" y2="140" stroke="#e5e7eb" stroke-width="1.5"/>
+            <line x1="45" y1="140" x2="585" y2="140" stroke="#e5e7eb" stroke-width="1.5"/>
+            <line x1="45" y1="105" x2="585" y2="105" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="45" y1="72" x2="585" y2="72" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="45" y1="40" x2="585" y2="40" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,3"/>
+            <polygon points="60,132 585,42 585,56 60,146" fill="#001bfa" fill-opacity="0.07"/>
+            <line x1="60" y1="139" x2="585" y2="49" stroke="#001bfa" stroke-width="2"/>
+            <circle cx="67" cy="136" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="87" cy="130" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="107" cy="124" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="127" cy="118" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="147" cy="113" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="167" cy="108" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="187" cy="103" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="207" cy="99" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="227" cy="94" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="247" cy="90" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="267" cy="86" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="287" cy="82" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="307" cy="78" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="327" cy="74" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="347" cy="71" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="367" cy="67" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="387" cy="64" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="407" cy="61" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="427" cy="58" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="447" cy="55" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="467" cy="52" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="167" cy="125" r="3.5" fill="#f13560" fill-opacity="0.8"/>
+            <circle cx="350" cy="82" r="3.5" fill="#f13560" fill-opacity="0.8"/>
+          </svg>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#807cff"></div> Data (n=84)</div>
+            <div class="legend-item"><div style="width:14px;height:2px;background:#001bfa;border-radius:2px"></div> Ŷ = 0.42X + 1.84</div>
+            <div class="legend-item"><div style="width:14px;height:7px;background:#001bfa;opacity:0.15;border-radius:2px"></div> 95% CI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Stat details -->
+      <div class="cascade-card">
+        <div class="cascade-card-header">
+          <div class="cascade-step">4</div>
+          <span class="cascade-card-title">Detailed Statistics</span>
+          <span style="font-size:12px;color:#9ca3af">5.2s</span>
+        </div>
+        <div class="cascade-card-body">
+          <div class="cascade-stat-grid">
+            <div class="cascade-stat-item">
+              <div class="cascade-stat-val">0.847</div>
+              <div class="cascade-stat-lbl">Pearson r</div>
+            </div>
+            <div class="cascade-stat-item">
+              <div class="cascade-stat-val" style="color:#001bfa">&lt; 0.001</div>
+              <div class="cascade-stat-lbl">p-value</div>
+            </div>
+            <div class="cascade-stat-item">
+              <div class="cascade-stat-val" style="color:#807cff">0.717</div>
+              <div class="cascade-stat-lbl">R²</div>
+            </div>
+            <div class="cascade-stat-item">
+              <div class="cascade-stat-val">14.21</div>
+              <div class="cascade-stat-lbl">t-statistic</div>
+            </div>
+            <div class="cascade-stat-item">
+              <div class="cascade-stat-val">[.78, .89]</div>
+              <div class="cascade-stat-lbl">95% CI</div>
+            </div>
+            <div class="cascade-stat-item">
+              <div class="cascade-stat-val">84</div>
+              <div class="cascade-stat-lbl">Sample size</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: AI interpretation -->
+      <div class="cascade-card">
+        <div class="cascade-card-header">
+          <div class="cascade-step">5</div>
+          <span class="cascade-card-title">AI Interpretation</span>
+          <span style="font-size:12px;color:#9ca3af">7.9s</span>
+        </div>
+        <div class="cascade-card-body">
+          <div class="interpret-text" style="font-size:13.5px">
+            A strong positive relationship (r = .847, p &lt; .001) was found between streamer sessions and wager volume.
+            The regression equation Ŷ = 0.42X + 1.84 predicts that each additional streamer session is associated with
+            a <strong>$420K increase in weekly wager volume</strong>. R² = .717 indicates the model explains
+            71.7% of variance — a large, practically significant effect. Three promotional-period weeks were flagged
+            as outliers but do not substantially affect the overall correlation.
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Follow-up -->
+      <div class="cascade-card">
+        <div class="cascade-card-header">
+          <div class="cascade-step">6</div>
+          <span class="cascade-card-title">Suggested Follow-up Queries</span>
+          <span style="font-size:12px;color:#9ca3af">8.4s</span>
+        </div>
+        <div class="cascade-card-body">
+          <div class="followup-pills">
+            <span class="followup-pill" style="cursor:pointer">Granger causality: sessions → volume?</span>
+            <span class="followup-pill" style="cursor:pointer">ANOVA: correlation by market</span>
+            <span class="followup-pill" style="cursor:pointer">Multiple regression with game type</span>
+            <span class="followup-pill" style="cursor:pointer">Repeat for Q4 2025</span>
+            <span class="followup-pill" style="cursor:pointer">Partial correlation controlling weekday</span>
+            <span class="followup-pill" style="cursor:pointer">Analyse outlier weeks separately</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       VARIATION 6: Split Analysis
+  ══════════════════════════════════════════════════ -->
+  <div class="variation">
+    <div class="variation-badge">Variation 6: Split Analysis</div>
+
+    <!-- Query bar above split -->
+    <div class="query-card">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" style="flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="query-input" type="text" value="Run a correlation test between streamer activity and wager volume across Q1 2026" readonly />
+      <button class="run-btn">Run Analysis</button>
+    </div>
+
+    <div class="split-layout">
+      <!-- Left control panel -->
+      <div class="split-left">
+
+        <!-- Test type -->
+        <div class="split-panel">
+          <div class="split-panel-label">
+            <span style="background:#001bfa;color:#fff;width:16px;height:16px;border-radius:4px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">T</span>
+            Analysis Type
+          </div>
+          <div class="radio-group">
+            <div class="radio-item">
+              <div class="radio-dot"></div>
+              Auto-Detect
+            </div>
+            <div class="radio-item active">
+              <div class="radio-dot"></div>
+              Correlation
+            </div>
+            <div class="radio-item">
+              <div class="radio-dot"></div>
+              ANOVA
+            </div>
+            <div class="radio-item">
+              <div class="radio-dot"></div>
+              Linear Regression
+            </div>
+            <div class="radio-item">
+              <div class="radio-dot"></div>
+              Time Series
+            </div>
+            <div class="radio-item">
+              <div class="radio-dot"></div>
+              Hypothesis Test
+            </div>
+            <div class="radio-item">
+              <div class="radio-dot"></div>
+              Distribution Fit
+            </div>
+          </div>
+        </div>
+
+        <!-- Confidence level -->
+        <div class="split-panel">
+          <div class="split-panel-label">
+            <span style="background:#807cff;color:#fff;width:16px;height:16px;border-radius:4px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">C</span>
+            Confidence Level
+          </div>
+          <div class="conf-options">
+            <div class="conf-option">90%</div>
+            <div class="conf-option active">95%</div>
+            <div class="conf-option">99%</div>
+          </div>
+        </div>
+
+        <!-- Variables -->
+        <div class="split-panel">
+          <div class="split-panel-label">
+            <span style="background:#2ff3c1;color:#131333;width:16px;height:16px;border-radius:4px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">V</span>
+            Variables
+          </div>
+          <div style="font-size:11px;color:#9ca3af;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">X Variable</div>
+          <select class="var-select">
+            <option selected>streamer_sessions (weekly count)</option>
+            <option>streamer_hours</option>
+            <option>bet_count</option>
+          </select>
+          <div style="font-size:11px;color:#9ca3af;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Y Variable</div>
+          <select class="var-select">
+            <option selected>wager_volume_usd (weekly sum)</option>
+            <option>ggr_usd</option>
+            <option>active_users</option>
+          </select>
+          <div style="font-size:11px;color:#9ca3af;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Market</div>
+          <select class="var-select" style="margin-bottom:0">
+            <option selected>stake.com</option>
+            <option>stake.dk</option>
+            <option>stake.us</option>
+            <option>stake.ca</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right results panel -->
+      <div class="split-right">
+
+        <!-- Stat boxes -->
+        <div class="split-panel" style="padding:16px 18px">
+          <div class="split-panel-label" style="margin-bottom:12px">
+            <span style="background:#001bfa;color:#fff;width:16px;height:16px;border-radius:4px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">R</span>
+            Results · Pearson Correlation
+          </div>
+          <div class="split-stat-grid">
+            <div class="split-stat-box">
+              <div class="split-stat-box-label">Pearson r</div>
+              <div class="split-stat-box-value teal">0.847</div>
+            </div>
+            <div class="split-stat-box">
+              <div class="split-stat-box-label">p-value</div>
+              <div class="split-stat-box-value sig">&lt; 0.001</div>
+            </div>
+            <div class="split-stat-box">
+              <div class="split-stat-box-label">R²</div>
+              <div class="split-stat-box-value" style="color:#807cff">0.717</div>
+            </div>
+            <div class="split-stat-box">
+              <div class="split-stat-box-label">n · df</div>
+              <div class="split-stat-box-value">84 · 82</div>
+            </div>
+            <div class="split-stat-box">
+              <div class="split-stat-box-label">t-statistic</div>
+              <div class="split-stat-box-value">14.21</div>
+            </div>
+            <div class="split-stat-box">
+              <div class="split-stat-box-label">95% CI</div>
+              <div class="split-stat-box-value" style="font-size:15px">[.78, .89]</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="split-panel" style="padding:16px 18px">
+          <div class="chart-label">Scatter — Streamer Sessions vs. Wager Volume</div>
+          <svg viewBox="0 0 480 150" width="100%" style="height:150px;display:block" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="8" x2="40" y2="132" stroke="#e5e7eb" stroke-width="1.5"/>
+            <line x1="40" y1="132" x2="472" y2="132" stroke="#e5e7eb" stroke-width="1.5"/>
+            <line x1="40" y1="100" x2="472" y2="100" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="40" y1="68" x2="472" y2="68" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="40" y1="36" x2="472" y2="36" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="256" y="148" font-size="9" fill="#9ca3af" text-anchor="middle" font-family="Figtree,sans-serif">Streamer Sessions →</text>
+            <polygon points="54,124 472,36 472,50 54,138" fill="#001bfa" fill-opacity="0.07"/>
+            <line x1="54" y1="131" x2="472" y2="43" stroke="#001bfa" stroke-width="2"/>
+            <circle cx="60" cy="128" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="78" cy="122" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="96" cy="116" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="114" cy="110" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="132" cy="104" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="150" cy="99" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="168" cy="94" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="186" cy="89" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="204" cy="85" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="222" cy="81" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="240" cy="77" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="258" cy="73" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="276" cy="70" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="294" cy="66" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="312" cy="63" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="330" cy="60" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="348" cy="57" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="366" cy="55" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="384" cy="52" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="402" cy="50" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="420" cy="48" r="3.5" fill="#807cff" fill-opacity="0.85"/>
+            <circle cx="150" cy="114" r="3.5" fill="#f13560" fill-opacity="0.8"/>
+            <circle cx="320" cy="74" r="3.5" fill="#f13560" fill-opacity="0.8"/>
+          </svg>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#807cff"></div> Data (n=84)</div>
+            <div class="legend-item"><div style="width:14px;height:2px;background:#001bfa;border-radius:2px"></div> Regression</div>
+            <div class="legend-item"><div style="width:14px;height:7px;background:#001bfa;opacity:0.15;border-radius:2px"></div> 95% CI</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f13560"></div> Outlier</div>
+          </div>
+        </div>
+
+        <!-- Interpretation -->
+        <div class="split-panel" style="padding:16px 18px">
+          <div class="interpret-label">AI Interpretation</div>
+          <div class="interpret-text" style="font-size:13.5px">
+            A strong positive correlation (r = .847, p &lt; .001) was detected at the 95% confidence level. Streamer
+            session count explains 71.7% of wager volume variance (R² = .717). The regression line
+            (Ŷ = 0.42X + 1.84) is statistically significant (t(82) = 14.21). Effect size is large per
+            Cohen (1988). Two outliers flagged — recommend Chow test for structural break analysis.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

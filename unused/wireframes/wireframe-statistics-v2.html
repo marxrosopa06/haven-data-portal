@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Statistics Page — Dashboard Results Variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0f2f5;
+    font-family: 'Figtree', sans-serif;
+    color: #131333;
+    padding: 48px 24px;
+  }
+
+  h1.page-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: #131333;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  p.page-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #7a7f9a;
+    margin-bottom: 48px;
+    font-weight: 400;
+  }
+
+  .variations-stack {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Outer variation wrapper */
+  .variation-outer {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    overflow: hidden;
+  }
+
+  .variation-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 28px 16px;
+    border-bottom: 1px solid #edf0f4;
+  }
+
+  .variation-badge {
+    background: #001bfa;
+    color: #ffffff;
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .variation-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: #131333;
+  }
+
+  .variation-desc {
+    font-size: 12px;
+    color: #7a7f9a;
+    margin-left: auto;
+    font-weight: 400;
+    text-align: right;
+    max-width: 320px;
+  }
+
+  /* Inner mock area */
+  .variation-inner {
+    background: #edf0f4;
+    padding: 24px;
+  }
+
+  /* ============================================================
+     SHARED COMPONENTS
+  ============================================================ */
+
+  /* Query bar — light version */
+  .query-bar {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+  }
+
+  .query-bar-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .query-input-mock {
+    flex: 1;
+    background: #f5f7fa;
+    border: 1.5px solid #e2e6ef;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 14px;
+    color: #131333;
+    font-weight: 400;
+  }
+
+  .query-input-mock.light-text {
+    color: #7a7f9a;
+    font-style: italic;
+  }
+
+  .btn-analyse {
+    background: #001bfa;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .query-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .query-pill {
+    background: #f0f2f5;
+    border: 1px solid #e2e6ef;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: #4a4f72;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* KPI dark card */
+  .kpi-dark {
+    background: #131333;
+    border-radius: 14px;
+    padding: 18px 20px;
+    color: #fff;
+    flex: 1;
+  }
+
+  .kpi-dark .kpi-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b6f9e;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .kpi-dark .kpi-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: #2ff3c1;
+  }
+
+  .kpi-dark .kpi-sub {
+    font-size: 12px;
+    color: #9da3c4;
+    margin-top: 4px;
+  }
+
+  /* White card generic */
+  .white-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+
+  /* ============================================================
+     VARIATION 1: Hero + Cards
+  ============================================================ */
+
+  .v1-hero {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+    border-left: 4px solid #001bfa;
+  }
+
+  .v1-hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    color: #001bfa;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+
+  .v1-hero-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #131333;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .v1-hero-body {
+    font-size: 14px;
+    color: #5a5f82;
+    line-height: 1.65;
+  }
+
+  .v1-kpi-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .v1-evidence {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    margin-bottom: 12px;
+  }
+
+  .v1-evidence-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #131333;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .v1-evidence-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .v1-evidence-list li {
+    font-size: 13px;
+    color: #4a4f72;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .v1-evidence-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    background: #001bfa;
+    border-radius: 50%;
+  }
+
+  .v1-meta {
+    font-size: 11px;
+    color: #9da3c4;
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  /* ============================================================
+     VARIATION 2: Side-by-Side
+  ============================================================ */
+
+  .v2-layout {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .v2-left {
+    flex: 0 0 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .v2-right {
+    flex: 0 0 calc(40% - 14px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .v2-hero-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+
+  .v2-hero-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    color: #131333;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .v2-analysis {
+    font-size: 13px;
+    color: #5a5f82;
+    line-height: 1.7;
+  }
+
+  .v2-meta-bar {
+    background: #f5f7fa;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: #9da3c4;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .kpi-dark-sm {
+    background: #131333;
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #fff;
+  }
+
+  .kpi-dark-sm .kpi-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #6b6f9e;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
+  }
+
+  .kpi-dark-sm .kpi-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .kpi-dark-sm .kpi-sub {
+    font-size: 11px;
+    color: #9da3c4;
+    margin-top: 2px;
+  }
+
+  .mini-bar-chart {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+
+  .mini-bar-chart-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9da3c4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .bar-label {
+    font-size: 11px;
+    color: #4a4f72;
+    font-weight: 500;
+    min-width: 72px;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: #edf0f4;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .bar-pct {
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* ============================================================
+     VARIATION 3: Bento Grid
+  ============================================================ */
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: auto;
+    gap: 12px;
+  }
+
+  .bento-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+
+  .bento-card.span2 {
+    grid-column: span 2;
+  }
+
+  .bento-card.dark {
+    background: #131333;
+    color: #fff;
+  }
+
+  .bento-card.accent {
+    background: #001bfa;
+    color: #fff;
+  }
+
+  .bento-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 8px;
+  }
+
+  .bento-big-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .bento-sub {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  .bento-hero-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #131333;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .bento-hero-body {
+    font-size: 13px;
+    color: #5a5f82;
+    line-height: 1.65;
+  }
+
+  .bento-meta {
+    font-size: 11px;
+    color: #9da3c4;
+    margin-top: 8px;
+  }
+
+  /* ============================================================
+     VARIATION 4: Minimal Focus
+  ============================================================ */
+
+  .v4-query-dark {
+    background: #131333;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+
+  .v4-query-input {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 14px;
+    color: #e8eaf8;
+  }
+
+  .v4-btn {
+    background: #001bfa;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .v4-doc-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 36px 40px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+    position: relative;
+  }
+
+  .v4-doc-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: #131333;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #edf0f4;
+  }
+
+  .v4-body-text {
+    font-size: 14px;
+    color: #3a3f62;
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  .v4-inline-num {
+    color: #001bfa;
+    font-weight: 700;
+    font-family: 'Raleway', sans-serif;
+  }
+
+  .v4-margin-notes {
+    position: absolute;
+    top: 36px;
+    right: 32px;
+    width: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .v4-margin-note {
+    background: #f5f7fa;
+    border-left: 3px solid #001bfa;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+  }
+
+  .v4-margin-note .note-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #9da3c4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+
+  .v4-margin-note .note-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #131333;
+  }
+
+  /* ============================================================
+     VARIATION 5: Timeline
+  ============================================================ */
+
+  .timeline-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline-wrap::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 16px;
+    bottom: 16px;
+    width: 2px;
+    background: linear-gradient(to bottom, #001bfa 0%, #807cff 60%, #edf0f4 100%);
+    border-radius: 2px;
+  }
+
+  .timeline-step {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -26px;
+    top: 14px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #001bfa;
+    background: #001bfa;
+    z-index: 1;
+  }
+
+  .timeline-dot.muted {
+    background: #9da3c4;
+    box-shadow: 0 0 0 2px #9da3c4;
+  }
+
+  .timeline-dot.done {
+    background: #2ff3c1;
+    box-shadow: 0 0 0 2px #2ff3c1;
+  }
+
+  .timeline-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+  }
+
+  .timeline-card.muted-card {
+    background: #f5f7fa;
+    border: 1px solid #e2e6ef;
+    box-shadow: none;
+  }
+
+  .timeline-step-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #9da3c4;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 4px;
+  }
+
+  .timeline-step-text {
+    font-size: 13px;
+    color: #4a4f72;
+    font-weight: 500;
+  }
+
+  .timeline-step-text .tl-highlight {
+    color: #001bfa;
+    font-weight: 600;
+  }
+
+  .loading-dots {
+    display: inline-flex;
+    gap: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .loading-dots span {
+    width: 4px;
+    height: 4px;
+    background: #9da3c4;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .tl-final-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+    border-top: 3px solid #001bfa;
+  }
+
+  .tl-final-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #131333;
+    margin-bottom: 10px;
+  }
+
+  .tl-kpi-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .tl-kpi {
+    flex: 1;
+    background: #edf0f4;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .tl-kpi .k-val {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #131333;
+  }
+
+  .tl-kpi .k-lbl {
+    font-size: 10px;
+    color: #9da3c4;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ============================================================
+     VARIATION 6: Scorecard
+  ============================================================ */
+
+  .v6-header-strip {
+    background: #131333;
+    border-radius: 14px 14px 0 0;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1px;
+  }
+
+  .v6-header-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+  }
+
+  .v6-time-badge {
+    background: rgba(255,255,255,0.1);
+    color: #2ff3c1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'Figtree', sans-serif;
+  }
+
+  .v6-cards-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .v6-promo-card {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 20px 18px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .v6-promo-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #9da3c4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .v6-uplift {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .v6-cost {
+    font-size: 12px;
+    color: #7a7f9a;
+    font-weight: 500;
+  }
+
+  .v6-bar-mini {
+    margin-top: 10px;
+    height: 6px;
+    background: #edf0f4;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .v6-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+
+  .v6-status-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .v6-summary {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    font-size: 14px;
+    color: #3a3f62;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .v6-summary-icon {
+    width: 32px;
+    height: 32px;
+    background: #001bfa;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .v6-summary strong {
+    color: #001bfa;
+  }
+
+</style>
+</head>
+<body>
+
+<h1 class="page-title" style="font-family:'Raleway',sans-serif;">Statistics Page — Dashboard Results</h1>
+<p class="page-subtitle">6 layout &amp; design variations for displaying AI-generated query results</p>
+
+<div class="variations-stack">
+
+  <!-- ================================================================
+       VARIATION 1: Hero + Cards
+  ================================================================ -->
+  <div class="variation-outer">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 1</span>
+      <span class="variation-title">Hero + Cards</span>
+      <span class="variation-desc">Hero insight → KPI row → Evidence — clear visual hierarchy with maximum scan speed</span>
+    </div>
+    <div class="variation-inner">
+
+      <!-- Query bar -->
+      <div class="query-bar">
+        <div class="query-bar-row">
+          <div class="query-input-mock">For Week 1 of 2026, which weekly promos were most efficient in increasing GGR?</div>
+          <button class="btn-analyse">Analyse</button>
+        </div>
+        <div class="query-pills">
+          <span class="query-pill">Which game drove most GGR in W1?</span>
+          <span class="query-pill">Compare stake.com vs stake.dk this month</span>
+          <span class="query-pill">Top 5 streamers by wagered volume</span>
+        </div>
+      </div>
+
+      <!-- Hero card -->
+      <div class="v1-hero">
+        <div class="v1-hero-eyebrow">AI Analysis — W1 2026 · Promo Efficiency</div>
+        <div class="v1-hero-title">Weekly Race was the most cost-efficient promotional campaign, generating a +22.4% GGR uplift at $0.18 per GGR dollar spent.</div>
+        <div class="v1-hero-body">Across W1 2026, three promotional campaigns ran simultaneously on stake.com. Weekly Race delivered the strongest return relative to spend, followed by Live Casino Cashback at +14.1% uplift. Originals Boost significantly underperformed expectations, achieving only +3.2% uplift against a target of +12%.</div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="v1-kpi-row">
+        <div class="kpi-dark">
+          <div class="kpi-label">Best Performer</div>
+          <div class="kpi-value" style="font-size:22px;color:#2ff3c1;">Weekly Race</div>
+          <div class="kpi-sub">+22.4% GGR uplift</div>
+        </div>
+        <div class="kpi-dark">
+          <div class="kpi-label">Cost per GGR $</div>
+          <div class="kpi-value">$0.18</div>
+          <div class="kpi-sub">Most efficient of 3 promos</div>
+        </div>
+        <div class="kpi-dark">
+          <div class="kpi-label">Underperformer</div>
+          <div class="kpi-value" style="color:#f13560;font-size:22px;">Originals Boost</div>
+          <div class="kpi-sub">+3.2% uplift — below threshold</div>
+        </div>
+      </div>
+
+      <!-- Evidence -->
+      <div class="v1-evidence">
+        <div class="v1-evidence-title">Evidence Breakdown</div>
+        <ul class="v1-evidence-list">
+          <li><strong>Weekly Race:</strong> +22.4% GGR uplift vs. non-promo baseline. Cost per GGR dollar: $0.18. Highest ROI of the three campaigns.</li>
+          <li><strong>Live Casino Cashback:</strong> +14.1% uplift. Cost per GGR dollar: $0.31. Solid performance, mid-tier efficiency.</li>
+          <li><strong>Originals Boost:</strong> +3.2% uplift. Fell short of the +12% target. Higher acquisition cost without retention benefit.</li>
+        </ul>
+      </div>
+
+      <div class="v1-meta">Source: casino_daily_aggregation · Queried 22 Mar 2026, 09:14 UTC · Powered by Claude Analyser</div>
+
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VARIATION 2: Side-by-Side
+  ================================================================ -->
+  <div class="variation-outer">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 2</span>
+      <span class="variation-title">Side-by-Side</span>
+      <span class="variation-desc">60/40 split — narrative left, metrics right — reduces scroll and balances content density</span>
+    </div>
+    <div class="variation-inner">
+
+      <!-- Query bar -->
+      <div class="query-bar">
+        <div class="query-bar-row">
+          <div class="query-input-mock">For Week 1 of 2026, which weekly promos were most efficient in increasing GGR?</div>
+          <button class="btn-analyse">Analyse</button>
+        </div>
+        <div class="query-pills">
+          <span class="query-pill">Which game drove most GGR in W1?</span>
+          <span class="query-pill">Compare stake.com vs stake.dk this month</span>
+          <span class="query-pill">Top 5 streamers by wagered volume</span>
+        </div>
+      </div>
+
+      <div class="v2-layout">
+        <!-- Left: hero + analysis -->
+        <div class="v2-left">
+          <div class="v2-hero-card">
+            <div style="font-size:11px;font-weight:600;color:#001bfa;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">AI Analysis — W1 2026</div>
+            <div class="v2-hero-title">Weekly Race outperformed all promos with a +22.4% GGR uplift at $0.18/GGR$</div>
+            <p class="v2-analysis">
+              Analysis of three concurrent promotional campaigns during W1 2026 on stake.com reveals a significant efficiency gap between promotions. Weekly Race produced the highest gross gaming revenue uplift per dollar of promotional spend. Live Casino Cashback performed moderately, generating +14.1% uplift at a cost of $0.31 per GGR dollar. Originals Boost underperformed considerably at +3.2% uplift, falling short of its +12% target and suggesting structural issues with the promotion's incentive design or audience targeting.
+            </p>
+          </div>
+          <div class="v2-meta-bar">
+            <span>Source: casino_daily_aggregation</span>
+            <span>Queried 22 Mar 2026 · 09:14 UTC · Claude Analyser</span>
+          </div>
+        </div>
+
+        <!-- Right: KPIs + chart -->
+        <div class="v2-right">
+          <div class="kpi-dark-sm">
+            <div class="kpi-label">Best Performer</div>
+            <div class="kpi-value" style="color:#2ff3c1;">Weekly Race</div>
+            <div class="kpi-sub">+22.4% uplift · $0.18/GGR$</div>
+          </div>
+          <div class="kpi-dark-sm">
+            <div class="kpi-label">2nd Place</div>
+            <div class="kpi-value" style="color:#807cff;">Live Cashback</div>
+            <div class="kpi-sub">+14.1% uplift · $0.31/GGR$</div>
+          </div>
+          <div class="kpi-dark-sm">
+            <div class="kpi-label">Underperformer</div>
+            <div class="kpi-value" style="color:#f13560;">Originals Boost</div>
+            <div class="kpi-sub">+3.2% uplift · below threshold</div>
+          </div>
+          <div class="mini-bar-chart">
+            <div class="mini-bar-chart-title">GGR Uplift Comparison</div>
+            <div class="bar-row">
+              <span class="bar-label" style="font-size:10px;">Weekly Race</span>
+              <div class="bar-track"><div class="bar-fill" style="width:100%;background:#2ff3c1;"></div></div>
+              <span class="bar-pct" style="color:#2ff3c1;">+22.4%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" style="font-size:10px;">Live Cashback</span>
+              <div class="bar-track"><div class="bar-fill" style="width:63%;background:#807cff;"></div></div>
+              <span class="bar-pct" style="color:#807cff;">+14.1%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" style="font-size:10px;">Originals Boost</span>
+              <div class="bar-track"><div class="bar-fill" style="width:14%;background:#f13560;"></div></div>
+              <span class="bar-pct" style="color:#f13560;">+3.2%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VARIATION 3: Bento Grid
+  ================================================================ -->
+  <div class="variation-outer">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 3</span>
+      <span class="variation-title">Bento Grid</span>
+      <span class="variation-desc">Irregular grid layout — magazine-like, visually rich, great for data-dense dashboards</span>
+    </div>
+    <div class="variation-inner">
+
+      <!-- Query bar -->
+      <div class="query-bar">
+        <div class="query-bar-row">
+          <div class="query-input-mock">For Week 1 of 2026, which weekly promos were most efficient in increasing GGR?</div>
+          <button class="btn-analyse">Analyse</button>
+        </div>
+        <div class="query-pills">
+          <span class="query-pill">Which game drove most GGR in W1?</span>
+          <span class="query-pill">Compare stake.com vs stake.dk this month</span>
+          <span class="query-pill">Top 5 streamers by wagered volume</span>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+
+        <!-- Hero: span 2 -->
+        <div class="bento-card span2" style="border-top:3px solid #001bfa;">
+          <div style="font-size:10px;font-weight:600;color:#001bfa;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;">Top Finding — W1 2026</div>
+          <div class="bento-hero-title">Weekly Race delivered the highest promo efficiency: +22.4% GGR uplift at just $0.18 per GGR dollar spent.</div>
+          <div class="bento-hero-body">Three concurrent promotions were analysed against the non-promo baseline. Weekly Race outperformed the field significantly. Live Casino Cashback ranked second. Originals Boost missed its target by 8.8 percentage points.</div>
+        </div>
+
+        <!-- Small: Best performer -->
+        <div class="bento-card dark">
+          <div class="bento-eyebrow" style="color:#6b6f9e;">#1 Promo</div>
+          <div class="bento-big-value" style="color:#2ff3c1;font-size:24px;">Weekly Race</div>
+          <div class="bento-sub" style="color:#9da3c4;">+22.4% GGR uplift</div>
+        </div>
+
+        <!-- Small: Cost -->
+        <div class="bento-card dark">
+          <div class="bento-eyebrow" style="color:#6b6f9e;">Cost/GGR$</div>
+          <div class="bento-big-value" style="color:#fff;">$0.18</div>
+          <div class="bento-sub" style="color:#9da3c4;">Best in class</div>
+        </div>
+
+        <!-- Small: Underperformer -->
+        <div class="bento-card dark">
+          <div class="bento-eyebrow" style="color:#6b6f9e;">Underperformer</div>
+          <div class="bento-big-value" style="color:#f13560;font-size:20px;">+3.2%</div>
+          <div class="bento-sub" style="color:#9da3c4;">Originals Boost</div>
+        </div>
+
+        <!-- Bar chart: span 2 -->
+        <div class="bento-card span2">
+          <div class="mini-bar-chart-title">Promo Uplift Comparison — W1 2026</div>
+          <div class="bar-row" style="margin-bottom:12px;">
+            <span class="bar-label">Weekly Race</span>
+            <div class="bar-track" style="height:12px;border-radius:6px;"><div class="bar-fill" style="width:100%;background:#2ff3c1;"></div></div>
+            <span class="bar-pct" style="color:#2ff3c1;font-size:13px;font-weight:700;">+22.4%</span>
+          </div>
+          <div class="bar-row" style="margin-bottom:12px;">
+            <span class="bar-label">Live Cashback</span>
+            <div class="bar-track" style="height:12px;border-radius:6px;"><div class="bar-fill" style="width:63%;background:#807cff;"></div></div>
+            <span class="bar-pct" style="color:#807cff;font-size:13px;font-weight:700;">+14.1%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Originals Boost</span>
+            <div class="bar-track" style="height:12px;border-radius:6px;"><div class="bar-fill" style="width:14%;background:#f13560;"></div></div>
+            <span class="bar-pct" style="color:#f13560;font-size:13px;font-weight:700;">+3.2%</span>
+          </div>
+        </div>
+
+        <!-- Small: metadata -->
+        <div class="bento-card" style="background:#f5f7fa;">
+          <div class="bento-eyebrow" style="color:#9da3c4;">Sources</div>
+          <div style="font-size:12px;color:#4a4f72;line-height:1.6;margin-top:4px;">casino_daily_aggregation<br/>22 Mar 2026 · 09:14 UTC<br/>Claude Analyser</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VARIATION 4: Minimal Focus
+  ================================================================ -->
+  <div class="variation-outer">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 4</span>
+      <span class="variation-title">Minimal Focus</span>
+      <span class="variation-desc">Editorial document layout — dark query bar, reading-focused result with margin notes for key stats</span>
+    </div>
+    <div class="variation-inner">
+
+      <!-- Dark query bar -->
+      <div class="v4-query-dark">
+        <div class="v4-query-input">For Week 1 of 2026, which weekly promos were most efficient in increasing GGR?</div>
+        <button class="v4-btn">Analyse</button>
+      </div>
+
+      <!-- Document card -->
+      <div class="v4-doc-card">
+        <div class="v4-doc-title">W1 2026 — Promotional Campaign Efficiency Analysis</div>
+
+        <div class="v4-body-text">
+          <p style="margin-bottom:14px;">
+            Three promotional campaigns ran concurrently during Week 1 of 2026 on stake.com: <strong>Weekly Race</strong>, <strong>Live Casino Cashback</strong>, and <strong>Originals Boost</strong>. This analysis compares their effectiveness in driving gross gaming revenue relative to promotional spend.
+          </p>
+          <p style="margin-bottom:14px;">
+            <strong>Weekly Race</strong> was the clear leader, generating a <span class="v4-inline-num">+22.4%</span> GGR uplift against the non-promotional baseline. At a cost of <span class="v4-inline-num">$0.18</span> per GGR dollar, it represents the most efficient use of promotional budget across the period.
+          </p>
+          <p style="margin-bottom:14px;">
+            <strong>Live Casino Cashback</strong> delivered a <span class="v4-inline-num">+14.1%</span> uplift, coming in second. Its cost per GGR dollar was <span class="v4-inline-num">$0.31</span> — still within acceptable thresholds but less efficient than Weekly Race by a factor of 1.7×.
+          </p>
+          <p>
+            <strong>Originals Boost</strong> significantly underperformed, achieving only <span class="v4-inline-num" style="color:#f13560;">+3.2%</span> uplift against a target of <span class="v4-inline-num">+12%</span>. This represents an 8.8 percentage point miss and warrants a review of audience targeting and incentive structure for this campaign type.
+          </p>
+        </div>
+
+        <div style="margin-top:20px;padding-top:14px;border-top:1px solid #edf0f4;font-size:11px;color:#9da3c4;">
+          Source: casino_daily_aggregation · Queried 22 Mar 2026, 09:14 UTC · Powered by Claude Analyser
+        </div>
+
+        <!-- Margin notes -->
+        <div class="v4-margin-notes">
+          <div class="v4-margin-note">
+            <div class="note-label">Best Uplift</div>
+            <div class="note-value">+22.4%</div>
+            <div style="font-size:10px;color:#9da3c4;margin-top:2px;">Weekly Race</div>
+          </div>
+          <div class="v4-margin-note">
+            <div class="note-label">Cost/GGR$</div>
+            <div class="note-value">$0.18</div>
+            <div style="font-size:10px;color:#9da3c4;margin-top:2px;">Most efficient</div>
+          </div>
+          <div class="v4-margin-note" style="border-left-color:#f13560;">
+            <div class="note-label">Miss</div>
+            <div class="note-value" style="color:#f13560;">−8.8pp</div>
+            <div style="font-size:10px;color:#9da3c4;margin-top:2px;">Originals Boost</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VARIATION 5: Timeline
+  ================================================================ -->
+  <div class="variation-outer">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 5</span>
+      <span class="variation-title">Timeline</span>
+      <span class="variation-desc">Shows AI "thinking" process as steps — builds narrative momentum and signals transparency</span>
+    </div>
+    <div class="variation-inner">
+
+      <!-- Query bar -->
+      <div class="query-bar">
+        <div class="query-bar-row">
+          <div class="query-input-mock">For Week 1 of 2026, which weekly promos were most efficient in increasing GGR?</div>
+          <button class="btn-analyse">Analyse</button>
+        </div>
+        <div class="query-pills">
+          <span class="query-pill">Which game drove most GGR in W1?</span>
+          <span class="query-pill">Compare stake.com vs stake.dk this month</span>
+          <span class="query-pill">Top 5 streamers by wagered volume</span>
+        </div>
+      </div>
+
+      <div class="timeline-wrap">
+
+        <!-- Step 1 -->
+        <div class="timeline-step">
+          <div class="timeline-dot done"></div>
+          <div class="timeline-card muted-card">
+            <div class="timeline-step-label">Step 1 — Data Retrieval</div>
+            <div class="timeline-step-text">Querying <span class="tl-highlight">casino_daily_aggregation</span> for W1 2026 promotional events on stake.com <span style="color:#2ff3c1;font-weight:600;">✓ Complete</span></div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-step">
+          <div class="timeline-dot done"></div>
+          <div class="timeline-card muted-card">
+            <div class="timeline-step-label">Step 2 — Campaign Identification</div>
+            <div class="timeline-step-text">Found <span class="tl-highlight">3 promotional campaigns</span> active during W1 2026: Weekly Race, Live Casino Cashback, Originals Boost <span style="color:#2ff3c1;font-weight:600;">✓ Complete</span></div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-step">
+          <div class="timeline-dot done"></div>
+          <div class="timeline-card muted-card">
+            <div class="timeline-step-label">Step 3 — GGR Impact Analysis</div>
+            <div class="timeline-step-text">Calculating GGR uplift vs. non-promo baseline. Normalising for market mix and session volume. Computing cost per GGR dollar per campaign. <span style="color:#2ff3c1;font-weight:600;">✓ Complete</span></div>
+          </div>
+        </div>
+
+        <!-- Step 4: Final result -->
+        <div class="timeline-step">
+          <div class="timeline-dot" style="background:#001bfa;box-shadow:0 0 0 3px rgba(0,27,250,0.2);width:18px;height:18px;left:-29px;top:12px;"></div>
+          <div class="tl-final-card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+              <div style="font-size:10px;font-weight:600;color:#001bfa;text-transform:uppercase;letter-spacing:0.07em;">Result — W1 2026 Promo Efficiency</div>
+              <span style="background:#edf0f4;font-size:10px;color:#7a7f9a;padding:2px 10px;border-radius:20px;font-weight:500;">14.2s analysis</span>
+            </div>
+            <div class="tl-final-title">Weekly Race was the most efficient promotion, delivering +22.4% GGR uplift at $0.18 per GGR dollar spent. Live Casino Cashback ranked second (+14.1%). Originals Boost significantly underperformed its target (+3.2% vs. +12% target).</div>
+            <div class="tl-kpi-row">
+              <div class="tl-kpi">
+                <div class="k-val" style="color:#2ff3c1;">+22.4%</div>
+                <div class="k-lbl">Weekly Race</div>
+              </div>
+              <div class="tl-kpi">
+                <div class="k-val" style="color:#807cff;">+14.1%</div>
+                <div class="k-lbl">Live Cashback</div>
+              </div>
+              <div class="tl-kpi">
+                <div class="k-val" style="color:#f13560;">+3.2%</div>
+                <div class="k-lbl">Originals Boost</div>
+              </div>
+              <div class="tl-kpi">
+                <div class="k-val">$0.18</div>
+                <div class="k-lbl">Best cost/GGR$</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align:right;font-size:11px;color:#9da3c4;margin-top:10px;">Source: casino_daily_aggregation · Powered by Claude Analyser</div>
+
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VARIATION 6: Scorecard
+  ================================================================ -->
+  <div class="variation-outer">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 6</span>
+      <span class="variation-title">Scorecard</span>
+      <span class="variation-desc">Each promo as a self-contained ranked card — highly visual, competition-like, great for comparing items</span>
+    </div>
+    <div class="variation-inner">
+
+      <!-- Query bar -->
+      <div class="query-bar">
+        <div class="query-bar-row">
+          <div class="query-input-mock">For Week 1 of 2026, which weekly promos were most efficient in increasing GGR?</div>
+          <button class="btn-analyse">Analyse</button>
+        </div>
+        <div class="query-pills">
+          <span class="query-pill">Which game drove most GGR in W1?</span>
+          <span class="query-pill">Compare stake.com vs stake.dk this month</span>
+          <span class="query-pill">Top 5 streamers by wagered volume</span>
+        </div>
+      </div>
+
+      <!-- Header strip -->
+      <div class="v6-header-strip">
+        <div class="v6-header-title">W1 2026 — Promo Efficiency Scorecard</div>
+        <span class="v6-time-badge">14.2s</span>
+      </div>
+
+      <!-- 3 promo cards -->
+      <div class="v6-cards-row">
+
+        <!-- Weekly Race — winner -->
+        <div class="v6-promo-card" style="border-top:3px solid #2ff3c1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="v6-promo-name">Weekly Race</div>
+            <span style="background:#edf0f4;font-size:10px;font-weight:700;color:#131333;padding:2px 8px;border-radius:20px;">#1</span>
+          </div>
+          <div class="v6-uplift" style="color:#2ff3c1;">+22.4%</div>
+          <div style="font-size:12px;color:#7a7f9a;font-weight:500;">GGR Uplift vs. baseline</div>
+          <div class="v6-cost">Cost per GGR$ <strong style="color:#131333;">$0.18</strong></div>
+          <div class="v6-bar-mini"><div class="v6-bar-fill" style="width:100%;background:#2ff3c1;"></div></div>
+          <span class="v6-status-tag" style="background:#d1fdf0;color:#0a7c5c;">Top Performer</span>
+        </div>
+
+        <!-- Live Cashback — second -->
+        <div class="v6-promo-card" style="border-top:3px solid #807cff;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="v6-promo-name">Live Cashback</div>
+            <span style="background:#edf0f4;font-size:10px;font-weight:700;color:#131333;padding:2px 8px;border-radius:20px;">#2</span>
+          </div>
+          <div class="v6-uplift" style="color:#807cff;">+14.1%</div>
+          <div style="font-size:12px;color:#7a7f9a;font-weight:500;">GGR Uplift vs. baseline</div>
+          <div class="v6-cost">Cost per GGR$ <strong style="color:#131333;">$0.31</strong></div>
+          <div class="v6-bar-mini"><div class="v6-bar-fill" style="width:63%;background:#807cff;"></div></div>
+          <span class="v6-status-tag" style="background:#ede9ff;color:#5b45d9;">Within Target</span>
+        </div>
+
+        <!-- Originals Boost — underperformer -->
+        <div class="v6-promo-card" style="border-top:3px solid #f13560;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="v6-promo-name">Originals Boost</div>
+            <span style="background:#edf0f4;font-size:10px;font-weight:700;color:#131333;padding:2px 8px;border-radius:20px;">#3</span>
+          </div>
+          <div class="v6-uplift" style="color:#f13560;">+3.2%</div>
+          <div style="font-size:12px;color:#7a7f9a;font-weight:500;">GGR Uplift vs. baseline</div>
+          <div class="v6-cost">Target was <strong style="color:#f13560;">+12.0%</strong> · −8.8pp miss</div>
+          <div class="v6-bar-mini"><div class="v6-bar-fill" style="width:14%;background:#f13560;"></div></div>
+          <span class="v6-status-tag" style="background:#fde8ee;color:#c01240;">Below Threshold</span>
+        </div>
+
+      </div>
+
+      <!-- Summary line -->
+      <div class="v6-summary">
+        <div class="v6-summary-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <span><strong>Weekly Race</strong> is the most efficient promotion at <strong>$0.18 per GGR dollar</strong> — 1.7× more efficient than Live Cashback and 5.6× more efficient than Originals Boost.</span>
+      </div>
+
+      <div style="text-align:right;font-size:11px;color:#9da3c4;margin-top:10px;">Source: casino_daily_aggregation · Queried 22 Mar 2026, 09:14 UTC · Claude Analyser</div>
+
+    </div>
+  </div>
+
+</div><!-- /variations-stack -->
+
+</body>
+</html>

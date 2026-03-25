@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Options — Data & Statistics Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&family=Lato:wght@400;700&family=Barlow:wght@400;500;600;700&family=Raleway:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0f2f5;
+      padding: 32px 20px 48px;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    .page-header {
+      max-width: 1100px;
+      margin: 0 auto 28px;
+    }
+
+    .page-header h1 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0d0f1a;
+      letter-spacing: -0.3px;
+    }
+
+    .page-header p {
+      font-family: 'Raleway', sans-serif;
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 5px;
+    }
+
+    .note {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11.5px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 12px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .font-badge {
+      background: #001bfa;
+      color: #fff;
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .section-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 7px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    /* ── Data page mock ── */
+    .mock-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .mock-table th {
+      text-align: left;
+      padding: 4px 6px 4px 0;
+      border-bottom: 1px solid #e5e7eb;
+      white-space: nowrap;
+      color: #374151;
+    }
+
+    .mock-table td {
+      text-align: left;
+      padding: 5px 6px 5px 0;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .mock-table td.num, .mock-table th.num {
+      text-align: right;
+      padding-right: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .filter-label-text {
+      color: #6b7280;
+    }
+
+    .filter-input-mock {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      padding: 3px 8px;
+      color: #111827;
+      flex: 1;
+    }
+
+    .pagination-row {
+      display: flex;
+      gap: 4px;
+      margin-top: 9px;
+      align-items: center;
+    }
+
+    .pg-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      color: #374151;
+      cursor: default;
+    }
+
+    .pg-item.active {
+      background: #001bfa;
+      color: #fff;
+    }
+
+    .pg-dots {
+      color: #9ca3af;
+    }
+
+    /* ── Statistics page mock ── */
+    .stat-card-mini {
+      background: #131333;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 96px;
+    }
+
+    .stat-label {
+      color: #6b6f9e;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      color: #e8eaf8;
+      line-height: 1;
+    }
+
+    .stat-sub {
+      color: #6b6f9e;
+    }
+
+    .interp-text {
+      color: #374151;
+      line-height: 1.55;
+      margin-top: 8px;
+    }
+
+    .interp-text strong {
+      color: #111827;
+    }
+
+    .query-pill {
+      display: inline-block;
+      background: #f0f2f5;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 4px 11px;
+      color: #374151;
+      margin-top: 9px;
+      cursor: default;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <h1>Font Options — Data & Statistics Pages</h1>
+    <p>Choosing a body/UI font for everything except the page headers (Data Explorer, Analysis Workspace), which remain in Raleway.</p>
+    <p class="note">Each card shows a Data page mock (table, filter, pagination) and a Statistics page mock (stat card, interpretation text, query pill).</p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const fonts = [
+      "Inter",
+      "Figtree",
+      "DM Sans",
+      "Outfit",
+      "Plus Jakarta Sans",
+      "Manrope",
+      "Source Sans 3",
+      "Work Sans",
+      "Nunito",
+      "Rubik",
+      "Lato",
+      "Barlow"
+    ];
+
+    function ff(name) {
+      return `'${name}', sans-serif`;
+    }
+
+    function buildCard(fontName) {
+      const f = ff(fontName);
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      card.innerHTML = `
+        <!-- Card header -->
+        <div class="card-header">
+          <span class="font-badge">${fontName}</span>
+        </div>
+
+        <!-- SECTION 1: Data page -->
+        <div>
+          <div class="section-label">Data Page Mock</div>
+
+          <table class="mock-table">
+            <thead>
+              <tr>
+                <th style="font-family:${f}; font-size:11px; font-weight:600;">Date</th>
+                <th style="font-family:${f}; font-size:11px; font-weight:600;">Game</th>
+                <th style="font-family:${f}; font-size:11px; font-weight:600;">Publisher</th>
+                <th class="num" style="font-family:${f}; font-size:11px; font-weight:600;">Wager ($)</th>
+                <th class="num" style="font-family:${f}; font-size:11px; font-weight:600;">GGR ($)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-family:${f}; font-size:12px; font-weight:400;">2026-03-18</td>
+                <td style="font-family:${f}; font-size:12px; font-weight:400;">Sweet Bonanza</td>
+                <td style="font-family:${f}; font-size:12px; font-weight:400;">Pragmatic Play</td>
+                <td class="num" style="font-family:${f}; font-size:12px; font-weight:400;">4,820.00</td>
+                <td class="num" style="font-family:${f}; font-size:12px; font-weight:400;">192.50</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="filter-row">
+            <span class="filter-label-text" style="font-family:${f}; font-size:10px; font-weight:500;">Publisher</span>
+            <span class="filter-input-mock" style="font-family:${f}; font-size:12px; font-weight:400;">Pragmatic Play</span>
+          </div>
+
+          <div class="pagination-row">
+            <span class="pg-item active" style="font-family:${f}; font-size:11px; font-weight:500;">1</span>
+            <span class="pg-item" style="font-family:${f}; font-size:11px; font-weight:500;">2</span>
+            <span class="pg-item" style="font-family:${f}; font-size:11px; font-weight:500;">3</span>
+            <span class="pg-dots" style="font-family:${f}; font-size:11px; font-weight:500;">…</span>
+            <span class="pg-item" style="font-family:${f}; font-size:11px; font-weight:500;">842</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- SECTION 2: Statistics page -->
+        <div>
+          <div class="section-label">Statistics Page Mock</div>
+
+          <div class="stats-row">
+            <div class="stat-card-mini">
+              <span class="stat-label" style="font-family:${f}; font-size:9px; font-weight:600;">Pearson R</span>
+              <span class="stat-value" style="font-family:${f}; font-size:28px; font-weight:700;">0.847</span>
+              <span class="stat-sub" style="font-family:${f}; font-size:10px; font-weight:400;">Strong positive</span>
+            </div>
+          </div>
+
+          <p class="interp-text" style="font-family:${f}; font-size:13px; font-weight:400;">
+            There is a <strong style="font-family:${f}; font-weight:700;">strong positive correlation</strong> between streamer activity and wager volume.
+          </p>
+
+          <span class="query-pill" style="font-family:${f}; font-size:11px; font-weight:400;">
+            Which publishers drove the highest GGR uplift?
+          </span>
+        </div>
+      `;
+
+      return card;
+    }
+
+    const grid = document.getElementById('grid');
+    fonts.forEach(name => {
+      grid.appendChild(buildCard(name));
+    });
+  </script>
+
+</body>
+</html>

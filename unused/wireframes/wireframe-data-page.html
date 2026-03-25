@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Page — Wireframe Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;500;700&family=Figtree:wght@400;500;600&family=Inter:wght@400;500;600&family=Oxanium:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e8ebf0;
+      font-family: 'Figtree', 'Inter', sans-serif;
+      color: #1a1c2e;
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      max-width: 1100px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: #0b0c1e;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+    }
+    .page-header p {
+      font-size: 13px;
+      color: #7a7f9e;
+    }
+
+    /* ── Option wrapper ── */
+    .option-block {
+      max-width: 1100px;
+      margin: 0 auto 60px;
+    }
+    .option-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #001bfa;
+      color: #fff;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+    .option-canvas {
+      background: #edf0f4;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    /* ── Shared card ── */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .card-sm {
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    /* ── Shared page header row ── */
+    .dash-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .dash-title {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 500;
+      font-size: 28px;
+      color: #0b0c1e;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+    }
+    .dash-subtitle {
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      color: #9ea4c1;
+      margin-top: 4px;
+    }
+    .export-btn {
+      background: #fff;
+      color: #001bfa;
+      border: 1.5px solid #dde1f0;
+      border-radius: 8px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 7px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    /* ── Pills / tags ── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+    .pill-blue  { background: #e8ecff; color: #001bfa; }
+    .pill-teal  { background: #e0faf4; color: #0da87e; }
+    .pill-purple{ background: #ede8ff; color: #5a4fcf; }
+    .pill-gray  { background: #eef0f5; color: #7a7f9e; }
+
+    /* ── Table shared ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .data-table thead th {
+      background: #f7f8fc;
+      color: #9ea4c1;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #edf0f6;
+      white-space: nowrap;
+    }
+    .data-table thead th .sort-arrow {
+      opacity: 0.4;
+      font-size: 9px;
+      margin-left: 3px;
+    }
+    .data-table thead th.sort-active { color: #001bfa; }
+    .data-table thead th.sort-active .sort-arrow { opacity: 1; color: #001bfa; }
+    .data-table tbody tr {
+      border-bottom: 1px solid #f2f4f9;
+      transition: background 0.12s;
+    }
+    .data-table tbody tr:nth-child(even) { background: #fafbfe; }
+    .data-table tbody tr:hover { background: #f0f3ff; }
+    .data-table tbody td {
+      padding: 9px 14px;
+      color: #1e2236;
+      font-family: 'Figtree', sans-serif;
+      font-size: 12.5px;
+      vertical-align: middle;
+    }
+    .data-table tbody td.mono {
+      font-family: 'Oxanium', monospace;
+      font-size: 12px;
+      color: #3a3f5c;
+    }
+
+    /* ── Pagination ── */
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .page-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: 'Oxanium', monospace;
+      color: #7a7f9e;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.1s;
+    }
+    .page-btn:hover { background: #f0f3ff; color: #001bfa; }
+    .page-btn.active { background: #001bfa; color: #fff; border-color: #001bfa; }
+
+    /* ── Filter inputs ── */
+    .fi {
+      background: #f7f8fc;
+      border: 1.5px solid #e4e7f2;
+      border-radius: 8px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      color: #1e2236;
+      padding: 7px 10px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s;
+    }
+    .fi:focus { border-color: #001bfa; background: #fff; }
+    .fi::placeholder { color: #bbbfce; }
+    .fi-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #9ea4c1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      font-family: 'Figtree', sans-serif;
+    }
+
+    /* ── Run Query button ── */
+    .run-btn {
+      background: #001bfa;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 8px 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,27,250,0.25);
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+    .run-btn:hover { background: #0013d4; box-shadow: 0 4px 14px rgba(0,27,250,0.35); }
+
+    /* ────────────────────────────────────────
+       OPTION 1: Query Studio
+    ──────────────────────────────────────── */
+    .opt1-tables {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .opt1-table-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid #edf0f6;
+      cursor: pointer;
+      transition: box-shadow 0.15s, border-color 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .opt1-table-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: transparent;
+      border-radius: 12px 0 0 12px;
+      transition: background 0.15s;
+    }
+    .opt1-table-card.active {
+      border-color: #c0ceff;
+      box-shadow: 0 2px 12px rgba(0,27,250,0.10), 0 6px 20px rgba(0,27,250,0.06);
+    }
+    .opt1-table-card.active::before { background: #001bfa; }
+    .opt1-table-name {
+      font-family: 'Oxanium', monospace;
+      font-weight: 600;
+      font-size: 13px;
+      color: #0b0c1e;
+      margin-bottom: 6px;
+    }
+    .opt1-table-card.active .opt1-table-name { color: #001bfa; }
+    .opt1-table-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .opt1-table-rows {
+      font-size: 11px;
+      color: #7a7f9e;
+      font-family: 'Figtree', sans-serif;
+    }
+    .opt1-table-updated {
+      font-size: 10px;
+      color: #b0b5cc;
+      font-family: 'Figtree', sans-serif;
+    }
+    .opt1-filter-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border: 1.5px solid #edf0f6;
+    }
+    .opt1-filter-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .opt1-filter-group {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 90px;
+    }
+    .opt1-filter-group.wide { flex: 1.5; }
+    .opt1-filter-group.fixed { flex: 0 0 auto; }
+    .opt1-results-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1.5px solid #edf0f6;
+      overflow: hidden;
+    }
+    .opt1-results-topstrip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid #edf0f6;
+      background: #fafbfe;
+    }
+    .results-count {
+      font-family: 'Oxanium', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #3a3f5c;
+    }
+    .results-count span {
+      color: #001bfa;
+    }
+
+    /* ────────────────────────────────────────
+       OPTION 2: Split Panel
+    ──────────────────────────────────────── */
+    .opt2-body {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .opt2-left {
+      width: 30%;
+      flex-shrink: 0;
+    }
+    .opt2-right {
+      flex: 1;
+      min-width: 0;
+    }
+    .schema-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1.5px solid #edf0f6;
+      overflow: hidden;
+    }
+    .schema-header {
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ea4c1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #edf0f6;
+      background: #fafbfe;
+    }
+    .schema-table-row {
+      padding: 10px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid #f2f4f9;
+      transition: background 0.1s;
+    }
+    .schema-table-row:hover { background: #f7f8fc; }
+    .schema-table-row.active { background: #f0f3ff; border-left: 3px solid #001bfa; }
+    .schema-table-label {
+      font-family: 'Oxanium', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e2236;
+      margin-bottom: 6px;
+    }
+    .schema-table-row.active .schema-table-label { color: #001bfa; }
+    .schema-cols {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .schema-col-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .schema-col-name {
+      font-size: 11px;
+      color: #5a5f7e;
+      font-family: 'Figtree', sans-serif;
+    }
+    .schema-col-type {
+      font-size: 10px;
+      font-family: 'Oxanium', monospace;
+      color: #9ea4c1;
+      background: #f2f4f9;
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+    .query-card {
+      background: #131333;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .query-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .query-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6b6f9e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'Figtree', sans-serif;
+    }
+    .query-run-sm {
+      background: #001bfa;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .query-textarea {
+      font-family: 'Oxanium', monospace;
+      font-size: 12.5px;
+      color: #e8eaf8;
+      line-height: 1.7;
+      background: transparent;
+      border: none;
+      outline: none;
+      width: 100%;
+      resize: none;
+    }
+    .sql-kw { color: #807cff; }
+    .sql-tbl { color: #2ff3c1; }
+    .sql-str { color: #f0c070; }
+    .sql-op  { color: #6b6f9e; }
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .qs-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid #edf0f6;
+    }
+    .qs-label {
+      font-size: 10px;
+      color: #9ea4c1;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .qs-value {
+      font-family: 'Oxanium', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0b0c1e;
+    }
+
+    /* ────────────────────────────────────────
+       OPTION 3: Dashboard-First
+    ──────────────────────────────────────── */
+    .opt3-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: #131333;
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 14px 14px 0 0;
+    }
+    .kpi-card.kpi-blue::after  { background: #001bfa; }
+    .kpi-card.kpi-teal::after  { background: #2ff3c1; }
+    .kpi-card.kpi-purple::after{ background: #807cff; }
+    .kpi-card.kpi-green::after { background: #1fc87b; }
+    .kpi-label {
+      font-size: 11px;
+      color: #6b6f9e;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .kpi-value {
+      font-family: 'Oxanium', monospace;
+      font-weight: 700;
+      font-size: 26px;
+      color: #e8eaf8;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .kpi-badge {
+      font-size: 11px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .kpi-badge.up   { color: #2ff3c1; }
+    .kpi-badge.down { color: #f13560; }
+    .kpi-badge.ok   { color: #2ff3c1; }
+    .opt3-mid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .bento-card-white {
+      background: #fff;
+      border-radius: 14px;
+      border: 1.5px solid #edf0f6;
+      overflow: hidden;
+    }
+    .bento-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid #edf0f6;
+    }
+    .bento-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0b0c1e;
+      font-family: 'Figtree', sans-serif;
+    }
+    .bento-sub {
+      font-size: 10.5px;
+      color: #9ea4c1;
+      font-family: 'Figtree', sans-serif;
+    }
+    .bento-body {
+      padding: 16px 18px;
+    }
+
+    /* Bar chart mockup */
+    .bar-chart-area {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 80px;
+      padding: 0 4px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-rect {
+      width: 100%;
+      border-radius: 5px 5px 0 0;
+      background: #e8ecff;
+      transition: background 0.15s;
+      min-height: 8px;
+    }
+    .bar-rect.active-bar { background: #001bfa; }
+    .bar-rect:hover { background: #4d6fff; }
+    .bar-day-label {
+      font-size: 9px;
+      color: #b0b5cc;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 500;
+    }
+
+    /* Donut chart mockup */
+    .donut-area {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .donut-svg-wrap {
+      flex-shrink: 0;
+    }
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .donut-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .donut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .donut-legend-label {
+      font-size: 11.5px;
+      font-family: 'Figtree', sans-serif;
+      color: #3a3f5c;
+    }
+    .donut-legend-pct {
+      font-family: 'Oxanium', monospace;
+      font-size: 11px;
+      color: #9ea4c1;
+      margin-left: auto;
+    }
+
+    /* Filter toggle button */
+    .filter-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f0f3ff;
+      color: #001bfa;
+      border: 1.5px solid #c0ceff;
+      border-radius: 8px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .tab-row {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border-bottom: 1px solid #edf0f6;
+    }
+    .tab-item {
+      font-family: 'Oxanium', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #9ea4c1;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.12s, border-color 0.12s;
+      white-space: nowrap;
+    }
+    .tab-item:hover { color: #3a3f5c; }
+    .tab-item.active { color: #001bfa; border-bottom-color: #001bfa; }
+    .tab-badge {
+      background: #001bfa;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 9px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      font-family: 'Figtree', sans-serif;
+    }
+
+    /* Tooltip mockup */
+    .tooltip-demo {
+      position: relative;
+      display: inline-block;
+    }
+    .tooltip-bubble {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1c2e;
+      color: #e8eaf8;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-family: 'Figtree', sans-serif;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    }
+    .tooltip-bubble::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: #1a1c2e;
+    }
+    .tooltip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .tooltip-row:last-child { margin-bottom: 0; }
+    .tooltip-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+    }
+
+    /* ── Divider between options ── */
+    .option-divider {
+      max-width: 1100px;
+      margin: 0 auto 56px;
+      border: none;
+      border-top: 1.5px dashed #d0d5e4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page header -->
+  <div class="page-header">
+    <h1>Data Page — Redesign Options</h1>
+    <p>Casino Data Portal · Wireframe · 3 layout concepts stacked vertically</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       OPTION 1: Query Studio
+  ════════════════════════════════════════ -->
+  <div class="option-block">
+    <div class="option-badge">Option 1: Query Studio</div>
+    <div class="option-canvas">
+
+      <!-- Dashboard header row -->
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Data Explorer</div>
+          <div class="dash-subtitle">Stakehouse API · 3 tables available</div>
+        </div>
+        <button class="export-btn">↓ &nbsp;Export</button>
+      </div>
+
+      <!-- Table selector cards -->
+      <div class="opt1-tables">
+        <div class="opt1-table-card active">
+          <div class="opt1-table-name">casino_daily_aggregation</div>
+          <div class="opt1-table-meta">
+            <div class="opt1-table-rows">84,210 rows</div>
+            <div class="opt1-table-updated">Last updated 2h ago</div>
+          </div>
+        </div>
+        <div class="opt1-table-card">
+          <div class="opt1-table-name">game-kurator_game</div>
+          <div class="opt1-table-meta">
+            <div class="opt1-table-rows">3,840 rows</div>
+            <div class="opt1-table-updated">Last updated 6h ago</div>
+          </div>
+        </div>
+        <div class="opt1-table-card">
+          <div class="opt1-table-name">user_user</div>
+          <div class="opt1-table-meta">
+            <div class="opt1-table-rows">1,204,590 rows</div>
+            <div class="opt1-table-updated">Last updated 1h ago</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="opt1-filter-card">
+        <div class="opt1-filter-row">
+          <div class="opt1-filter-group">
+            <div class="fi-label">Date From</div>
+            <input class="fi" type="date" value="2026-03-01" />
+          </div>
+          <div class="opt1-filter-group">
+            <div class="fi-label">Date To</div>
+            <input class="fi" type="date" value="2026-03-18" />
+          </div>
+          <div class="opt1-filter-group wide">
+            <div class="fi-label">User ID</div>
+            <input class="fi" type="text" placeholder="e.g. usr_48291" />
+          </div>
+          <div class="opt1-filter-group wide">
+            <div class="fi-label">Publisher</div>
+            <input class="fi" type="text" placeholder="e.g. Pragmatic Play" />
+          </div>
+          <div class="opt1-filter-group">
+            <div class="fi-label">Integration</div>
+            <select class="fi">
+              <option value="">All</option>
+              <option>3rd Party</option>
+              <option>Only on Stake</option>
+              <option>Stake Engine</option>
+            </select>
+          </div>
+          <div class="opt1-filter-group">
+            <div class="fi-label">Market</div>
+            <select class="fi">
+              <option>stake.com</option>
+              <option>stake.dk</option>
+              <option>stake.us</option>
+              <option>stake.ca</option>
+            </select>
+          </div>
+          <div class="opt1-filter-group fixed" style="padding-top:14px;">
+            <button class="run-btn">▶&nbsp; Run Query</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results table card -->
+      <div class="opt1-results-card">
+        <div class="opt1-results-topstrip">
+          <div class="results-count"><span>84,210</span> results &nbsp;·&nbsp; showing rows 1–7</div>
+          <div class="pagination">
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">…</div>
+            <div class="page-btn">842</div>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="sort-active">Date <span class="sort-arrow">▼</span></th>
+              <th>Game <span class="sort-arrow">⇅</span></th>
+              <th>Publisher <span class="sort-arrow">⇅</span></th>
+              <th>User ID</th>
+              <th>Market</th>
+              <th>Integration</th>
+              <th>Wager ($) <span class="sort-arrow">⇅</span></th>
+              <th>GGR ($) <span class="sort-arrow">⇅</span></th>
+              <th>Bet Count <span class="sort-arrow">⇅</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">2026-03-18</td><td>Sweet Bonanza</td><td>Pragmatic Play</td>
+              <td class="mono">usr_48291</td><td>stake.com</td>
+              <td><span class="pill pill-blue">3rd Party</span></td>
+              <td class="mono">4,820.00</td><td class="mono">192.50</td><td class="mono">342</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-18</td><td>Mines</td><td>Stake Originals</td>
+              <td class="mono">usr_19302</td><td>stake.com</td>
+              <td><span class="pill pill-teal">Only on Stake</span></td>
+              <td class="mono">12,400.00</td><td class="mono">496.00</td><td class="mono">1,208</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-18</td><td>Crazy Time</td><td>Evolution</td>
+              <td class="mono">usr_73841</td><td>stake.dk</td>
+              <td><span class="pill pill-purple">Stake Engine</span></td>
+              <td class="mono">8,100.00</td><td class="mono">405.00</td><td class="mono">91</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-17</td><td>Gates of Olympus</td><td>Pragmatic Play</td>
+              <td class="mono">usr_55012</td><td>stake.us</td>
+              <td><span class="pill pill-blue">3rd Party</span></td>
+              <td class="mono">3,200.00</td><td class="mono">128.00</td><td class="mono">204</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-17</td><td>Dice</td><td>Stake Originals</td>
+              <td class="mono">usr_60041</td><td>stake.com</td>
+              <td><span class="pill pill-teal">Only on Stake</span></td>
+              <td class="mono">22,800.00</td><td class="mono">456.00</td><td class="mono">5,120</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-17</td><td>Lightning Roulette</td><td>Evolution</td>
+              <td class="mono">usr_30891</td><td>stake.ca</td>
+              <td><span class="pill pill-purple">Stake Engine</span></td>
+              <td class="mono">6,700.00</td><td class="mono">268.00</td><td class="mono">110</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-16</td><td>Big Bass Bonanza</td><td>Pragmatic Play</td>
+              <td class="mono">usr_92011</td><td>stake.com</td>
+              <td><span class="pill pill-blue">3rd Party</span></td>
+              <td class="mono">1,950.00</td><td class="mono">97.50</td><td class="mono">130</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- /option-canvas -->
+  </div><!-- /option-block -->
+
+  <hr class="option-divider" />
+
+  <!-- ═══════════════════════════════════════
+       OPTION 2: Split Panel
+  ════════════════════════════════════════ -->
+  <div class="option-block">
+    <div class="option-badge">Option 2: Split Panel</div>
+    <div class="option-canvas">
+
+      <!-- Dashboard header row -->
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Data Explorer</div>
+          <div class="dash-subtitle">Stakehouse API · 3 tables available</div>
+        </div>
+        <button class="export-btn">↓ &nbsp;Export</button>
+      </div>
+
+      <div class="opt2-body">
+
+        <!-- Left: Schema browser -->
+        <div class="opt2-left">
+          <div class="schema-card">
+            <div class="schema-header">Schema Browser</div>
+
+            <!-- Table 1: active, expanded -->
+            <div class="schema-table-row active">
+              <div class="schema-table-label">casino_daily_aggregation</div>
+              <div class="schema-cols">
+                <div class="schema-col-row">
+                  <span class="schema-col-name">date</span>
+                  <span class="schema-col-type">date</span>
+                </div>
+                <div class="schema-col-row">
+                  <span class="schema-col-name">game_id</span>
+                  <span class="schema-col-type">int</span>
+                </div>
+                <div class="schema-col-row">
+                  <span class="schema-col-name">user_id</span>
+                  <span class="schema-col-type">varchar</span>
+                </div>
+                <div class="schema-col-row">
+                  <span class="schema-col-name">market</span>
+                  <span class="schema-col-type">varchar</span>
+                </div>
+                <div class="schema-col-row">
+                  <span class="schema-col-name">total_wager</span>
+                  <span class="schema-col-type">decimal</span>
+                </div>
+                <div class="schema-col-row">
+                  <span class="schema-col-name">ggr</span>
+                  <span class="schema-col-type">decimal</span>
+                </div>
+                <div class="schema-col-row">
+                  <span class="schema-col-name">bet_count</span>
+                  <span class="schema-col-type">int</span>
+                </div>
+                <div class="schema-col-row">
+                  <span class="schema-col-name">integration_type</span>
+                  <span class="schema-col-type">varchar</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Table 2: collapsed -->
+            <div class="schema-table-row">
+              <div class="schema-table-label">game-kurator_game</div>
+              <div style="font-size:10px;color:#b0b5cc;font-family:'Figtree',sans-serif;margin-top:3px;">8 columns · 3,840 rows</div>
+            </div>
+
+            <!-- Table 3: collapsed -->
+            <div class="schema-table-row" style="border-bottom:none;">
+              <div class="schema-table-label">user_user</div>
+              <div style="font-size:10px;color:#b0b5cc;font-family:'Figtree',sans-serif;margin-top:3px;">5 columns · 1.2M rows</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: query builder + results -->
+        <div class="opt2-right">
+
+          <!-- SQL Query builder -->
+          <div class="query-card">
+            <div class="query-card-header">
+              <span class="query-label">Query Builder</span>
+              <button class="query-run-sm">▶ &nbsp;Run</button>
+            </div>
+            <div class="query-textarea" contenteditable="false" spellcheck="false">
+              <span class="sql-kw">SELECT</span> date, game_id, user_id, market,<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total_wager, ggr, bet_count, integration_type<br>
+              <span class="sql-kw">FROM</span> &nbsp;<span class="sql-tbl">casino_daily_aggregation</span><br>
+              <span class="sql-kw">WHERE</span> date <span class="sql-op">BETWEEN</span> <span class="sql-str">'2026-03-01'</span> <span class="sql-op">AND</span> <span class="sql-str">'2026-03-18'</span><br>
+              &nbsp;&nbsp;<span class="sql-kw">AND</span> market <span class="sql-op">=</span> <span class="sql-str">'stake.com'</span><br>
+              <span class="sql-kw">ORDER BY</span> date <span class="sql-op">DESC</span><br>
+              <span class="sql-kw">LIMIT</span> 100<span class="sql-op">;</span>
+            </div>
+          </div>
+
+          <!-- Quick stats strip -->
+          <div class="quick-stats">
+            <div class="qs-card">
+              <div class="qs-label">Total Rows</div>
+              <div class="qs-value">84,210</div>
+            </div>
+            <div class="qs-card">
+              <div class="qs-label">Avg GGR</div>
+              <div class="qs-value">$284.50</div>
+            </div>
+            <div class="qs-card">
+              <div class="qs-label">Date Range</div>
+              <div class="qs-value" style="font-size:13px;">Mar 1–18</div>
+            </div>
+            <div class="qs-card">
+              <div class="qs-label">Markets</div>
+              <div class="qs-value">4</div>
+            </div>
+          </div>
+
+          <!-- Results table with tooltip demo -->
+          <div class="opt1-results-card">
+            <div class="opt1-results-topstrip">
+              <div class="results-count"><span>84,210</span> results &nbsp;·&nbsp; showing rows 1–7</div>
+              <div class="pagination">
+                <div class="page-btn active">1</div>
+                <div class="page-btn">2</div>
+                <div class="page-btn">3</div>
+                <div class="page-btn">…</div>
+                <div class="page-btn">842</div>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="sort-active">Date <span class="sort-arrow">▼</span></th>
+                  <th>Game <span class="sort-arrow">⇅</span></th>
+                  <th>Publisher <span class="sort-arrow">⇅</span></th>
+                  <th>Market</th>
+                  <th>Integration</th>
+                  <th>Wager ($) <span class="sort-arrow">⇅</span></th>
+                  <th>GGR ($) <span class="sort-arrow">⇅</span></th>
+                  <th>Bets <span class="sort-arrow">⇅</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">2026-03-18</td><td>Sweet Bonanza</td><td>Pragmatic Play</td>
+                  <td>stake.com</td>
+                  <td>
+                    <!-- Tooltip demo on this row -->
+                    <div class="tooltip-demo" style="display:inline-block;">
+                      <span class="pill pill-blue">3rd Party</span>
+                      <div class="tooltip-bubble">
+                        <div class="tooltip-row"><span class="tooltip-dot" style="background:#4d6fff;"></span><strong>3rd Party</strong> integration</div>
+                        <div class="tooltip-row" style="color:#9ea4c1;font-size:10px;">External provider · Pragmatic Play</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono">4,820.00</td><td class="mono">192.50</td><td class="mono">342</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-03-18</td><td>Mines</td><td>Stake Originals</td>
+                  <td>stake.com</td><td><span class="pill pill-teal">Only on Stake</span></td>
+                  <td class="mono">12,400.00</td><td class="mono">496.00</td><td class="mono">1,208</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-03-18</td><td>Crazy Time</td><td>Evolution</td>
+                  <td>stake.dk</td><td><span class="pill pill-purple">Stake Engine</span></td>
+                  <td class="mono">8,100.00</td><td class="mono">405.00</td><td class="mono">91</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-03-17</td><td>Gates of Olympus</td><td>Pragmatic Play</td>
+                  <td>stake.us</td><td><span class="pill pill-blue">3rd Party</span></td>
+                  <td class="mono">3,200.00</td><td class="mono">128.00</td><td class="mono">204</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-03-17</td><td>Dice</td><td>Stake Originals</td>
+                  <td>stake.com</td><td><span class="pill pill-teal">Only on Stake</span></td>
+                  <td class="mono">22,800.00</td><td class="mono">456.00</td><td class="mono">5,120</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-03-17</td><td>Lightning Roulette</td><td>Evolution</td>
+                  <td>stake.ca</td><td><span class="pill pill-purple">Stake Engine</span></td>
+                  <td class="mono">6,700.00</td><td class="mono">268.00</td><td class="mono">110</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-03-16</td><td>Big Bass Bonanza</td><td>Pragmatic Play</td>
+                  <td>stake.com</td><td><span class="pill pill-blue">3rd Party</span></td>
+                  <td class="mono">1,950.00</td><td class="mono">97.50</td><td class="mono">130</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div><!-- /opt2-body -->
+
+    </div><!-- /option-canvas -->
+  </div><!-- /option-block -->
+
+  <hr class="option-divider" />
+
+  <!-- ═══════════════════════════════════════
+       OPTION 3: Dashboard-First
+  ════════════════════════════════════════ -->
+  <div class="option-block">
+    <div class="option-badge">Option 3: Dashboard-First</div>
+    <div class="option-canvas">
+
+      <!-- Dashboard header row -->
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Data Explorer</div>
+          <div class="dash-subtitle">Stakehouse API · 3 tables available</div>
+        </div>
+        <button class="export-btn">↓ &nbsp;Export</button>
+      </div>
+
+      <!-- KPI row -->
+      <div class="opt3-kpi-row">
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-label">Total Records</div>
+          <div class="kpi-value">84,210</div>
+          <div class="kpi-badge up">↑ 3.2% this week</div>
+        </div>
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-label">Avg Daily GGR</div>
+          <div class="kpi-value">$342K</div>
+          <div class="kpi-badge up">↑ 1.8% vs last week</div>
+        </div>
+        <div class="kpi-card kpi-purple">
+          <div class="kpi-label">Active Users</div>
+          <div class="kpi-value">12,840</div>
+          <div class="kpi-badge down">↓ 0.6% vs last week</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-label">Tables Synced</div>
+          <div class="kpi-value">3 / 3</div>
+          <div class="kpi-badge ok">✓ All up to date</div>
+        </div>
+      </div>
+
+      <!-- Mid row: bar chart + donut -->
+      <div class="opt3-mid">
+
+        <!-- Records by Day bar chart -->
+        <div class="bento-card-white">
+          <div class="bento-header">
+            <div>
+              <div class="bento-title">Records by Day</div>
+              <div class="bento-sub">Last 7 days · casino_daily_aggregation</div>
+            </div>
+            <span class="pill pill-gray" style="font-size:10px;">7d</span>
+          </div>
+          <div class="bento-body">
+            <div class="bar-chart-area">
+              <div class="bar-col">
+                <div class="bar-rect" style="height:52%;"></div>
+                <div class="bar-day-label">Mon</div>
+              </div>
+              <div class="bar-col">
+                <div class="bar-rect" style="height:68%;"></div>
+                <div class="bar-day-label">Tue</div>
+              </div>
+              <div class="bar-col">
+                <div class="bar-rect" style="height:45%;"></div>
+                <div class="bar-day-label">Wed</div>
+              </div>
+              <div class="bar-col">
+                <div class="bar-rect" style="height:80%;"></div>
+                <div class="bar-day-label">Thu</div>
+              </div>
+              <div class="bar-col">
+                <div class="bar-rect active-bar" style="height:100%;"></div>
+                <div class="bar-day-label">Fri</div>
+              </div>
+              <div class="bar-col">
+                <div class="bar-rect" style="height:92%;"></div>
+                <div class="bar-day-label">Sat</div>
+              </div>
+              <div class="bar-col">
+                <div class="bar-rect" style="height:74%;"></div>
+                <div class="bar-day-label">Sun</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:10px;">
+              <span style="font-size:10px;color:#b0b5cc;font-family:'Figtree',sans-serif;">Mar 12</span>
+              <span style="font-size:11px;color:#001bfa;font-family:'Oxanium',monospace;font-weight:600;">Peak: 14,280 rows · Mar 16</span>
+              <span style="font-size:10px;color:#b0b5cc;font-family:'Figtree',sans-serif;">Mar 18</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donut: Records by Integration Type -->
+        <div class="bento-card-white">
+          <div class="bento-header">
+            <div>
+              <div class="bento-title">Records by Integration Type</div>
+              <div class="bento-sub">All markets · Mar 1–18</div>
+            </div>
+            <span class="pill pill-gray" style="font-size:10px;">Split</span>
+          </div>
+          <div class="bento-body">
+            <div class="donut-area">
+              <div class="donut-svg-wrap">
+                <!-- SVG donut approximation -->
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                  <!-- 3rd Party: 52% blue -->
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#001bfa" stroke-width="18"
+                    stroke-dasharray="124 115" stroke-dashoffset="0" transform="rotate(-90 50 50)" />
+                  <!-- Only on Stake: 28% teal -->
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#2ff3c1" stroke-width="18"
+                    stroke-dasharray="67 172" stroke-dashoffset="-124" transform="rotate(-90 50 50)" />
+                  <!-- Stake Engine: 20% purple -->
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#807cff" stroke-width="18"
+                    stroke-dasharray="48 191" stroke-dashoffset="-191" transform="rotate(-90 50 50)" />
+                  <circle cx="50" cy="50" r="28" fill="#fff" />
+                  <text x="50" y="46" text-anchor="middle" font-family="Oxanium,monospace" font-size="13" font-weight="700" fill="#0b0c1e">84K</text>
+                  <text x="50" y="58" text-anchor="middle" font-family="Figtree,sans-serif" font-size="8" fill="#9ea4c1">records</text>
+                </svg>
+              </div>
+              <div class="donut-legend" style="flex:1;">
+                <div class="donut-legend-item">
+                  <div class="donut-dot" style="background:#001bfa;"></div>
+                  <span class="donut-legend-label">3rd Party</span>
+                  <span class="donut-legend-pct">52% · 43,789</span>
+                </div>
+                <div class="donut-legend-item">
+                  <div class="donut-dot" style="background:#2ff3c1;"></div>
+                  <span class="donut-legend-label">Only on Stake</span>
+                  <span class="donut-legend-pct">28% · 23,579</span>
+                </div>
+                <div class="donut-legend-item">
+                  <div class="donut-dot" style="background:#807cff;"></div>
+                  <span class="donut-legend-label">Stake Engine</span>
+                  <span class="donut-legend-pct">20% · 16,842</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Table browser with tabs + collapsed filters -->
+      <div class="bento-card-white">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #edf0f6;">
+          <div class="tab-row" style="border-bottom:none;flex:1;">
+            <div class="tab-item active">
+              casino_daily_aggregation
+              <span class="tab-badge">3</span>
+            </div>
+            <div class="tab-item">game-kurator_game</div>
+            <div class="tab-item">user_user</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:10px 0;">
+            <button class="filter-toggle-btn">⊟ &nbsp;Filters</button>
+            <div class="results-count" style="font-size:11.5px;"><span>84,210</span> rows</div>
+          </div>
+        </div>
+
+        <!-- Expanded filter bar (shown inline) -->
+        <div style="padding:12px 18px;border-bottom:1px solid #edf0f6;background:#fafbfe;">
+          <div class="opt1-filter-row">
+            <div class="opt1-filter-group">
+              <div class="fi-label">Date From</div>
+              <input class="fi" type="date" value="2026-03-01" />
+            </div>
+            <div class="opt1-filter-group">
+              <div class="fi-label">Date To</div>
+              <input class="fi" type="date" value="2026-03-18" />
+            </div>
+            <div class="opt1-filter-group wide">
+              <div class="fi-label">User ID</div>
+              <input class="fi" type="text" placeholder="e.g. usr_48291" />
+            </div>
+            <div class="opt1-filter-group wide">
+              <div class="fi-label">Publisher</div>
+              <input class="fi" type="text" placeholder="e.g. Pragmatic Play" />
+            </div>
+            <div class="opt1-filter-group">
+              <div class="fi-label">Integration</div>
+              <select class="fi">
+                <option value="">All</option>
+                <option>3rd Party</option>
+                <option>Only on Stake</option>
+                <option>Stake Engine</option>
+              </select>
+            </div>
+            <div class="opt1-filter-group">
+              <div class="fi-label">Market</div>
+              <select class="fi">
+                <option>stake.com</option>
+                <option>stake.dk</option>
+                <option>stake.us</option>
+                <option>stake.ca</option>
+              </select>
+            </div>
+            <div class="opt1-filter-group fixed" style="padding-top:14px;">
+              <button class="run-btn" style="padding:8px 14px;font-size:12px;">▶ &nbsp;Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="sort-active">Date <span class="sort-arrow">▼</span></th>
+              <th>Game <span class="sort-arrow">⇅</span></th>
+              <th>Publisher <span class="sort-arrow">⇅</span></th>
+              <th>User ID</th>
+              <th>Market</th>
+              <th>Integration</th>
+              <th>Wager ($) <span class="sort-arrow">⇅</span></th>
+              <th>GGR ($) <span class="sort-arrow">⇅</span></th>
+              <th>Bets <span class="sort-arrow">⇅</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">2026-03-18</td><td>Sweet Bonanza</td><td>Pragmatic Play</td>
+              <td class="mono">usr_48291</td><td>stake.com</td>
+              <td><span class="pill pill-blue">3rd Party</span></td>
+              <td class="mono">4,820.00</td><td class="mono">192.50</td><td class="mono">342</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-18</td><td>Mines</td><td>Stake Originals</td>
+              <td class="mono">usr_19302</td><td>stake.com</td>
+              <td><span class="pill pill-teal">Only on Stake</span></td>
+              <td class="mono">12,400.00</td><td class="mono">496.00</td><td class="mono">1,208</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-18</td><td>Crazy Time</td><td>Evolution</td>
+              <td class="mono">usr_73841</td><td>stake.dk</td>
+              <td><span class="pill pill-purple">Stake Engine</span></td>
+              <td class="mono">8,100.00</td><td class="mono">405.00</td><td class="mono">91</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-17</td><td>Gates of Olympus</td><td>Pragmatic Play</td>
+              <td class="mono">usr_55012</td><td>stake.us</td>
+              <td><span class="pill pill-blue">3rd Party</span></td>
+              <td class="mono">3,200.00</td><td class="mono">128.00</td><td class="mono">204</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-17</td><td>Dice</td><td>Stake Originals</td>
+              <td class="mono">usr_60041</td><td>stake.com</td>
+              <td><span class="pill pill-teal">Only on Stake</span></td>
+              <td class="mono">22,800.00</td><td class="mono">456.00</td><td class="mono">5,120</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-17</td><td>Lightning Roulette</td><td>Evolution</td>
+              <td class="mono">usr_30891</td><td>stake.ca</td>
+              <td><span class="pill pill-purple">Stake Engine</span></td>
+              <td class="mono">6,700.00</td><td class="mono">268.00</td><td class="mono">110</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-03-16</td><td>Big Bass Bonanza</td><td>Pragmatic Play</td>
+              <td class="mono">usr_92011</td><td>stake.com</td>
+              <td><span class="pill pill-blue">3rd Party</span></td>
+              <td class="mono">1,950.00</td><td class="mono">97.50</td><td class="mono">130</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Table footer with pagination -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid #edf0f6;background:#fafbfe;">
+          <div class="results-count">Showing <span>7</span> of 84,210 rows</div>
+          <div class="pagination">
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">…</div>
+            <div class="page-btn">842</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /option-canvas -->
+  </div><!-- /option-block -->
+
+</body>
+</html>

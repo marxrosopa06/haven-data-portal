@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Statistics Tool — Wireframe V5 Bold Accent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0f2f5;
+    font-family: 'Raleway', sans-serif;
+    color: #131333;
+    padding: 48px 24px 80px;
+  }
+
+  h1.page-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    text-align: center;
+    color: #131333;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  p.page-subtitle {
+    font-size: 15px;
+    font-weight: 400;
+    color: #6b7280;
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* ── Variation shell ── */
+  .variation {
+    background: #edf0f4;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 6px 32px rgba(0,0,0,0.09);
+    border: 1px solid #dde1e9;
+    height: 700px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .variation-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+
+  .variation-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #001bfa;
+    color: #fff;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+
+  .variation-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #131333;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Shared query area ── */
+  .query-area {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    flex-shrink: 0;
+  }
+
+  .query-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #001bfa;
+    margin-bottom: 8px;
+  }
+
+  .query-textarea {
+    width: 100%;
+    background: #f5f6fa;
+    border: 1.5px solid #e2e5ef;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #131333;
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+  }
+
+  .analyse-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    background: #001bfa;
+    color: #fff;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    padding: 13px 0;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* ── Analysis type badge ── */
+  .analysis-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #131333;
+    color: #2ff3c1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  /* ── Chart card (shared shell) ── */
+  .chart-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* The SVG area chart fills full card */
+  .chart-svg-wrap {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+  }
+
+  .chart-svg-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Y axis labels */
+  .chart-y-labels {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 0 28px;
+    pointer-events: none;
+  }
+
+  .chart-y-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: #9ba3c0;
+    text-align: right;
+    padding-right: 8px;
+  }
+
+  /* X axis labels */
+  .chart-x-labels {
+    position: absolute;
+    bottom: 0;
+    left: 48px;
+    right: 0;
+    height: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 12px 6px;
+    pointer-events: none;
+  }
+
+  .chart-x-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: #9ba3c0;
+  }
+
+  /* Grid lines (drawn via SVG in each variant) */
+
+  /* ── Stat pill ── */
+  .stat-pill {
+    background: #edf0f4;
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-pill-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #131333;
+    letter-spacing: -0.3px;
+  }
+
+  .stat-pill-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #9ba3c0;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── Interpretation bar ── */
+  .interp-bar {
+    background: #f5f6fa;
+    border-top: 1px solid #e8eaf2;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #6b7280;
+    line-height: 1.5;
+    flex-shrink: 0;
+  }
+
+  .interp-bar strong {
+    color: #001bfa;
+    font-weight: 700;
+  }
+
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Statistics Tool — V5 Bold Accent</h1>
+<p class="page-subtitle">4 layout variations · Area chart as hero · Raleway · #001bfa active</p>
+
+<div class="wrapper">
+
+  <!-- ══════════════════════════════════════════════
+       LAYOUT A: Chart Below, Stats Overlay
+  ══════════════════════════════════════════════ -->
+  <div class="variation" id="layout-a">
+
+    <div class="variation-header">
+      <span class="variation-badge">Layout A</span>
+      <span class="variation-title">Chart Below, Stats Overlay</span>
+    </div>
+
+    <!-- Query area -->
+    <div class="query-area" style="margin-bottom:12px;">
+      <div class="query-label">✦ Claude Analyser</div>
+      <textarea class="query-textarea" rows="2" readonly>Analyse the correlation between daily active users and GGR over the past 12 months across all markets</textarea>
+      <button class="analyse-btn">Analyse →</button>
+    </div>
+
+    <!-- Row: badge left, spacer -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-shrink:0;">
+      <span class="analysis-type-badge">⬡ Correlation Analysis</span>
+      <span style="font-size:11px;font-weight:500;color:#9ba3c0;">12-month window · All markets</span>
+    </div>
+
+    <!-- Chart card fills remaining height with overlaid stats -->
+    <div class="chart-card" style="flex:1;min-height:0;">
+
+      <!-- Floating stats overlay: top-right -->
+      <div style="position:absolute;top:14px;right:14px;z-index:10;display:flex;flex-direction:column;gap:8px;">
+        <div style="background:rgba(255,255,255,0.92);backdrop-filter:blur(4px);border:1.5px solid #e2e5ef;border-radius:12px;padding:10px 16px;min-width:110px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+          <div style="font-size:22px;font-weight:700;color:#001bfa;letter-spacing:-0.5px;line-height:1;">0.847</div>
+          <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;">Pearson r</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.92);backdrop-filter:blur(4px);border:1.5px solid #e2e5ef;border-radius:12px;padding:10px 16px;min-width:110px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+          <div style="font-size:22px;font-weight:700;color:#2ff3c1;letter-spacing:-0.5px;line-height:1;">&lt;0.001</div>
+          <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;">p-value</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.92);backdrop-filter:blur(4px);border:1.5px solid #e2e5ef;border-radius:12px;padding:10px 16px;min-width:110px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+          <div style="font-size:22px;font-weight:700;color:#807cff;letter-spacing:-0.5px;line-height:1;">71.7%</div>
+          <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;">R² explained</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.92);backdrop-filter:blur(4px);border:1.5px solid #e2e5ef;border-radius:12px;padding:10px 16px;min-width:110px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+          <div style="font-size:22px;font-weight:700;color:#131333;letter-spacing:-0.5px;line-height:1;">84</div>
+          <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;">n observations</div>
+        </div>
+      </div>
+
+      <!-- Chart SVG fills all space -->
+      <div class="chart-svg-wrap">
+        <svg viewBox="0 0 900 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+          <defs>
+            <linearGradient id="aGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#001bfa" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#001bfa" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="aGrad2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#807cff" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#807cff" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid lines -->
+          <line x1="60" y1="40" x2="880" y2="40" stroke="#f0f2f5" stroke-width="1"/>
+          <line x1="60" y1="130" x2="880" y2="130" stroke="#f0f2f5" stroke-width="1"/>
+          <line x1="60" y1="220" x2="880" y2="220" stroke="#f0f2f5" stroke-width="1"/>
+          <line x1="60" y1="310" x2="880" y2="310" stroke="#f0f2f5" stroke-width="1"/>
+          <!-- Area fill (GGR) -->
+          <path d="M60,310 C110,295 160,280 220,240 C270,210 310,190 360,160 C410,130 450,110 510,95 C560,80 610,75 660,70 C710,65 750,60 800,55 C830,52 860,50 880,48 L880,380 L60,380 Z"
+                fill="url(#aGrad)"/>
+          <!-- Area fill (Active Users) -->
+          <path d="M60,340 C110,325 160,310 220,275 C270,248 310,228 360,195 C410,168 450,145 510,128 C560,115 610,108 660,100 C710,94 750,88 800,82 C830,78 860,74 880,72 L880,380 L60,380 Z"
+                fill="url(#aGrad2)"/>
+          <!-- Line (GGR) -->
+          <path d="M60,310 C110,295 160,280 220,240 C270,210 310,190 360,160 C410,130 450,110 510,95 C560,80 610,75 660,70 C710,65 750,60 800,55 C830,52 860,50 880,48"
+                fill="none" stroke="#001bfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Line (Active Users) -->
+          <path d="M60,340 C110,325 160,310 220,275 C270,248 310,228 360,195 C410,168 450,145 510,128 C560,115 610,108 660,100 C710,94 750,88 800,82 C830,78 860,74 880,72"
+                fill="none" stroke="#807cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Dots at end -->
+          <circle cx="880" cy="48" r="5" fill="#001bfa"/>
+          <circle cx="880" cy="72" r="5" fill="#807cff"/>
+          <!-- X labels -->
+          <text x="60" y="395" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Mar</text>
+          <text x="170" y="395" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Apr</text>
+          <text x="280" y="395" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">May</text>
+          <text x="390" y="395" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Jun</text>
+          <text x="500" y="395" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Jul</text>
+          <text x="610" y="395" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Aug</text>
+          <text x="720" y="395" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Sep</text>
+          <text x="830" y="395" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Oct</text>
+          <!-- Y labels -->
+          <text x="50" y="44" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">5M</text>
+          <text x="50" y="134" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">4M</text>
+          <text x="50" y="224" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">3M</text>
+          <text x="50" y="314" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">2M</text>
+          <!-- Legend -->
+          <rect x="62" y="14" width="10" height="4" rx="2" fill="#001bfa"/>
+          <text x="76" y="20" fill="#6b7280" font-family="Raleway,sans-serif" font-size="11" font-weight="500">GGR ($)</text>
+          <rect x="140" y="14" width="10" height="4" rx="2" fill="#807cff"/>
+          <text x="154" y="20" fill="#6b7280" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Active Users</text>
+        </svg>
+      </div>
+
+      <!-- Interpretation bar at bottom -->
+      <div class="interp-bar">
+        <strong>Strong positive correlation detected.</strong> A 1% increase in daily active users is associated with a <strong>$18,400</strong> increase in GGR. Relationship is statistically significant at the 99.9% confidence level.
+      </div>
+
+    </div>
+  </div><!-- /Layout A -->
+
+
+  <!-- ══════════════════════════════════════════════
+       LAYOUT B: Stats Strip + Full Chart
+  ══════════════════════════════════════════════ -->
+  <div class="variation" id="layout-b">
+
+    <div class="variation-header">
+      <span class="variation-badge">Layout B</span>
+      <span class="variation-title">Stats Strip + Full Chart</span>
+    </div>
+
+    <!-- Query area -->
+    <div class="query-area" style="margin-bottom:12px;">
+      <div class="query-label">✦ Claude Analyser</div>
+      <textarea class="query-textarea" rows="2" readonly>Show me the trend of GGR vs active users over the last 12 months broken down by month</textarea>
+      <button class="analyse-btn">Analyse →</button>
+    </div>
+
+    <!-- Stats strip: thin horizontal pills -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-shrink:0;flex-wrap:nowrap;">
+      <span class="analysis-type-badge" style="flex-shrink:0;">⬡ Correlation</span>
+      <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #e2e5ef;border-radius:10px;padding:7px 16px;flex:1;justify-content:space-around;box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+        <div style="display:flex;align-items:baseline;gap:5px;">
+          <span style="font-size:16px;font-weight:700;color:#001bfa;letter-spacing:-0.4px;">r = 0.847</span>
+          <span style="font-size:10px;font-weight:600;color:#9ba3c0;text-transform:uppercase;letter-spacing:0.06em;">Pearson</span>
+        </div>
+        <div style="width:1px;height:20px;background:#e2e5ef;"></div>
+        <div style="display:flex;align-items:baseline;gap:5px;">
+          <span style="font-size:16px;font-weight:700;color:#2ff3c1;letter-spacing:-0.4px;">p &lt; 0.001</span>
+          <span style="font-size:10px;font-weight:600;color:#9ba3c0;text-transform:uppercase;letter-spacing:0.06em;">sig.</span>
+        </div>
+        <div style="width:1px;height:20px;background:#e2e5ef;"></div>
+        <div style="display:flex;align-items:baseline;gap:5px;">
+          <span style="font-size:16px;font-weight:700;color:#807cff;letter-spacing:-0.4px;">R² = 0.717</span>
+          <span style="font-size:10px;font-weight:600;color:#9ba3c0;text-transform:uppercase;letter-spacing:0.06em;">explained</span>
+        </div>
+        <div style="width:1px;height:20px;background:#e2e5ef;"></div>
+        <div style="display:flex;align-items:baseline;gap:5px;">
+          <span style="font-size:16px;font-weight:700;color:#131333;letter-spacing:-0.4px;">n = 84</span>
+          <span style="font-size:10px;font-weight:600;color:#9ba3c0;text-transform:uppercase;letter-spacing:0.06em;">obs.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart fills everything below -->
+    <div class="chart-card" style="flex:1;min-height:0;">
+      <div class="chart-svg-wrap">
+        <svg viewBox="0 0 900 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+          <defs>
+            <linearGradient id="bGrad1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#001bfa" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#001bfa" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="bGrad2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2ff3c1" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#2ff3c1" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid -->
+          <line x1="60" y1="40" x2="880" y2="40" stroke="#f0f2f5" stroke-width="1.5"/>
+          <line x1="60" y1="140" x2="880" y2="140" stroke="#f0f2f5" stroke-width="1.5"/>
+          <line x1="60" y1="240" x2="880" y2="240" stroke="#f0f2f5" stroke-width="1.5"/>
+          <line x1="60" y1="340" x2="880" y2="340" stroke="#f0f2f5" stroke-width="1.5"/>
+          <!-- Vertical month dividers -->
+          <line x1="160" y1="30" x2="160" y2="370" stroke="#f5f6fa" stroke-width="1"/>
+          <line x1="260" y1="30" x2="260" y2="370" stroke="#f5f6fa" stroke-width="1"/>
+          <line x1="360" y1="30" x2="360" y2="370" stroke="#f5f6fa" stroke-width="1"/>
+          <line x1="460" y1="30" x2="460" y2="370" stroke="#f5f6fa" stroke-width="1"/>
+          <line x1="560" y1="30" x2="560" y2="370" stroke="#f5f6fa" stroke-width="1"/>
+          <line x1="660" y1="30" x2="660" y2="370" stroke="#f5f6fa" stroke-width="1"/>
+          <line x1="760" y1="30" x2="760" y2="370" stroke="#f5f6fa" stroke-width="1"/>
+          <!-- Area GGR -->
+          <path d="M60,340 C100,320 140,300 200,265 C250,238 290,215 350,185 C400,160 450,140 510,118 C560,100 610,88 660,75 C710,63 750,57 800,52 C840,48 870,46 880,45 L880,390 L60,390 Z"
+                fill="url(#bGrad1)"/>
+          <!-- Area Teal -->
+          <path d="M60,355 C100,340 140,322 200,292 C250,268 290,248 350,215 C400,190 450,168 510,148 C560,132 610,120 660,108 C710,98 750,92 800,86 C840,82 870,80 880,79 L880,390 L60,390 Z"
+                fill="url(#bGrad2)"/>
+          <!-- Line GGR -->
+          <path d="M60,340 C100,320 140,300 200,265 C250,238 290,215 350,185 C400,160 450,140 510,118 C560,100 610,88 660,75 C710,63 750,57 800,52 C840,48 870,46 880,45"
+                fill="none" stroke="#001bfa" stroke-width="3" stroke-linecap="round"/>
+          <!-- Line Teal -->
+          <path d="M60,355 C100,340 140,322 200,292 C250,268 290,248 350,215 C400,190 450,168 510,148 C560,132 610,120 660,108 C710,98 750,92 800,86 C840,82 870,80 880,79"
+                fill="none" stroke="#2ff3c1" stroke-width="3" stroke-linecap="round"/>
+          <!-- End dots -->
+          <circle cx="880" cy="45" r="5" fill="#001bfa"/>
+          <circle cx="880" cy="79" r="5" fill="#2ff3c1"/>
+          <!-- X Labels -->
+          <text x="60" y="408" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Mar</text>
+          <text x="160" y="408" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Apr</text>
+          <text x="260" y="408" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">May</text>
+          <text x="360" y="408" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Jun</text>
+          <text x="460" y="408" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Jul</text>
+          <text x="560" y="408" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Aug</text>
+          <text x="660" y="408" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Sep</text>
+          <text x="760" y="408" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Oct</text>
+          <text x="860" y="408" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Nov</text>
+          <!-- Y Labels -->
+          <text x="52" y="44" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">5M</text>
+          <text x="52" y="144" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">4M</text>
+          <text x="52" y="244" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">3M</text>
+          <text x="52" y="344" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">2M</text>
+          <!-- Legend -->
+          <rect x="62" y="14" width="12" height="4" rx="2" fill="#001bfa"/>
+          <text x="78" y="20" fill="#6b7280" font-family="Raleway,sans-serif" font-size="11" font-weight="500">GGR</text>
+          <rect x="120" y="14" width="12" height="4" rx="2" fill="#2ff3c1"/>
+          <text x="136" y="20" fill="#6b7280" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Active Users</text>
+        </svg>
+      </div>
+
+      <!-- Collapsible interpretation header -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:#f5f6fa;border-top:1px solid #e8eaf2;flex-shrink:0;cursor:pointer;">
+        <span style="font-size:12px;font-weight:700;color:#131333;letter-spacing:0.02em;">✦ Interpretation</span>
+        <span style="font-size:12px;color:#9ba3c0;font-weight:600;">▾</span>
+      </div>
+    </div>
+
+  </div><!-- /Layout B -->
+
+
+  <!-- ══════════════════════════════════════════════
+       LAYOUT C: Hero Stat + Chart Split
+  ══════════════════════════════════════════════ -->
+  <div class="variation" id="layout-c">
+
+    <div class="variation-header">
+      <span class="variation-badge">Layout C</span>
+      <span class="variation-title">Hero Stat + Chart Split</span>
+    </div>
+
+    <!-- Query area -->
+    <div class="query-area" style="margin-bottom:12px;">
+      <div class="query-label">✦ Claude Analyser</div>
+      <textarea class="query-textarea" rows="2" readonly>What is the relationship strength between GGR and daily active users on stake.com?</textarea>
+      <button class="analyse-btn">Analyse →</button>
+    </div>
+
+    <!-- Row with badge -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-shrink:0;">
+      <span class="analysis-type-badge">⬡ Pearson Correlation</span>
+      <span style="font-size:11px;font-weight:500;color:#9ba3c0;">stake.com · Mar 2025 – Feb 2026</span>
+    </div>
+
+    <!-- Main split row -->
+    <div style="display:flex;gap:12px;flex:1;min-height:0;">
+
+      <!-- Left: hero stat panel (25%) -->
+      <div style="width:25%;flex-shrink:0;display:flex;flex-direction:column;gap:10px;">
+
+        <!-- Hero stat -->
+        <div style="background:#fff;border-radius:16px;padding:20px 18px;box-shadow:0 2px 12px rgba(0,0,0,0.06);text-align:center;flex-shrink:0;">
+          <div style="font-size:11px;font-weight:700;color:#9ba3c0;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">Pearson r</div>
+          <div style="font-size:56px;font-weight:700;color:#001bfa;line-height:1;letter-spacing:-2px;">0.847</div>
+          <div style="margin-top:10px;">
+            <div style="height:6px;background:#edf0f4;border-radius:999px;overflow:hidden;">
+              <div style="height:100%;width:84.7%;background:linear-gradient(90deg,#001bfa,#807cff);border-radius:999px;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px;">
+              <span style="font-size:10px;color:#9ba3c0;font-weight:500;">−1</span>
+              <span style="font-size:10px;color:#9ba3c0;font-weight:500;">+1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 smaller stats -->
+        <div style="background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,0.06);display:flex;flex-direction:column;gap:14px;flex:1;">
+          <div>
+            <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">p-value</div>
+            <div style="font-size:24px;font-weight:700;color:#2ff3c1;letter-spacing:-0.5px;">&lt; 0.001</div>
+            <div style="font-size:11px;color:#9ba3c0;font-weight:400;margin-top:2px;">Highly significant</div>
+          </div>
+          <div style="height:1px;background:#f0f2f5;"></div>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">R² coefficient</div>
+            <div style="font-size:24px;font-weight:700;color:#807cff;letter-spacing:-0.5px;">0.717</div>
+            <div style="font-size:11px;color:#9ba3c0;font-weight:400;margin-top:2px;">71.7% variance explained</div>
+          </div>
+          <div style="height:1px;background:#f0f2f5;"></div>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">Observations</div>
+            <div style="font-size:24px;font-weight:700;color:#131333;letter-spacing:-0.5px;">n = 84</div>
+            <div style="font-size:11px;color:#9ba3c0;font-weight:400;margin-top:2px;">Daily data points</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: chart (75%) -->
+      <div class="chart-card" style="flex:1;min-height:0;">
+        <div class="chart-svg-wrap">
+          <svg viewBox="0 0 700 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+            <defs>
+              <linearGradient id="cGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#001bfa" stop-opacity="0.30"/>
+                <stop offset="100%" stop-color="#001bfa" stop-opacity="0.02"/>
+              </linearGradient>
+              <linearGradient id="cGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#807cff" stop-opacity="0.20"/>
+                <stop offset="100%" stop-color="#807cff" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid -->
+            <line x1="52" y1="40" x2="685" y2="40" stroke="#f0f2f5" stroke-width="1.5"/>
+            <line x1="52" y1="130" x2="685" y2="130" stroke="#f0f2f5" stroke-width="1.5"/>
+            <line x1="52" y1="220" x2="685" y2="220" stroke="#f0f2f5" stroke-width="1.5"/>
+            <line x1="52" y1="310" x2="685" y2="310" stroke="#f0f2f5" stroke-width="1.5"/>
+            <!-- Area fills -->
+            <path d="M52,308 C110,285 170,260 230,225 C285,196 330,170 390,145 C440,123 490,105 545,90 C590,78 635,68 665,58 L665,370 L52,370 Z"
+                  fill="url(#cGrad1)"/>
+            <path d="M52,330 C110,310 170,288 230,255 C285,228 330,205 390,178 C440,155 490,135 545,120 C590,108 635,96 665,88 L665,370 L52,370 Z"
+                  fill="url(#cGrad2)"/>
+            <!-- Lines -->
+            <path d="M52,308 C110,285 170,260 230,225 C285,196 330,170 390,145 C440,123 490,105 545,90 C590,78 635,68 665,58"
+                  fill="none" stroke="#001bfa" stroke-width="3" stroke-linecap="round"/>
+            <path d="M52,330 C110,310 170,288 230,255 C285,228 330,205 390,178 C440,155 490,135 545,120 C590,108 635,96 665,88"
+                  fill="none" stroke="#807cff" stroke-width="3" stroke-linecap="round"/>
+            <!-- End dots -->
+            <circle cx="665" cy="58" r="5" fill="#001bfa"/>
+            <circle cx="665" cy="88" r="5" fill="#807cff"/>
+            <!-- X labels -->
+            <text x="52" y="390" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Mar</text>
+            <text x="155" y="390" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">May</text>
+            <text x="258" y="390" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Jul</text>
+            <text x="360" y="390" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Sep</text>
+            <text x="462" y="390" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Nov</text>
+            <text x="563" y="390" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Jan</text>
+            <text x="665" y="390" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Feb</text>
+            <!-- Y labels -->
+            <text x="44" y="44" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">5M</text>
+            <text x="44" y="134" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">4M</text>
+            <text x="44" y="224" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">3M</text>
+            <text x="44" y="314" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">2M</text>
+            <!-- Legend -->
+            <rect x="56" y="14" width="12" height="4" rx="2" fill="#001bfa"/>
+            <text x="72" y="20" fill="#6b7280" font-family="Raleway,sans-serif" font-size="11" font-weight="500">GGR ($)</text>
+            <rect x="130" y="14" width="12" height="4" rx="2" fill="#807cff"/>
+            <text x="146" y="20" fill="#6b7280" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Active Users</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interpretation full width below -->
+    <div style="background:#fff;border-radius:14px;padding:14px 20px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05);flex-shrink:0;">
+      <div style="display:flex;align-items:flex-start;gap:12px;">
+        <div style="width:4px;flex-shrink:0;background:#001bfa;border-radius:2px;align-self:stretch;"></div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#001bfa;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">Interpretation</div>
+          <div style="font-size:13px;font-weight:400;color:#6b7280;line-height:1.6;">
+            The analysis reveals a <strong style="color:#131333;">strong positive correlation (r = 0.847)</strong> between daily active users and GGR on stake.com. The model explains <strong style="color:#131333;">71.7% of variance</strong> in GGR, suggesting active user counts are a reliable leading indicator. The relationship is statistically significant with near-zero probability of occurring by chance.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /Layout C -->
+
+
+  <!-- ══════════════════════════════════════════════
+       LAYOUT D: Tabbed Results
+  ══════════════════════════════════════════════ -->
+  <div class="variation" id="layout-d">
+
+    <div class="variation-header">
+      <span class="variation-badge">Layout D</span>
+      <span class="variation-title">Tabbed Results</span>
+    </div>
+
+    <!-- Query area -->
+    <div class="query-area" style="margin-bottom:12px;">
+      <div class="query-label">✦ Claude Analyser</div>
+      <textarea class="query-textarea" rows="2" readonly>Compare GGR correlation strength across all markets and identify the strongest predictor</textarea>
+      <button class="analyse-btn">Analyse →</button>
+    </div>
+
+    <!-- Tab bar -->
+    <div style="display:flex;align-items:center;gap:0;margin-bottom:10px;flex-shrink:0;background:#fff;border-radius:12px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,0.06);width:fit-content;">
+      <!-- Active: Chart -->
+      <button style="display:flex;align-items:center;gap:6px;padding:8px 20px;background:#001bfa;color:#fff;font-family:'Raleway',sans-serif;font-weight:700;font-size:13px;border:none;border-radius:9px;cursor:pointer;letter-spacing:0.02em;">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <polyline points="1,11 4,6 7,8 10,3 13,5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        Chart
+      </button>
+      <!-- Statistics tab -->
+      <button style="display:flex;align-items:center;gap:6px;padding:8px 20px;background:transparent;color:#6b7280;font-family:'Raleway',sans-serif;font-weight:600;font-size:13px;border:none;border-radius:9px;cursor:pointer;letter-spacing:0.02em;">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <rect x="1" y="7" width="3" height="6" rx="1" fill="#9ba3c0"/>
+          <rect x="5.5" y="4" width="3" height="9" rx="1" fill="#9ba3c0"/>
+          <rect x="10" y="1" width="3" height="12" rx="1" fill="#9ba3c0"/>
+        </svg>
+        Statistics
+      </button>
+      <!-- Interpretation tab -->
+      <button style="display:flex;align-items:center;gap:6px;padding:8px 20px;background:transparent;color:#6b7280;font-family:'Raleway',sans-serif;font-weight:600;font-size:13px;border:none;border-radius:9px;cursor:pointer;letter-spacing:0.02em;">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="7" cy="7" r="6" stroke="#9ba3c0" stroke-width="1.6" fill="none"/>
+          <line x1="7" y1="6" x2="7" y2="10" stroke="#9ba3c0" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="7" cy="4" r="0.8" fill="#9ba3c0"/>
+        </svg>
+        Interpretation
+      </button>
+    </div>
+
+    <!-- Active tab content: Chart fills all remaining space -->
+    <div style="display:flex;gap:12px;flex:1;min-height:0;">
+
+      <!-- Main chart (active tab) -->
+      <div class="chart-card" style="flex:1;min-height:0;">
+        <!-- Chart title overlay -->
+        <div style="position:absolute;top:16px;left:20px;z-index:5;">
+          <div style="font-size:13px;font-weight:700;color:#131333;letter-spacing:0.01em;">GGR vs Active Users · All Markets</div>
+          <div style="font-size:11px;font-weight:400;color:#9ba3c0;margin-top:2px;">Correlation Analysis · 12-month window</div>
+        </div>
+        <!-- r badge overlay -->
+        <div style="position:absolute;top:16px;right:20px;z-index:5;background:#001bfa;color:#fff;font-family:'Raleway',sans-serif;font-weight:700;font-size:13px;padding:6px 16px;border-radius:999px;">
+          r = 0.847
+        </div>
+        <div class="chart-svg-wrap">
+          <svg viewBox="0 0 900 440" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+            <defs>
+              <linearGradient id="dGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#001bfa" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#001bfa" stop-opacity="0.02"/>
+              </linearGradient>
+              <linearGradient id="dGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2ff3c1" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#2ff3c1" stop-opacity="0.02"/>
+              </linearGradient>
+              <linearGradient id="dGrad3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#807cff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#807cff" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid -->
+            <line x1="60" y1="70" x2="880" y2="70" stroke="#f0f2f5" stroke-width="1.5"/>
+            <line x1="60" y1="160" x2="880" y2="160" stroke="#f0f2f5" stroke-width="1.5"/>
+            <line x1="60" y1="250" x2="880" y2="250" stroke="#f0f2f5" stroke-width="1.5"/>
+            <line x1="60" y1="340" x2="880" y2="340" stroke="#f0f2f5" stroke-width="1.5"/>
+            <!-- Area stake.com -->
+            <path d="M60,338 C120,316 180,290 250,255 C310,226 360,200 430,170 C490,144 550,122 620,102 C680,85 740,74 810,65 C850,60 875,57 880,56 L880,410 L60,410 Z"
+                  fill="url(#dGrad1)"/>
+            <!-- Area stake.dk -->
+            <path d="M60,352 C120,334 180,312 250,280 C310,253 360,230 430,204 C490,182 550,162 620,144 C680,129 740,118 810,108 C850,103 875,100 880,99 L880,410 L60,410 Z"
+                  fill="url(#dGrad2)"/>
+            <!-- Area stake.us -->
+            <path d="M60,362 C120,346 180,328 250,300 C310,276 360,256 430,232 C490,212 550,195 620,178 C680,164 740,153 810,143 C850,138 875,135 880,134 L880,410 L60,410 Z"
+                  fill="url(#dGrad3)"/>
+            <!-- Lines -->
+            <path d="M60,338 C120,316 180,290 250,255 C310,226 360,200 430,170 C490,144 550,122 620,102 C680,85 740,74 810,65 C850,60 875,57 880,56"
+                  fill="none" stroke="#001bfa" stroke-width="3" stroke-linecap="round"/>
+            <path d="M60,352 C120,334 180,312 250,280 C310,253 360,230 430,204 C490,182 550,162 620,144 C680,129 740,118 810,108 C850,103 875,100 880,99"
+                  fill="none" stroke="#2ff3c1" stroke-width="3" stroke-linecap="round"/>
+            <path d="M60,362 C120,346 180,328 250,300 C310,276 360,256 430,232 C490,212 550,195 620,178 C680,164 740,153 810,143 C850,138 875,135 880,134"
+                  fill="none" stroke="#807cff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6,4"/>
+            <!-- End dots -->
+            <circle cx="880" cy="56" r="5" fill="#001bfa"/>
+            <circle cx="880" cy="99" r="5" fill="#2ff3c1"/>
+            <circle cx="880" cy="134" r="4" fill="#807cff"/>
+            <!-- X labels -->
+            <text x="60" y="428" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Mar</text>
+            <text x="185" y="428" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">May</text>
+            <text x="310" y="428" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Jul</text>
+            <text x="435" y="428" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Sep</text>
+            <text x="560" y="428" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Nov</text>
+            <text x="685" y="428" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Jan</text>
+            <text x="810" y="428" text-anchor="middle" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">Feb</text>
+            <!-- Y labels -->
+            <text x="52" y="74" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">5M</text>
+            <text x="52" y="164" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">4M</text>
+            <text x="52" y="254" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">3M</text>
+            <text x="52" y="344" text-anchor="end" fill="#9ba3c0" font-family="Raleway,sans-serif" font-size="11" font-weight="500">2M</text>
+            <!-- Legend -->
+            <rect x="62" y="52" width="12" height="4" rx="2" fill="#001bfa"/>
+            <text x="78" y="58" fill="#6b7280" font-family="Raleway,sans-serif" font-size="11" font-weight="500">stake.com</text>
+            <rect x="148" y="52" width="12" height="4" rx="2" fill="#2ff3c1"/>
+            <text x="164" y="58" fill="#6b7280" font-family="Raleway,sans-serif" font-size="11" font-weight="500">stake.dk</text>
+            <line x1="228" y1="54" x2="240" y2="54" stroke="#807cff" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="246" y="58" fill="#6b7280" font-family="Raleway,sans-serif" font-size="11" font-weight="500">stake.us</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Statistics tab preview panel (right side, smaller) -->
+      <div style="width:210px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;">
+        <!-- Preview label -->
+        <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.1em;text-transform:uppercase;flex-shrink:0;padding-left:2px;">
+          ← Statistics tab preview
+        </div>
+        <!-- 2x2 stat cards grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;align-content:start;">
+          <!-- Pearson r -->
+          <div style="background:#fff;border-radius:12px;padding:14px 12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #001bfa;">
+            <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">Pearson r</div>
+            <div style="font-size:28px;font-weight:700;color:#001bfa;line-height:1;letter-spacing:-0.8px;">0.847</div>
+            <div style="margin-top:8px;height:3px;background:#edf0f4;border-radius:999px;overflow:hidden;">
+              <div style="height:100%;width:84.7%;background:#001bfa;border-radius:999px;"></div>
+            </div>
+          </div>
+          <!-- p-value -->
+          <div style="background:#fff;border-radius:12px;padding:14px 12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #2ff3c1;">
+            <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">p-value</div>
+            <div style="font-size:20px;font-weight:700;color:#2ff3c1;line-height:1;letter-spacing:-0.5px;">&lt; 0.001</div>
+            <div style="font-size:10px;color:#9ba3c0;font-weight:400;margin-top:6px;">99.9% confidence</div>
+          </div>
+          <!-- R² -->
+          <div style="background:#fff;border-radius:12px;padding:14px 12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #807cff;">
+            <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">R² coefficient</div>
+            <div style="font-size:28px;font-weight:700;color:#807cff;line-height:1;letter-spacing:-0.8px;">0.717</div>
+            <div style="margin-top:8px;height:3px;background:#edf0f4;border-radius:999px;overflow:hidden;">
+              <div style="height:100%;width:71.7%;background:#807cff;border-radius:999px;"></div>
+            </div>
+          </div>
+          <!-- n -->
+          <div style="background:#fff;border-radius:12px;padding:14px 12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:3px solid #131333;">
+            <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">Observations</div>
+            <div style="font-size:28px;font-weight:700;color:#131333;line-height:1;letter-spacing:-0.8px;">84</div>
+            <div style="font-size:10px;color:#9ba3c0;font-weight:400;margin-top:6px;">Daily data points</div>
+          </div>
+        </div>
+
+        <!-- Interpretation tab preview -->
+        <div style="background:#fff;border-radius:12px;padding:14px 12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);flex-shrink:0;">
+          <div style="font-size:10px;font-weight:700;color:#9ba3c0;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">← Interpretation tab</div>
+          <div style="font-size:11px;font-weight:400;color:#6b7280;line-height:1.55;">
+            Strong positive correlation detected. stake.com shows the highest predictive relationship between active users and GGR.
+          </div>
+          <div style="margin-top:10px;display:flex;align-items:center;gap:6px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#001bfa;flex-shrink:0;"></div>
+            <span style="font-size:10px;font-weight:600;color:#001bfa;">View full interpretation →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /Layout D -->
+
+</div><!-- /wrapper -->
+
+</body>
+</html>

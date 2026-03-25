@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greeting Typography — 18 Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f0f2f5;
+      font-family: 'Raleway', sans-serif;
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+    }
+    .page-title {
+      text-align: center;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+    .card-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #001bfa;
+      color: #ffffff;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      border-radius: 5px;
+      padding: 2px 7px;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    .label-desc {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: #9ca3af;
+      letter-spacing: 0.01em;
+    }
+    .topbar {
+      height: 65px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      overflow: hidden;
+    }
+    .greeting-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      color: #6b7280;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      background: #001bfa;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="page-title">Greeting Typography — 18 Options — Raleway</p>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">1</span>
+        <span class="label-desc">300 · 26px · light weight, stacked subtitle</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:300;font-size:26px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:12px;color:#6b7280;line-height:1;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">2</span>
+        <span class="label-desc">500 · 24px · medium weight, standard</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:500;font-size:24px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:12px;color:#6b7280;line-height:1;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">3</span>
+        <span class="label-desc">700 · 22px · bold, compact</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:700;font-size:22px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:12px;color:#6b7280;line-height:1;margin-top:2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">4</span>
+        <span class="label-desc">200 · 30px · ultra-light, large</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:200;font-size:30px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:11px;color:#6b7280;line-height:1;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">5</span>
+        <span class="label-desc">600 · 22px · letter-spacing 0.02em</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:22px;color:#111827;letter-spacing:0.02em;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:12px;color:#6b7280;line-height:1;margin-top:2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">6</span>
+        <span class="label-desc">400 · 26px · inline date, no subtitle</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:26px;color:#111827;line-height:1;">Good afternoon <span style="color:#6b7280;">· Mar 22</span></span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">7</span>
+        <span class="label-desc">300 · 24px · date only, ultra-minimal</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:300;font-size:24px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:12px;color:#6b7280;line-height:1;">Mar 22, 2026</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">8</span>
+        <span class="label-desc">500 · 28px · bigger greeting, week first</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:500;font-size:28px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:11px;color:#6b7280;line-height:1;">Week 12 · Sunday</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">9</span>
+        <span class="label-desc">600 · 20px · small dense, uppercase subtitle</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:20px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:10px;color:#6b7280;letter-spacing:0.1em;text-transform:uppercase;line-height:1;margin-top:2px;">Sunday, March 22 · W12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">10</span>
+        <span class="label-desc">400 · 24px · spread layout, date right-aligned</span>
+      </div>
+      <div class="topbar" style="align-items:center;">
+        <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:24px;color:#111827;line-height:1;">Good afternoon</span>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:12px;color:#9ca3af;line-height:1;">Sunday, Mar 22 · Week 12</span>
+          <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">11</span>
+        <span class="label-desc">300 · 22px · March 22 only, paired sizing</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:300;font-size:22px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:13px;color:#6b7280;line-height:1;">March 22</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">12</span>
+        <span class="label-desc">700 · 20px · uppercase, letter-spacing 0.08em</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:700;font-size:20px;color:#111827;letter-spacing:0.08em;text-transform:uppercase;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:10px;color:#6b7280;line-height:1;margin-top:3px;">Mar 22 · W12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">13</span>
+        <span class="label-desc">400 · 26px · W12 badge + muted date</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:26px;color:#111827;line-height:1;">Good afternoon</span>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
+            <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:10px;color:#6b7280;border:1px solid #e5e7eb;border-radius:4px;padding:2px 6px;line-height:1.2;">W12</span>
+            <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:12px;color:#6b7280;line-height:1;">Mar 22</span>
+          </div>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">14</span>
+        <span class="label-desc">300 · 28px · day name only subtitle</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:300;font-size:28px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:12px;color:#6b7280;line-height:1;">Sunday</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">15</span>
+        <span class="label-desc">500 · 22px · European date format</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:500;font-size:22px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:12px;color:#6b7280;line-height:1;">22 Mar · Week 12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">16</span>
+        <span class="label-desc">200 · 26px · no subtitle, absolute minimum</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:200;font-size:26px;color:#111827;line-height:1;">Good afternoon</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">17</span>
+        <span class="label-desc">600 · 24px · context subtitle stake.com · W12</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block">
+          <span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:24px;color:#111827;line-height:1;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:11px;color:#6b7280;line-height:1;">stake.com · Week 12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- 18 -->
+    <div class="card">
+      <div class="card-label">
+        <span class="badge">18</span>
+        <span class="label-desc">400 · 22px · paired two lines, subtitle reads as one</span>
+      </div>
+      <div class="topbar">
+        <div class="greeting-block" style="gap:1px;">
+          <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:22px;color:#111827;line-height:1.15;">Good afternoon</span>
+          <span style="font-family:'Raleway',sans-serif;font-weight:300;font-size:13px;color:#6b7280;line-height:1.15;">Sunday, March 22 · Week 12</span>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Insight ticker →</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

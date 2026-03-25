@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date Picker — 6 Variations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f0f2f5;
+      font-family: 'Work Sans', sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .page-header {
+      max-width: 1000px;
+      margin: 0 auto 32px auto;
+    }
+    .page-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+    .page-subtitle {
+      font-size: 13px;
+      color: #7a7f9a;
+      font-weight: 400;
+    }
+    .grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-title">Date Picker — Calendar Popup Variations</div>
+  <div class="page-subtitle">6 designs for a single-date selection popup appearing in a 280px sidebar context</div>
+</div>
+
+<div class="grid">
+
+  <!-- ===================== VARIATION 1: Classic Calendar Grid ===================== -->
+  <div style="background: #ffffff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="background: #001bfa; color: white; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; font-family: 'Work Sans', sans-serif; letter-spacing: 0.4px;">01</div>
+      <span style="font-size: 12px; font-weight: 600; color: #1a1a2e; font-family: 'Work Sans', sans-serif;">Classic Calendar Grid</span>
+    </div>
+    <!-- Sidebar mock -->
+    <div style="background: #edf0f4; border-radius: 10px; padding: 14px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+      <!-- Input -->
+      <div style="background: #dce8ff; border-radius: 8px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; width: 100%; cursor: pointer; border: 1.5px solid #001bfa20;">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><rect x="1" y="3" width="14" height="12" rx="2.5" stroke="#001bfa" stroke-width="1.5"/><path d="M5 1.5V4.5M11 1.5V4.5M1 7H15" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-size: 12px; font-weight: 500; color: #001bfa; font-family: 'Work Sans', sans-serif; letter-spacing: 0.2px;">2026-03-01</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:auto;flex-shrink:0;"><path d="M2 3.5L5 6.5L8 3.5" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <!-- Popup -->
+      <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 8px 32px rgba(0,27,250,0.13), 0 2px 8px rgba(0,0,0,0.08); width: 100%; padding: 14px; position: relative; margin-top: 2px;">
+        <!-- Arrow -->
+        <div style="position: absolute; top: -7px; left: 20px; width: 13px; height: 13px; background: #ffffff; transform: rotate(45deg); border-top: 1px solid #e8ecf4; border-left: 1px solid #e8ecf4;"></div>
+        <!-- Header -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <button style="background: none; border: none; cursor: pointer; color: #001bfa; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-size: 14px;">&#8249;</button>
+          <span style="font-size: 13px; font-weight: 700; color: #1a1a2e; font-family: 'Work Sans', sans-serif;">March 2026</span>
+          <button style="background: none; border: none; cursor: pointer; color: #001bfa; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-size: 14px;">&#8250;</button>
+        </div>
+        <!-- Day headers -->
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px;">
+          <div style="text-align:center; font-size: 9px; font-weight: 600; color: #9aa0b8; font-family: 'Work Sans', sans-serif; padding: 2px 0;">M</div>
+          <div style="text-align:center; font-size: 9px; font-weight: 600; color: #9aa0b8; font-family: 'Work Sans', sans-serif; padding: 2px 0;">T</div>
+          <div style="text-align:center; font-size: 9px; font-weight: 600; color: #9aa0b8; font-family: 'Work Sans', sans-serif; padding: 2px 0;">W</div>
+          <div style="text-align:center; font-size: 9px; font-weight: 600; color: #9aa0b8; font-family: 'Work Sans', sans-serif; padding: 2px 0;">T</div>
+          <div style="text-align:center; font-size: 9px; font-weight: 600; color: #9aa0b8; font-family: 'Work Sans', sans-serif; padding: 2px 0;">F</div>
+          <div style="text-align:center; font-size: 9px; font-weight: 600; color: #9aa0b8; font-family: 'Work Sans', sans-serif; padding: 2px 0;">S</div>
+          <div style="text-align:center; font-size: 9px; font-weight: 600; color: #9aa0b8; font-family: 'Work Sans', sans-serif; padding: 2px 0;">S</div>
+        </div>
+        <!-- Days grid — March 2026 starts on Sunday (pos 7) -->
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;">
+          <!-- Week 1: Mar 1 = Sunday -->
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#c8cce0;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#c8cce0;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#c8cce0;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#c8cce0;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#c8cce0;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#c8cce0;font-family:'Work Sans',sans-serif;"></div>
+          <!-- Mar 1 = Sun -->
+          <div style="text-align:center;padding:0;font-size:10px;font-family:'Work Sans',sans-serif;"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#001bfa;color:#fff;font-weight:700;">1</span></div>
+          <!-- Week 2 -->
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">2</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">3</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">4</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">5</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">6</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">7</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">8</div>
+          <!-- Week 3 -->
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">9</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">10</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">11</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">12</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">13</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">14</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">15</div>
+          <!-- Week 4 -->
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">16</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">17</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">18</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">19</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">20</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">21</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">22</div>
+          <!-- Week 5 — today is 23 -->
+          <div style="text-align:center;padding:0;font-size:10px;font-family:'Work Sans',sans-serif;"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#dce8ff;color:#001bfa;font-weight:700;border:1.5px solid #001bfa;">23</span></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">24</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">25</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">26</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">27</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">28</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">29</div>
+          <!-- Week 6 -->
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">30</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">31</div>
+        </div>
+        <!-- Footer -->
+        <div style="display:flex;justify-content:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid #edf0f4;">
+          <button style="background:#001bfa;color:#fff;border:none;border-radius:7px;padding:5px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;">Apply</button>
+        </div>
+      </div>
+    </div>
+    <div style="font-size: 11px; color: #9aa0b8; font-family: 'Work Sans', sans-serif; line-height: 1.5;">White card popup, selected date in filled #001bfa circle, today with border indicator.</div>
+  </div>
+
+  <!-- ===================== VARIATION 2: Dark Calendar ===================== -->
+  <div style="background: #ffffff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="background: #001bfa; color: white; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; font-family: 'Work Sans', sans-serif; letter-spacing: 0.4px;">02</div>
+      <span style="font-size: 12px; font-weight: 600; color: #1a1a2e; font-family: 'Work Sans', sans-serif;">Dark Calendar</span>
+    </div>
+    <div style="background: #1a1d2e; border-radius: 10px; padding: 14px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+      <!-- Input -->
+      <div style="background: #232640; border-radius: 8px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; width: 100%; cursor: pointer; border: 1px solid #2ff3c140;">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><rect x="1" y="3" width="14" height="12" rx="2.5" stroke="#2ff3c1" stroke-width="1.5"/><path d="M5 1.5V4.5M11 1.5V4.5M1 7H15" stroke="#2ff3c1" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-size: 12px; font-weight: 500; color: #2ff3c1; font-family: 'Work Sans', sans-serif;">2026-03-01</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:auto;flex-shrink:0;"><path d="M2 3.5L5 6.5L8 3.5" stroke="#2ff3c1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <!-- Popup -->
+      <div style="background: #131333; border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(47,243,193,0.12); width: 100%; padding: 14px; position: relative; margin-top: 2px;">
+        <div style="position: absolute; top: -7px; left: 20px; width: 13px; height: 13px; background: #131333; transform: rotate(45deg); border-top: 1px solid rgba(47,243,193,0.15); border-left: 1px solid rgba(47,243,193,0.15);"></div>
+        <!-- Header -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <button style="background: rgba(47,243,193,0.1); border: none; cursor: pointer; color: #2ff3c1; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-size: 13px;">&#8249;</button>
+          <span style="font-size: 13px; font-weight: 700; color: #e8eaf8; font-family: 'Work Sans', sans-serif;">March 2026</span>
+          <button style="background: rgba(47,243,193,0.1); border: none; cursor: pointer; color: #2ff3c1; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-size: 13px;">&#8250;</button>
+        </div>
+        <!-- Day headers -->
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px;">
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#4a5080;font-family:'Work Sans',sans-serif;padding:2px 0;">M</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#4a5080;font-family:'Work Sans',sans-serif;padding:2px 0;">T</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#4a5080;font-family:'Work Sans',sans-serif;padding:2px 0;">W</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#4a5080;font-family:'Work Sans',sans-serif;padding:2px 0;">T</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#4a5080;font-family:'Work Sans',sans-serif;padding:2px 0;">F</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#4a5080;font-family:'Work Sans',sans-serif;padding:2px 0;">S</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#4a5080;font-family:'Work Sans',sans-serif;padding:2px 0;">S</div>
+        </div>
+        <!-- Days grid -->
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;">
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;"></div>
+          <!-- Mar 1 selected -->
+          <div style="text-align:center;padding:0;font-size:10px;font-family:'Work Sans',sans-serif;"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2ff3c1;color:#0a0f1e;font-weight:700;">1</span></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">2</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">3</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">4</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">5</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">6</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">7</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">8</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">9</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">10</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">11</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">12</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">13</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">14</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">15</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">16</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">17</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">18</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">19</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">20</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">21</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">22</div>
+          <!-- today = 23, dotted border -->
+          <div style="text-align:center;padding:0;font-size:10px;font-family:'Work Sans',sans-serif;"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px dotted #2ff3c1;color:#2ff3c1;font-weight:600;">23</span></div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">24</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">25</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">26</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">27</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">28</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">29</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">30</div>
+          <div style="text-align:center;padding:4px 2px;font-size:10px;color:#8a90b8;font-family:'Work Sans',sans-serif;">31</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size: 11px; color: #9aa0b8; font-family: 'Work Sans', sans-serif; line-height: 1.5;">Dark #131333 popup, teal selected circle, today with dotted teal border, muted day text.</div>
+  </div>
+
+  <!-- ===================== VARIATION 3: Minimal List ===================== -->
+  <div style="background: #ffffff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="background: #001bfa; color: white; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; font-family: 'Work Sans', sans-serif; letter-spacing: 0.4px;">03</div>
+      <span style="font-size: 12px; font-weight: 600; color: #1a1a2e; font-family: 'Work Sans', sans-serif;">Minimal List</span>
+    </div>
+    <div style="background: #edf0f4; border-radius: 10px; padding: 14px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+      <!-- Input -->
+      <div style="background: #dce8ff; border-radius: 8px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; width: 100%; cursor: pointer; border: 1.5px solid #001bfa20;">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><rect x="1" y="3" width="14" height="12" rx="2.5" stroke="#001bfa" stroke-width="1.5"/><path d="M5 1.5V4.5M11 1.5V4.5M1 7H15" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-size: 12px; font-weight: 500; color: #001bfa; font-family: 'Work Sans', sans-serif;">2026-03-01</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:auto;flex-shrink:0;"><path d="M2 3.5L5 6.5L8 3.5" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <!-- Popup -->
+      <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 8px 32px rgba(0,27,250,0.11), 0 2px 8px rgba(0,0,0,0.08); width: 100%; padding: 12px; position: relative; margin-top: 2px;">
+        <div style="position: absolute; top: -7px; left: 20px; width: 13px; height: 13px; background: #ffffff; transform: rotate(45deg); border-top: 1px solid #e8ecf4; border-left: 1px solid #e8ecf4;"></div>
+        <!-- Quick buttons -->
+        <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #edf0f4;">
+          <button style="background: #001bfa; color: #fff; border: none; border-radius: 6px; padding: 4px 9px; font-size: 10px; font-weight: 600; cursor: pointer; font-family: 'Work Sans', sans-serif;">Today</button>
+          <button style="background: #f0f3ff; color: #001bfa; border: 1px solid #d0d8ff; border-radius: 6px; padding: 4px 9px; font-size: 10px; font-weight: 500; cursor: pointer; font-family: 'Work Sans', sans-serif;">Yesterday</button>
+          <button style="background: #f0f3ff; color: #001bfa; border: 1px solid #d0d8ff; border-radius: 6px; padding: 4px 9px; font-size: 10px; font-weight: 500; cursor: pointer; font-family: 'Work Sans', sans-serif;">Last 7d start</button>
+        </div>
+        <!-- Label -->
+        <div style="font-size: 9px; font-weight: 600; color: #9aa0b8; letter-spacing: 0.6px; margin-bottom: 6px; font-family: 'Work Sans', sans-serif; text-transform: uppercase;">Recent dates</div>
+        <!-- Date list -->
+        <div style="display: flex; flex-direction: column; gap: 1px; max-height: 170px; overflow-y: auto;">
+          <div style="display:flex;align-items:center;padding:6px 8px;border-radius:7px;background:#f0f4ff;border-left:3px solid #001bfa;cursor:pointer;">
+            <span style="font-size:12px;font-weight:600;color:#001bfa;font-family:'Work Sans',sans-serif;">Mar 1, 2026</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-left:auto;"><path d="M2.5 6.5L5 9L9.5 3" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div style="display:flex;align-items:center;padding:6px 8px;border-radius:7px;cursor:pointer;border-left:3px solid transparent;">
+            <span style="font-size:12px;font-weight:400;color:#3a3f5c;font-family:'Work Sans',sans-serif;">Feb 28, 2026</span>
+          </div>
+          <div style="display:flex;align-items:center;padding:6px 8px;border-radius:7px;cursor:pointer;border-left:3px solid transparent;">
+            <span style="font-size:12px;font-weight:400;color:#3a3f5c;font-family:'Work Sans',sans-serif;">Feb 27, 2026</span>
+          </div>
+          <div style="display:flex;align-items:center;padding:6px 8px;border-radius:7px;cursor:pointer;border-left:3px solid transparent;">
+            <span style="font-size:12px;font-weight:400;color:#3a3f5c;font-family:'Work Sans',sans-serif;">Feb 26, 2026</span>
+          </div>
+          <div style="display:flex;align-items:center;padding:6px 8px;border-radius:7px;cursor:pointer;border-left:3px solid transparent;">
+            <span style="font-size:12px;font-weight:400;color:#3a3f5c;font-family:'Work Sans',sans-serif;">Feb 25, 2026</span>
+          </div>
+          <div style="display:flex;align-items:center;padding:6px 8px;border-radius:7px;cursor:pointer;border-left:3px solid transparent;">
+            <span style="font-size:12px;font-weight:400;color:#3a3f5c;font-family:'Work Sans',sans-serif;">Feb 24, 2026</span>
+          </div>
+          <div style="display:flex;align-items:center;padding:6px 8px;border-radius:7px;cursor:pointer;border-left:3px solid transparent;">
+            <span style="font-size:12px;font-weight:400;color:#3a3f5c;font-family:'Work Sans',sans-serif;">Feb 23, 2026</span>
+          </div>
+          <div style="display:flex;align-items:center;padding:6px 8px;border-radius:7px;cursor:pointer;border-left:3px solid transparent;">
+            <span style="font-size:12px;font-weight:400;color:#3a3f5c;font-family:'Work Sans',sans-serif;">Feb 22, 2026</span>
+          </div>
+        </div>
+        <!-- Custom input row -->
+        <div style="display:flex;gap:5px;margin-top:10px;padding-top:10px;border-top:1px solid #edf0f4;">
+          <input type="text" value="2026-03-01" style="flex:1;background:#f5f7fb;border:1px solid #dce0f0;border-radius:6px;padding:5px 8px;font-size:11px;color:#2a2d4a;font-family:'Work Sans',sans-serif;outline:none;" />
+          <button style="background:#001bfa;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;">Go</button>
+        </div>
+      </div>
+    </div>
+    <div style="font-size: 11px; color: #9aa0b8; font-family: 'Work Sans', sans-serif; line-height: 1.5;">No grid — scrollable recent dates list with blue left border on selected. Quick-select presets at top.</div>
+  </div>
+
+  <!-- ===================== VARIATION 4: Compact with Presets ===================== -->
+  <div style="background: #ffffff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="background: #001bfa; color: white; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; font-family: 'Work Sans', sans-serif; letter-spacing: 0.4px;">04</div>
+      <span style="font-size: 12px; font-weight: 600; color: #1a1a2e; font-family: 'Work Sans', sans-serif;">Compact with Presets</span>
+    </div>
+    <div style="background: #edf0f4; border-radius: 10px; padding: 14px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+      <!-- Input -->
+      <div style="background: #dce8ff; border-radius: 8px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; width: 100%; cursor: pointer; border: 1.5px solid #001bfa20;">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><rect x="1" y="3" width="14" height="12" rx="2.5" stroke="#001bfa" stroke-width="1.5"/><path d="M5 1.5V4.5M11 1.5V4.5M1 7H15" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-size: 12px; font-weight: 500; color: #001bfa; font-family: 'Work Sans', sans-serif;">2026-03-01</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:auto;flex-shrink:0;"><path d="M2 3.5L5 6.5L8 3.5" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <!-- Popup -->
+      <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 8px 32px rgba(0,27,250,0.11), 0 2px 8px rgba(0,0,0,0.08); width: 100%; padding: 12px; position: relative; margin-top: 2px;">
+        <div style="position: absolute; top: -7px; left: 20px; width: 13px; height: 13px; background: #ffffff; transform: rotate(45deg); border-top: 1px solid #e8ecf4; border-left: 1px solid #e8ecf4;"></div>
+        <!-- Preset section label -->
+        <div style="font-size: 9px; font-weight: 600; color: #9aa0b8; letter-spacing: 0.6px; margin-bottom: 6px; font-family: 'Work Sans', sans-serif; text-transform: uppercase;">Quick select</div>
+        <!-- Preset pills -->
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #edf0f4;">
+          <button style="background: #001bfa; color: #fff; border: none; border-radius: 20px; padding: 4px 10px; font-size: 10px; font-weight: 600; cursor: pointer; font-family: 'Work Sans', sans-serif;">Today</button>
+          <button style="background: #f0f3ff; color: #3a4490; border: 1px solid #d0d8ff; border-radius: 20px; padding: 4px 10px; font-size: 10px; font-weight: 500; cursor: pointer; font-family: 'Work Sans', sans-serif;">Yesterday</button>
+          <button style="background: #f0f3ff; color: #3a4490; border: 1px solid #d0d8ff; border-radius: 20px; padding: 4px 10px; font-size: 10px; font-weight: 500; cursor: pointer; font-family: 'Work Sans', sans-serif;">1 week ago</button>
+          <button style="background: #f0f3ff; color: #3a4490; border: 1px solid #d0d8ff; border-radius: 20px; padding: 4px 10px; font-size: 10px; font-weight: 500; cursor: pointer; font-family: 'Work Sans', sans-serif;">Start of month</button>
+          <button style="background: #f0f3ff; color: #3a4490; border: 1px solid #d0d8ff; border-radius: 20px; padding: 4px 10px; font-size: 10px; font-weight: 500; cursor: pointer; font-family: 'Work Sans', sans-serif;">Start of quarter</button>
+        </div>
+        <!-- Mini calendar label -->
+        <div style="font-size: 9px; font-weight: 600; color: #9aa0b8; letter-spacing: 0.6px; margin-bottom: 6px; font-family: 'Work Sans', sans-serif; text-transform: uppercase;">Or pick a date</div>
+        <!-- Compact mini calendar header -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+          <button style="background: none; border: none; cursor: pointer; color: #001bfa; font-size: 13px; padding: 0 2px;">&#8249;</button>
+          <span style="font-size: 11px; font-weight: 600; color: #2a2d4a; font-family: 'Work Sans', sans-serif;">March 2026</span>
+          <button style="background: none; border: none; cursor: pointer; color: #001bfa; font-size: 13px; padding: 0 2px;">&#8250;</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr);">
+          <div style="text-align:center;font-size:8px;font-weight:600;color:#9aa0b8;padding:1px 0;font-family:'Work Sans',sans-serif;">M</div>
+          <div style="text-align:center;font-size:8px;font-weight:600;color:#9aa0b8;padding:1px 0;font-family:'Work Sans',sans-serif;">T</div>
+          <div style="text-align:center;font-size:8px;font-weight:600;color:#9aa0b8;padding:1px 0;font-family:'Work Sans',sans-serif;">W</div>
+          <div style="text-align:center;font-size:8px;font-weight:600;color:#9aa0b8;padding:1px 0;font-family:'Work Sans',sans-serif;">T</div>
+          <div style="text-align:center;font-size:8px;font-weight:600;color:#9aa0b8;padding:1px 0;font-family:'Work Sans',sans-serif;">F</div>
+          <div style="text-align:center;font-size:8px;font-weight:600;color:#9aa0b8;padding:1px 0;font-family:'Work Sans',sans-serif;">S</div>
+          <div style="text-align:center;font-size:8px;font-weight:600;color:#9aa0b8;padding:1px 0;font-family:'Work Sans',sans-serif;">S</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px;">
+          <div style="text-align:center;font-size:9px;color:#d0d4e8;padding:3px 1px;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;font-size:9px;color:#d0d4e8;padding:3px 1px;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;font-size:9px;color:#d0d4e8;padding:3px 1px;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;font-size:9px;color:#d0d4e8;padding:3px 1px;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;font-size:9px;color:#d0d4e8;padding:3px 1px;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;font-size:9px;color:#d0d4e8;padding:3px 1px;font-family:'Work Sans',sans-serif;"></div>
+          <div style="text-align:center;padding:0;font-size:9px;font-family:'Work Sans',sans-serif;"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#001bfa;color:#fff;font-weight:700;">1</span></div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">2</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">3</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">4</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">5</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">6</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">7</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">8</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">9</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">10</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">11</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">12</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">13</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">14</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">15</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">16</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">17</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">18</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">19</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">20</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">21</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">22</div>
+          <div style="text-align:center;padding:0;font-size:9px;font-family:'Work Sans',sans-serif;"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#dce8ff;color:#001bfa;font-weight:700;border:1px solid #001bfa;">23</span></div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">24</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">25</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">26</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">27</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">28</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">29</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">30</div>
+          <div style="text-align:center;font-size:9px;color:#2a2d4a;padding:3px 1px;font-family:'Work Sans',sans-serif;">31</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size: 11px; color: #9aa0b8; font-family: 'Work Sans', sans-serif; line-height: 1.5;">Preset pill row on top for quick selection, compact calendar grid below for manual picks.</div>
+  </div>
+
+  <!-- ===================== VARIATION 5: Inline Month Heatmap ===================== -->
+  <div style="background: #ffffff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="background: #001bfa; color: white; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; font-family: 'Work Sans', sans-serif; letter-spacing: 0.4px;">05</div>
+      <span style="font-size: 12px; font-weight: 600; color: #1a1a2e; font-family: 'Work Sans', sans-serif;">Inline Month Heatmap</span>
+    </div>
+    <div style="background: #edf0f4; border-radius: 10px; padding: 14px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+      <!-- Input -->
+      <div style="background: #dce8ff; border-radius: 8px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; width: 100%; cursor: pointer; border: 1.5px solid #001bfa20;">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><rect x="1" y="3" width="14" height="12" rx="2.5" stroke="#001bfa" stroke-width="1.5"/><path d="M5 1.5V4.5M11 1.5V4.5M1 7H15" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-size: 12px; font-weight: 500; color: #001bfa; font-family: 'Work Sans', sans-serif;">2026-03-01</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:auto;flex-shrink:0;"><path d="M2 3.5L5 6.5L8 3.5" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <!-- Popup — slightly wider feel via negative margin trick -->
+      <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,27,250,0.13), 0 2px 8px rgba(0,0,0,0.08); width: 100%; padding: 14px; position: relative; margin-top: 2px;">
+        <div style="position: absolute; top: -7px; left: 20px; width: 13px; height: 13px; background: #ffffff; transform: rotate(45deg); border-top: 1px solid #e8ecf4; border-left: 1px solid #e8ecf4;"></div>
+        <!-- Header -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+          <button style="background: #f0f3ff; border: none; cursor: pointer; color: #001bfa; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 14px;">&#8249;</button>
+          <div>
+            <span style="font-size: 13px; font-weight: 700; color: #1a1a2e; font-family: 'Work Sans', sans-serif;">March 2026</span>
+            <div style="font-size: 9px; color: #9aa0b8; text-align: center; font-family: 'Work Sans', sans-serif; margin-top: 1px;">darker = more activity</div>
+          </div>
+          <button style="background: #f0f3ff; border: none; cursor: pointer; color: #001bfa; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 14px;">&#8250;</button>
+        </div>
+        <!-- Day headers -->
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 4px;">
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">M</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">T</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">W</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">T</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">F</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">S</div>
+          <div style="text-align:center;font-size:9px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">S</div>
+        </div>
+        <!-- Days — 32x32 feel, with heatmap tints on some days -->
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;">
+          <div style="aspect-ratio:1;border-radius:6px;"></div>
+          <div style="aspect-ratio:1;border-radius:6px;"></div>
+          <div style="aspect-ratio:1;border-radius:6px;"></div>
+          <div style="aspect-ratio:1;border-radius:6px;"></div>
+          <div style="aspect-ratio:1;border-radius:6px;"></div>
+          <div style="aspect-ratio:1;border-radius:6px;"></div>
+          <!-- Mar 1 selected -->
+          <div style="aspect-ratio:1;border-radius:6px;background:#001bfa;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;font-weight:700;color:#fff;font-family:'Work Sans',sans-serif;">1</span></div>
+          <!-- Heatmap tints on random days -->
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.07);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">2</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.12);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">3</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.05);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">4</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.09);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">5</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.04);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">6</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.06);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">7</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.14);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">8</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.04);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">9</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.10);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">10</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.07);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">11</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.03);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">12</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">13</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.05);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">14</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.11);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">15</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.13);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">16</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.06);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">17</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.09);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">18</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.04);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">19</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.07);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">20</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.05);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">21</span></div>
+          <div style="aspect-ratio:1;border-radius:6px;background:rgba(0,27,250,0.10);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;color:#2a2d4a;font-family:'Work Sans',sans-serif;">22</span></div>
+          <!-- today = 23, ring -->
+          <div style="aspect-ratio:1;border-radius:6px;background:#dce8ff;border:1.5px solid #001bfa;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="font-size:10px;font-weight:700;color:#001bfa;font-family:'Work Sans',sans-serif;">23</span></div>
+        </div>
+        <!-- Legend -->
+        <div style="display:flex;align-items:center;gap:6px;margin-top:10px;">
+          <span style="font-size:9px;color:#9aa0b8;font-family:'Work Sans',sans-serif;">Low</span>
+          <div style="display:flex;gap:2px;">
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(0,27,250,0.04);border:1px solid #e8ecf4;"></div>
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(0,27,250,0.07);"></div>
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(0,27,250,0.11);"></div>
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(0,27,250,0.15);"></div>
+          </div>
+          <span style="font-size:9px;color:#9aa0b8;font-family:'Work Sans',sans-serif;">High data</span>
+        </div>
+      </div>
+    </div>
+    <div style="font-size: 11px; color: #9aa0b8; font-family: 'Work Sans', sans-serif; line-height: 1.5;">Spacious grid with blue heatmap tints showing data density per day. Selected = filled circle.</div>
+  </div>
+
+  <!-- ===================== VARIATION 6: Two-Month View ===================== -->
+  <div style="background: #ffffff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="background: #001bfa; color: white; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; font-family: 'Work Sans', sans-serif; letter-spacing: 0.4px;">06</div>
+      <span style="font-size: 12px; font-weight: 600; color: #1a1a2e; font-family: 'Work Sans', sans-serif;">Two-Month View</span>
+    </div>
+    <div style="background: #edf0f4; border-radius: 10px; padding: 14px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+      <!-- Input -->
+      <div style="background: #dce8ff; border-radius: 8px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; width: 100%; cursor: pointer; border: 1.5px solid #001bfa20;">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><rect x="1" y="3" width="14" height="12" rx="2.5" stroke="#001bfa" stroke-width="1.5"/><path d="M5 1.5V4.5M11 1.5V4.5M1 7H15" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-size: 12px; font-weight: 500; color: #001bfa; font-family: 'Work Sans', sans-serif;">2026-03-01</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:auto;flex-shrink:0;"><path d="M2 3.5L5 6.5L8 3.5" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <!-- Popup -->
+      <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,27,250,0.13), 0 2px 8px rgba(0,0,0,0.08); width: 100%; padding: 12px; position: relative; margin-top: 2px;">
+        <div style="position: absolute; top: -7px; left: 20px; width: 13px; height: 13px; background: #ffffff; transform: rotate(45deg); border-top: 1px solid #e8ecf4; border-left: 1px solid #e8ecf4;"></div>
+        <!-- Top nav -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+          <button style="background: #f0f3ff; border: none; cursor: pointer; color: #001bfa; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-size: 13px;">&#8249;</button>
+          <span style="font-size: 11px; font-weight: 600; color: #9aa0b8; font-family: 'Work Sans', sans-serif;">Feb — Mar 2026</span>
+          <button style="background: #f0f3ff; border: none; cursor: pointer; color: #001bfa; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-size: 13px;">&#8250;</button>
+        </div>
+        <!-- Two month columns -->
+        <div style="display: grid; grid-template-columns: 1fr 1px 1fr; gap: 8px;">
+          <!-- February -->
+          <div>
+            <div style="text-align:center;font-size:10px;font-weight:700;color:#2a2d4a;font-family:'Work Sans',sans-serif;margin-bottom:6px;">February</div>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 3px;">
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">M</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">T</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">W</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">T</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">F</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">S</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">S</div>
+            </div>
+            <!-- Feb 2026: starts Sun Feb 1 -->
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px;">
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">1</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">2</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">3</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">4</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">5</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">6</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">7</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">8</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">9</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">10</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">11</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">12</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">13</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">14</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">15</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">16</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">17</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">18</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">19</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">20</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">21</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">22</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">23</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">24</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">25</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">26</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">27</div>
+              <div style="text-align:center;font-size:7.5px;color:#8a90b8;padding:2px 0;font-family:'Work Sans',sans-serif;">28</div>
+            </div>
+          </div>
+          <!-- Divider -->
+          <div style="background: #edf0f4; width: 1px;"></div>
+          <!-- March -->
+          <div>
+            <div style="text-align:center;font-size:10px;font-weight:700;color:#2a2d4a;font-family:'Work Sans',sans-serif;margin-bottom:6px;">March</div>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 3px;">
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">M</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">T</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">W</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">T</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">F</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">S</div>
+              <div style="text-align:center;font-size:7px;font-weight:600;color:#9aa0b8;font-family:'Work Sans',sans-serif;">S</div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px;">
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <div style="text-align:center;font-size:7.5px;color:#d0d4e8;padding:2px 0;font-family:'Work Sans',sans-serif;"></div>
+              <!-- Mar 1 selected -->
+              <div style="text-align:center;padding:0;font-size:7.5px;font-family:'Work Sans',sans-serif;"><span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#001bfa;color:#fff;font-weight:700;">1</span></div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">2</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">3</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">4</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">5</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">6</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">7</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">8</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">9</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">10</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">11</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">12</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">13</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">14</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">15</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">16</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">17</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">18</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">19</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">20</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">21</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">22</div>
+              <!-- today = 23 -->
+              <div style="text-align:center;padding:0;font-size:7.5px;font-family:'Work Sans',sans-serif;"><span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#dce8ff;color:#001bfa;font-weight:700;border:1px solid #001bfa;">23</span></div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">24</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">25</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">26</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">27</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">28</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">29</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">30</div>
+              <div style="text-align:center;font-size:7.5px;color:#2a2d4a;padding:2px 0;font-family:'Work Sans',sans-serif;">31</div>
+            </div>
+          </div>
+        </div>
+        <!-- Footer note -->
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid #edf0f4;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;color:#9aa0b8;font-family:'Work Sans',sans-serif;">Selected: <strong style="color:#001bfa;">Mar 1, 2026</strong></span>
+          <button style="background:#001bfa;color:#fff;border:none;border-radius:7px;padding:4px 12px;font-size:10px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;">Confirm</button>
+        </div>
+      </div>
+    </div>
+    <div style="font-size: 11px; color: #9aa0b8; font-family: 'Work Sans', sans-serif; line-height: 1.5;">Side-by-side February + March. Navigation arrows move both months together. Confirm button below.</div>
+  </div>
+
+</div>
+
+</body>
+</html>

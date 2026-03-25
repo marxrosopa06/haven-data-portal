@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sidebar Overlap Variations — Banner Wireframe v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #e8eaf0;
+    font-family: 'Work Sans', sans-serif;
+    color: #111827;
+    min-height: 100vh;
+    padding: 40px 32px;
+  }
+
+  /* ─── PAGE TITLE ─── */
+  .page-heading {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #111827;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .page-sub {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 40px;
+  }
+
+  /* ─── VARIATION WRAPPER ─── */
+  .variation-block {
+    margin-bottom: 32px;
+  }
+
+  .variation-label-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .var-badge {
+    background: #001bfa;
+    color: #fff;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+
+  .var-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #111827;
+  }
+
+  .var-desc {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  /* ─── MOCKUP FRAME ─── */
+  .mockup {
+    position: relative;
+    width: 100%;
+    height: 700px;
+    background: #edf0f4;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* ─── BANNER ─── */
+  .banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: #131333;
+    z-index: 10;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  /* Faint static grid */
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(0,27,250,0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,27,250,0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+  }
+
+  /* Animated intersection dots container */
+  .banner-dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .banner-dots span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(0,27,250,0);
+    transform: translate(-50%, -50%);
+  }
+
+  .banner:hover .banner-dots span {
+    animation: dot-pulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes dot-pulse {
+    0%   { background: rgba(0,27,250,0);    box-shadow: 0 0 0px  rgba(0,27,250,0); }
+    50%  { background: rgba(0,27,250,0.70); box-shadow: 0 0 7px 2px rgba(0,27,250,0.40); }
+    100% { background: rgba(0,27,250,0);    box-shadow: 0 0 0px  rgba(0,27,250,0); }
+  }
+
+  /* Banner right-side items */
+  .banner-inner {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 0 20px 0 252px; /* leave sidebar area on left */
+    gap: 10px;
+  }
+
+  .banner-spacer { flex: 1; }
+
+  .banner-pill {
+    background: rgba(0,27,250,0.18);
+    border: 1px solid rgba(0,27,250,0.30);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    color: rgba(255,255,255,0.50);
+    text-transform: uppercase;
+    font-family: 'Work Sans', sans-serif;
+  }
+
+  .banner-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(128,124,255,0.22);
+    border: 1.5px solid rgba(128,124,255,0.42);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600; font-size: 11px;
+    color: #807cff;
+  }
+
+  /* ─── FLOATING SIDEBAR (shared styles) ─── */
+  .sidebar {
+    position: absolute;
+    left: 12px;
+    width: 220px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 20; /* above banner */
+  }
+
+  /* ─── SIDEBAR INTERNALS ─── */
+  .sidebar-logo-area {
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid #f0f2f7;
+  }
+
+  .sidebar-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .sidebar-logo-mark {
+    width: 30px; height: 30px;
+    background: #001bfa;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo-mark span {
+    color: #fff;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .sidebar-logo-text {
+    display: flex; flex-direction: column; gap: 1px; line-height: 1;
+  }
+
+  .sidebar-logo-stake {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700; font-size: 13px;
+    letter-spacing: 0.04em;
+    color: #111827;
+  }
+
+  .sidebar-logo-portal {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 400; font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2ff3c1;
+  }
+
+  .sidebar-section-label {
+    padding: 14px 16px 5px;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600; font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b0b7cc;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: 0 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .nav-item:hover { background: #f5f7fb; }
+
+  .nav-item.active { background: #001bfa; }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #d1d5e0;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active .nav-dot { background: #2ff3c1; }
+
+  .nav-label {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 500; font-size: 12.5px;
+    color: #4b5268;
+    flex: 1;
+  }
+
+  .nav-item.active .nav-label { color: #fff; font-weight: 600; }
+
+  .nav-badge {
+    background: #001bfa;
+    color: #fff;
+    font-size: 9px; font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-item.active .nav-badge { background: rgba(255,255,255,0.25); }
+
+  .sidebar-footer {
+    padding: 10px 12px 14px;
+    border-top: 1px solid #f0f2f7;
+  }
+
+  .sidebar-market-label {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600; font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b0b7cc;
+    margin-bottom: 5px;
+    padding: 0 4px;
+  }
+
+  .sidebar-market-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: #f5f7fb;
+    border-radius: 10px;
+    border: 1px solid #e8ecf3;
+    cursor: pointer;
+  }
+
+  .market-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #2ff3c1;
+    flex-shrink: 0;
+  }
+
+  .market-name {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 500; font-size: 11.5px;
+    color: #374151;
+    flex: 1;
+  }
+
+  .market-caret {
+    color: #9ca3af;
+    font-size: 10px;
+  }
+
+  /* ─── MAIN CONTENT AREA (shared) ─── */
+  .main-content {
+    position: absolute;
+    left: 244px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+
+  /* ─── GREETING BAR ─── */
+  .greeting-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .greeting-text {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: #111827;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .greeting-date {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 3px;
+  }
+
+  .greeting-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    background: #001bfa;
+    border-radius: 10px;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    border: none;
+    outline: none;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker-bar {
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e8ecf3;
+    overflow: hidden;
+  }
+
+  .ticker-label {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #001bfa;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ticker-divider {
+    width: 1px; height: 14px;
+    background: #e5e7eb;
+    flex-shrink: 0;
+  }
+
+  .ticker-text {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 11px;
+    color: #374151;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ticker-text strong { color: #111827; font-weight: 600; }
+
+  /* ─── KPI ROW ─── */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .kpi-card {
+    background: #131333;
+    border-radius: 12px;
+    padding: 14px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #1e2050;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .kpi-card:nth-child(1)::before { background: #001bfa; }
+  .kpi-card:nth-child(2)::before { background: #2ff3c1; }
+  .kpi-card:nth-child(3)::before { background: #807cff; }
+  .kpi-card:nth-child(4)::before { background: #f13560; }
+
+  .kpi-label {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6b6f9e;
+    margin-bottom: 8px;
+  }
+
+  .kpi-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: #e8eaf8;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 7px;
+  }
+
+  .kpi-change {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .kpi-change.up   { color: #2ff3c1; }
+  .kpi-change.down { color: #f13560; }
+
+  /* ─── COMPANY GOALS SECTION ─── */
+  .bento-section {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e8ecf3;
+    overflow: hidden;
+  }
+
+  .bento-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #f0f2f7;
+  }
+
+  .bento-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #111827;
+    letter-spacing: -0.01em;
+  }
+
+  .bento-action {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 11px;
+    color: #001bfa;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .chart-card {
+    padding: 14px;
+    border-right: 1px solid #f0f2f7;
+    border-bottom: 1px solid #f0f2f7;
+  }
+
+  .chart-card:nth-child(2n) { border-right: none; }
+  .chart-card:last-child,
+  .chart-card:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+
+  .chart-card-label {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 6px;
+  }
+
+  .chart-card-value {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: #111827;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  /* Fake chart area */
+  .chart-placeholder {
+    height: 52px;
+    background: linear-gradient(135deg, #f3f4ff 0%, #eef0ff 100%);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 4px 6px;
+    gap: 2px;
+  }
+
+  .chart-bar-fake {
+    flex: 1;
+    border-radius: 2px 2px 0 0;
+    background: rgba(0,27,250,0.15);
+    min-height: 4px;
+    transition: background 0.2s;
+  }
+
+  .chart-bar-fake.hi { background: rgba(0,27,250,0.35); }
+  .chart-bar-fake.teal { background: rgba(47,243,193,0.5); }
+
+  /* Fake SVG line chart */
+  .chart-line-fake {
+    position: absolute;
+    inset: 0;
+  }
+
+  .chart-badges {
+    display: flex;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .chart-badge {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #6b7280;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+  }
+
+  .chart-badge.pos { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+  .chart-badge.neg { color: #dc2626; background: #fef2f2; border-color: #fca5a5; }
+
+  /* ─── SHARED NAV SVG ICONS ─── */
+  .nav-icon-svg {
+    width: 14px; height: 14px;
+    flex-shrink: 0;
+    opacity: 0.4;
+  }
+  .nav-item.active .nav-icon-svg { opacity: 0.9; }
+
+  /* ===========================================================
+     VARIATION A  —  Sidebar top: 12px (overlaps full banner)
+  =========================================================== */
+  .var-a .sidebar {
+    top: 12px;
+    bottom: 12px;
+  }
+
+  .var-a .main-content {
+    top: 96px; /* below banner (80px) + 16px gap */
+  }
+
+  /* ===========================================================
+     VARIATION B  —  Sidebar top: 40px (halfway through banner)
+  =========================================================== */
+  .var-b .sidebar {
+    top: 40px;
+    bottom: 12px;
+  }
+
+  .var-b .main-content {
+    top: 100px; /* roughly sidebar midpoint + below banner */
+  }
+
+  /* ===========================================================
+     VARIATION C  —  Both sidebar + content cards overlap banner
+  =========================================================== */
+  .var-c .sidebar {
+    top: 16px;
+    bottom: 12px;
+  }
+
+  /* Main content starts overlapping the banner bottom edge */
+  .var-c .main-content {
+    top: 54px; /* starts well inside the 80px banner */
+  }
+
+  /* In variant C, the first content element (greeting) is inside the banner area */
+  .var-c .greeting-bar .greeting-text { color: #fff; }
+  .var-c .greeting-bar .greeting-date { color: rgba(255,255,255,0.45); }
+
+  /* KPI cards and everything below normal banner are fine */
+
+  /* ─── SUBTLE LABEL ON MOCKUP ─── */
+  .overlap-indicator {
+    position: absolute;
+    z-index: 30;
+    pointer-events: none;
+  }
+
+  .overlap-arrow {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    background: rgba(0,27,250,0.85);
+    border-radius: 100px;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .overlap-line {
+    position: absolute;
+    width: 1px;
+    background: rgba(0,27,250,0.5);
+    left: 231px; /* right edge of sidebar + gap */
+  }
+
+</style>
+</head>
+<body>
+
+<div class="page-heading">Sidebar Overlap Variations</div>
+<p class="page-sub">Three layouts showing how the floating sidebar card overlaps the dark banner. Hover the banner to activate the grid glow animation.</p>
+
+<!-- ══════════════════════════════════════════════════════════
+     VARIATION A
+══════════════════════════════════════════════════════════ -->
+<div class="variation-block">
+  <div class="variation-label-row">
+    <span class="var-badge">Variation A</span>
+    <span class="var-title">Full Banner Overlap</span>
+    <span class="var-desc">— Sidebar starts at top: 12px, overlapping the entire 80px banner. Logo lives inside the dark zone.</span>
+  </div>
+
+  <div class="mockup var-a">
+
+    <!-- BANNER -->
+    <div class="banner" id="bannerA">
+      <div class="banner-dots" id="dotsA"></div>
+      <div class="banner-inner">
+        <div class="banner-spacer"></div>
+        <div class="banner-pill">stake.com</div>
+        <div class="banner-avatar">MR</div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR — starts at top:12px, fully overlaps the banner -->
+    <div class="sidebar">
+      <div class="sidebar-logo-area">
+        <div class="sidebar-logo-row">
+          <div class="sidebar-logo-mark"><span>E</span></div>
+          <div class="sidebar-logo-text">
+            <div class="sidebar-logo-stake">Stake BI</div>
+            <div class="sidebar-logo-portal">Data Portal</div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-section-label">Sections</div>
+      <div class="sidebar-nav">
+        <div class="nav-item active">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Analytics</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Data</span>
+          <span class="nav-badge">3</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Statistics</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Promotions</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Streamers</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-market-label">Active Market</div>
+        <div class="sidebar-market-dropdown">
+          <div class="market-dot"></div>
+          <span class="market-name">stake.com</span>
+          <span class="market-caret">▾</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT — starts below the banner -->
+    <div class="main-content">
+      <div class="greeting-bar">
+        <div>
+          <div class="greeting-text">Good afternoon, Marius</div>
+          <div class="greeting-date">Monday, 23 March 2026 · Analytics</div>
+        </div>
+        <button class="greeting-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+      </div>
+      <div class="ticker-bar">
+        <span class="ticker-label">Insight</span>
+        <div class="ticker-divider"></div>
+        <span class="ticker-text"><strong>GGR up 12.4%</strong> WoW — Slots driving growth · Live Casino hold rate at <strong>3.7%</strong> vs 3.2% target · Active users <strong>+8.1%</strong> MoM</span>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Total GGR</div>
+          <div class="kpi-value">$4.27M</div>
+          <div class="kpi-change up">↑ 12.4% WoW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Wagered</div>
+          <div class="kpi-value">$182.4M</div>
+          <div class="kpi-change up">↑ 8.7% WoW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bet Count</div>
+          <div class="kpi-value">24.8M</div>
+          <div class="kpi-change down">↓ 1.2% WoW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Active Users</div>
+          <div class="kpi-value">312.4K</div>
+          <div class="kpi-change up">↑ 5.3% WoW</div>
+        </div>
+      </div>
+      <div class="bento-section">
+        <div class="bento-header">
+          <span class="bento-title">Company Goals</span>
+          <span class="bento-action">View all →</span>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-card-label">GGR</div>
+            <div class="chart-card-value">$4.27M</div>
+            <div class="chart-placeholder">
+              <div class="chart-bar-fake" style="height:30%"></div>
+              <div class="chart-bar-fake" style="height:45%"></div>
+              <div class="chart-bar-fake" style="height:38%"></div>
+              <div class="chart-bar-fake hi" style="height:60%"></div>
+              <div class="chart-bar-fake" style="height:55%"></div>
+              <div class="chart-bar-fake hi" style="height:72%"></div>
+              <div class="chart-bar-fake" style="height:65%"></div>
+              <div class="chart-bar-fake hi" style="height:80%"></div>
+              <div class="chart-bar-fake" style="height:75%"></div>
+              <div class="chart-bar-fake teal" style="height:88%"></div>
+            </div>
+            <div class="chart-badges">
+              <span class="chart-badge pos">WoW +12.4%</span>
+              <span class="chart-badge pos">MoM +3.1%</span>
+              <span class="chart-badge neg">YoY -2.0%</span>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-label">Active Users</div>
+            <div class="chart-card-value">312,450</div>
+            <div class="chart-placeholder">
+              <div class="chart-bar-fake" style="height:50%"></div>
+              <div class="chart-bar-fake" style="height:55%"></div>
+              <div class="chart-bar-fake hi" style="height:62%"></div>
+              <div class="chart-bar-fake" style="height:58%"></div>
+              <div class="chart-bar-fake hi" style="height:70%"></div>
+              <div class="chart-bar-fake" style="height:66%"></div>
+              <div class="chart-bar-fake teal" style="height:78%"></div>
+              <div class="chart-bar-fake hi" style="height:75%"></div>
+              <div class="chart-bar-fake" style="height:80%"></div>
+              <div class="chart-bar-fake teal" style="height:85%"></div>
+            </div>
+            <div class="chart-badges">
+              <span class="chart-badge pos">WoW +5.3%</span>
+              <span class="chart-badge pos">MoM +8.1%</span>
+              <span class="chart-badge pos">YoY +14.2%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlap indicator label -->
+    <div class="overlap-indicator" style="top:10px; left:238px;">
+      <div class="overlap-arrow">↑ Sidebar top aligns with page top</div>
+    </div>
+
+  </div><!-- /mockup var-a -->
+</div><!-- /variation-block -->
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VARIATION B
+══════════════════════════════════════════════════════════ -->
+<div class="variation-block">
+  <div class="variation-label-row">
+    <span class="var-badge">Variation B</span>
+    <span class="var-title">Half-Banner Overlap</span>
+    <span class="var-desc">— Sidebar starts at top: 40px (midway through 80px banner). Logo sits in the dark zone. Main content begins below the banner.</span>
+  </div>
+
+  <div class="mockup var-b">
+
+    <div class="banner" id="bannerB">
+      <div class="banner-dots" id="dotsB"></div>
+      <div class="banner-inner">
+        <div class="banner-spacer"></div>
+        <div class="banner-pill">stake.com</div>
+        <div class="banner-avatar">MR</div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-logo-area">
+        <div class="sidebar-logo-row">
+          <div class="sidebar-logo-mark"><span>E</span></div>
+          <div class="sidebar-logo-text">
+            <div class="sidebar-logo-stake">Stake BI</div>
+            <div class="sidebar-logo-portal">Data Portal</div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-section-label">Sections</div>
+      <div class="sidebar-nav">
+        <div class="nav-item active">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Analytics</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Data</span>
+          <span class="nav-badge">3</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Statistics</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Promotions</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Streamers</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-market-label">Active Market</div>
+        <div class="sidebar-market-dropdown">
+          <div class="market-dot"></div>
+          <span class="market-name">stake.com</span>
+          <span class="market-caret">▾</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="greeting-bar">
+        <div>
+          <div class="greeting-text">Good afternoon, Marius</div>
+          <div class="greeting-date">Monday, 23 March 2026 · Analytics</div>
+        </div>
+        <button class="greeting-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+      </div>
+      <div class="ticker-bar">
+        <span class="ticker-label">Insight</span>
+        <div class="ticker-divider"></div>
+        <span class="ticker-text"><strong>GGR up 12.4%</strong> WoW — Slots driving growth · Live Casino hold rate at <strong>3.7%</strong> vs 3.2% target</span>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Total GGR</div>
+          <div class="kpi-value">$4.27M</div>
+          <div class="kpi-change up">↑ 12.4% WoW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Wagered</div>
+          <div class="kpi-value">$182.4M</div>
+          <div class="kpi-change up">↑ 8.7% WoW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bet Count</div>
+          <div class="kpi-value">24.8M</div>
+          <div class="kpi-change down">↓ 1.2% WoW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Active Users</div>
+          <div class="kpi-value">312.4K</div>
+          <div class="kpi-change up">↑ 5.3% WoW</div>
+        </div>
+      </div>
+      <div class="bento-section">
+        <div class="bento-header">
+          <span class="bento-title">Company Goals</span>
+          <span class="bento-action">View all →</span>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-card-label">GGR</div>
+            <div class="chart-card-value">$4.27M</div>
+            <div class="chart-placeholder">
+              <div class="chart-bar-fake" style="height:35%"></div>
+              <div class="chart-bar-fake" style="height:42%"></div>
+              <div class="chart-bar-fake hi" style="height:58%"></div>
+              <div class="chart-bar-fake" style="height:53%"></div>
+              <div class="chart-bar-fake hi" style="height:68%"></div>
+              <div class="chart-bar-fake" style="height:62%"></div>
+              <div class="chart-bar-fake teal" style="height:76%"></div>
+              <div class="chart-bar-fake" style="height:72%"></div>
+              <div class="chart-bar-fake hi" style="height:85%"></div>
+              <div class="chart-bar-fake teal" style="height:90%"></div>
+            </div>
+            <div class="chart-badges">
+              <span class="chart-badge pos">WoW +12.4%</span>
+              <span class="chart-badge pos">MoM +3.1%</span>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-label">Total Wagered</div>
+            <div class="chart-card-value">$182.4M</div>
+            <div class="chart-placeholder">
+              <div class="chart-bar-fake" style="height:40%"></div>
+              <div class="chart-bar-fake hi" style="height:52%"></div>
+              <div class="chart-bar-fake" style="height:48%"></div>
+              <div class="chart-bar-fake hi" style="height:63%"></div>
+              <div class="chart-bar-fake" style="height:60%"></div>
+              <div class="chart-bar-fake teal" style="height:74%"></div>
+              <div class="chart-bar-fake" style="height:70%"></div>
+              <div class="chart-bar-fake hi" style="height:82%"></div>
+              <div class="chart-bar-fake" style="height:78%"></div>
+              <div class="chart-bar-fake teal" style="height:88%"></div>
+            </div>
+            <div class="chart-badges">
+              <span class="chart-badge pos">WoW +8.7%</span>
+              <span class="chart-badge neg">YoY -0.9%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlap indicator -->
+    <div class="overlap-indicator" style="top:38px; left:238px;">
+      <div class="overlap-arrow">← Sidebar starts here (40px from top)</div>
+    </div>
+
+  </div><!-- /mockup var-b -->
+</div><!-- /variation-block -->
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VARIATION C
+══════════════════════════════════════════════════════════ -->
+<div class="variation-block">
+  <div class="variation-label-row">
+    <span class="var-badge">Variation C</span>
+    <span class="var-title">Layered — Both Overlap</span>
+    <span class="var-desc">— Sidebar starts at top: 16px AND main content starts at top: 54px. Both overlap the banner. Dark header peeks behind everything.</span>
+  </div>
+
+  <div class="mockup var-c">
+
+    <div class="banner" id="bannerC">
+      <div class="banner-dots" id="dotsC"></div>
+      <div class="banner-inner">
+        <div class="banner-spacer"></div>
+        <div class="banner-pill">stake.com</div>
+        <div class="banner-avatar">MR</div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-logo-area">
+        <div class="sidebar-logo-row">
+          <div class="sidebar-logo-mark"><span>E</span></div>
+          <div class="sidebar-logo-text">
+            <div class="sidebar-logo-stake">Stake BI</div>
+            <div class="sidebar-logo-portal">Data Portal</div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-section-label">Sections</div>
+      <div class="sidebar-nav">
+        <div class="nav-item active">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Analytics</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Data</span>
+          <span class="nav-badge">3</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Statistics</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Promotions</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <span class="nav-label">Streamers</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-market-label">Active Market</div>
+        <div class="sidebar-market-dropdown">
+          <div class="market-dot"></div>
+          <span class="market-name">stake.com</span>
+          <span class="market-caret">▾</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content starts at 54px — INSIDE the 80px banner zone -->
+    <div class="main-content">
+      <!-- Greeting is inside the banner zone — white text on dark bg -->
+      <div class="greeting-bar">
+        <div>
+          <div class="greeting-text">Good afternoon, Marius</div>
+          <div class="greeting-date">Monday, 23 March 2026 · Analytics</div>
+        </div>
+        <!-- Export button sits here but aligned to the right within the dark area -->
+        <button class="greeting-btn" style="background: rgba(0,27,250,0.6); border: 1px solid rgba(0,27,250,0.5);">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+      </div>
+      <!-- Ticker starts just below the banner — now in the light area -->
+      <div class="ticker-bar" style="margin-top: 4px;">
+        <span class="ticker-label">Insight</span>
+        <div class="ticker-divider"></div>
+        <span class="ticker-text"><strong>GGR up 12.4%</strong> WoW — Slots driving growth · Active users <strong>+8.1%</strong> MoM · Live hold <strong>3.7%</strong></span>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Total GGR</div>
+          <div class="kpi-value">$4.27M</div>
+          <div class="kpi-change up">↑ 12.4% WoW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Wagered</div>
+          <div class="kpi-value">$182.4M</div>
+          <div class="kpi-change up">↑ 8.7% WoW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bet Count</div>
+          <div class="kpi-value">24.8M</div>
+          <div class="kpi-change down">↓ 1.2% WoW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Active Users</div>
+          <div class="kpi-value">312.4K</div>
+          <div class="kpi-change up">↑ 5.3% WoW</div>
+        </div>
+      </div>
+      <div class="bento-section">
+        <div class="bento-header">
+          <span class="bento-title">Company Goals</span>
+          <span class="bento-action">View all →</span>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-card-label">GGR</div>
+            <div class="chart-card-value">$4.27M</div>
+            <div class="chart-placeholder">
+              <div class="chart-bar-fake" style="height:28%"></div>
+              <div class="chart-bar-fake" style="height:40%"></div>
+              <div class="chart-bar-fake hi" style="height:55%"></div>
+              <div class="chart-bar-fake" style="height:50%"></div>
+              <div class="chart-bar-fake hi" style="height:65%"></div>
+              <div class="chart-bar-fake teal" style="height:72%"></div>
+              <div class="chart-bar-fake" style="height:68%"></div>
+              <div class="chart-bar-fake hi" style="height:80%"></div>
+              <div class="chart-bar-fake" style="height:76%"></div>
+              <div class="chart-bar-fake teal" style="height:92%"></div>
+            </div>
+            <div class="chart-badges">
+              <span class="chart-badge pos">WoW +12.4%</span>
+              <span class="chart-badge pos">MoM +3.1%</span>
+              <span class="chart-badge neg">YoY -2.0%</span>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-label">Active Users</div>
+            <div class="chart-card-value">312,450</div>
+            <div class="chart-placeholder">
+              <div class="chart-bar-fake" style="height:45%"></div>
+              <div class="chart-bar-fake hi" style="height:55%"></div>
+              <div class="chart-bar-fake" style="height:50%"></div>
+              <div class="chart-bar-fake teal" style="height:65%"></div>
+              <div class="chart-bar-fake" style="height:62%"></div>
+              <div class="chart-bar-fake hi" style="height:73%"></div>
+              <div class="chart-bar-fake" style="height:70%"></div>
+              <div class="chart-bar-fake teal" style="height:82%"></div>
+              <div class="chart-bar-fake" style="height:78%"></div>
+              <div class="chart-bar-fake hi" style="height:88%"></div>
+            </div>
+            <div class="chart-badges">
+              <span class="chart-badge pos">WoW +5.3%</span>
+              <span class="chart-badge pos">MoM +8.1%</span>
+              <span class="chart-badge pos">YoY +14.2%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlap indicators -->
+    <div class="overlap-indicator" style="top:14px; left:238px;">
+      <div class="overlap-arrow">Sidebar: top 16px</div>
+    </div>
+    <div class="overlap-indicator" style="top:52px; left:238px;">
+      <div class="overlap-arrow">Content: top 54px — inside banner</div>
+    </div>
+
+  </div><!-- /mockup var-c -->
+</div><!-- /variation-block -->
+
+
+<script>
+  // Generate pulsing intersection dots for each banner
+  function buildDots(bannerId, dotsId) {
+    const banner = document.getElementById(bannerId);
+    const dotsEl = document.getElementById(dotsId);
+    if (!banner || !dotsEl) return;
+
+    const bw = banner.offsetWidth || 1200;
+    const bh = banner.offsetHeight || 80;
+    const step = 20;
+
+    const cols = Math.floor(bw / step);
+    const rows = Math.floor(bh / step);
+
+    let html = '';
+    let idx = 0;
+    for (let r = 1; r <= rows; r++) {
+      for (let c = 1; c <= cols; c++) {
+        const x = c * step;
+        const y = r * step;
+        const delay = (idx * 137.5) % 2400; // golden-angle stagger in ms
+        html += `<span style="left:${x}px;top:${y}px;animation-delay:${delay}ms"></span>`;
+        idx++;
+      }
+    }
+    dotsEl.innerHTML = html;
+  }
+
+  // Build dots after fonts/layout settle
+  window.addEventListener('load', () => {
+    buildDots('bannerA', 'dotsA');
+    buildDots('bannerB', 'dotsB');
+    buildDots('bannerC', 'dotsC');
+  });
+</script>
+</body>
+</html>

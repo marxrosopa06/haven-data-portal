@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Preview — Chart Axis Labels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500&family=Fira+Code:wght@300;400;500&family=Source+Code+Pro:wght@300;400;500&family=Inconsolata:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f0f2f5;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 40px 20px 60px;
+    }
+
+    .page-header {
+      max-width: 900px;
+      margin: 0 auto 32px;
+    }
+
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .font-badge {
+      display: inline-block;
+      background: #001bfa;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .font-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      opacity: 0.75;
+      margin-top: 2px;
+      letter-spacing: 0;
+    }
+
+    /* Chart mock area */
+    .chart-mock {
+      background: #131333;
+      border-radius: 10px;
+      padding: 18px 16px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .chart-body {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 10px;
+      padding-bottom: 26px; /* offset for x-axis row */
+    }
+
+    .y-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .chart-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-lines {
+      flex: 1;
+      border-left: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      min-height: 80px;
+      position: relative;
+    }
+
+    /* Subtle horizontal grid lines */
+    .chart-lines::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,0.04) 0px,
+          rgba(255,255,255,0.04) 1px,
+          transparent 1px,
+          transparent 25%
+        );
+    }
+
+    /* Fake data line — a simple SVG polyline */
+    .chart-lines svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .x-axis {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 7px;
+      padding-left: 1px;
+    }
+
+    .x-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* ── Font families ─────────────────────────────── */
+    .font-space-mono   { font-family: 'Space Mono', monospace; }
+    .font-ibm-plex     { font-family: 'IBM Plex Mono', monospace; }
+    .font-fira-code    { font-family: 'Fira Code', monospace; }
+    .font-source-code  { font-family: 'Source Code Pro', monospace; }
+    .font-inconsolata  { font-family: 'Inconsolata', monospace; }
+    .font-dm-mono      { font-family: 'DM Mono', monospace; }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <h1>Chart Axis Font Preview</h1>
+    <p>Comparing 6 monospace Google Fonts for Y-axis &amp; X-axis labels on a dark dashboard chart.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1. Space Mono -->
+    <div class="card">
+      <div class="font-badge font-space-mono">
+        Space Mono
+        <span class="font-sub">Monospace · techy</span>
+      </div>
+      <div class="chart-mock font-space-mono">
+        <div class="chart-body">
+          <div class="y-axis">
+            <span class="y-label">$4.3M</span>
+            <span class="y-label">$4.0M</span>
+            <span class="y-label">$3.6M</span>
+            <span class="y-label">$3.2M</span>
+            <span class="y-label">$2.8M</span>
+          </div>
+          <div class="chart-area">
+            <div class="chart-lines">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline points="0,72 16,58 33,45 50,30 66,38 83,20 100,14"
+                  fill="none" stroke="#4d6fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                <polyline points="0,85 16,80 33,68 50,72 66,60 83,50 100,42"
+                  fill="none" stroke="#ff4c4c" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="x-axis">
+              <span class="x-label">Mon</span>
+              <span class="x-label">Tue</span>
+              <span class="x-label">Wed</span>
+              <span class="x-label">Thu</span>
+              <span class="x-label">Fri</span>
+              <span class="x-label">Sat</span>
+              <span class="x-label">Sun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. IBM Plex Mono -->
+    <div class="card">
+      <div class="font-badge font-ibm-plex">
+        IBM Plex Mono
+        <span class="font-sub">Professional monospace</span>
+      </div>
+      <div class="chart-mock font-ibm-plex">
+        <div class="chart-body">
+          <div class="y-axis">
+            <span class="y-label">$4.3M</span>
+            <span class="y-label">$4.0M</span>
+            <span class="y-label">$3.6M</span>
+            <span class="y-label">$3.2M</span>
+            <span class="y-label">$2.8M</span>
+          </div>
+          <div class="chart-area">
+            <div class="chart-lines">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline points="0,72 16,58 33,45 50,30 66,38 83,20 100,14"
+                  fill="none" stroke="#4d6fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                <polyline points="0,85 16,80 33,68 50,72 66,60 83,50 100,42"
+                  fill="none" stroke="#ff4c4c" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="x-axis">
+              <span class="x-label">Mon</span>
+              <span class="x-label">Tue</span>
+              <span class="x-label">Wed</span>
+              <span class="x-label">Thu</span>
+              <span class="x-label">Fri</span>
+              <span class="x-label">Sat</span>
+              <span class="x-label">Sun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Fira Code -->
+    <div class="card">
+      <div class="font-badge font-fira-code">
+        Fira Code
+        <span class="font-sub">Developer favorite</span>
+      </div>
+      <div class="chart-mock font-fira-code">
+        <div class="chart-body">
+          <div class="y-axis">
+            <span class="y-label">$4.3M</span>
+            <span class="y-label">$4.0M</span>
+            <span class="y-label">$3.6M</span>
+            <span class="y-label">$3.2M</span>
+            <span class="y-label">$2.8M</span>
+          </div>
+          <div class="chart-area">
+            <div class="chart-lines">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline points="0,72 16,58 33,45 50,30 66,38 83,20 100,14"
+                  fill="none" stroke="#4d6fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                <polyline points="0,85 16,80 33,68 50,72 66,60 83,50 100,42"
+                  fill="none" stroke="#ff4c4c" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="x-axis">
+              <span class="x-label">Mon</span>
+              <span class="x-label">Tue</span>
+              <span class="x-label">Wed</span>
+              <span class="x-label">Thu</span>
+              <span class="x-label">Fri</span>
+              <span class="x-label">Sat</span>
+              <span class="x-label">Sun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Source Code Pro -->
+    <div class="card">
+      <div class="font-badge font-source-code">
+        Source Code Pro
+        <span class="font-sub">Adobe's clean mono</span>
+      </div>
+      <div class="chart-mock font-source-code">
+        <div class="chart-body">
+          <div class="y-axis">
+            <span class="y-label">$4.3M</span>
+            <span class="y-label">$4.0M</span>
+            <span class="y-label">$3.6M</span>
+            <span class="y-label">$3.2M</span>
+            <span class="y-label">$2.8M</span>
+          </div>
+          <div class="chart-area">
+            <div class="chart-lines">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline points="0,72 16,58 33,45 50,30 66,38 83,20 100,14"
+                  fill="none" stroke="#4d6fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                <polyline points="0,85 16,80 33,68 50,72 66,60 83,50 100,42"
+                  fill="none" stroke="#ff4c4c" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="x-axis">
+              <span class="x-label">Mon</span>
+              <span class="x-label">Tue</span>
+              <span class="x-label">Wed</span>
+              <span class="x-label">Thu</span>
+              <span class="x-label">Fri</span>
+              <span class="x-label">Sat</span>
+              <span class="x-label">Sun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Inconsolata -->
+    <div class="card">
+      <div class="font-badge font-inconsolata">
+        Inconsolata
+        <span class="font-sub">Elegant monospace</span>
+      </div>
+      <div class="chart-mock font-inconsolata">
+        <div class="chart-body">
+          <div class="y-axis">
+            <span class="y-label">$4.3M</span>
+            <span class="y-label">$4.0M</span>
+            <span class="y-label">$3.6M</span>
+            <span class="y-label">$3.2M</span>
+            <span class="y-label">$2.8M</span>
+          </div>
+          <div class="chart-area">
+            <div class="chart-lines">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline points="0,72 16,58 33,45 50,30 66,38 83,20 100,14"
+                  fill="none" stroke="#4d6fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                <polyline points="0,85 16,80 33,68 50,72 66,60 83,50 100,42"
+                  fill="none" stroke="#ff4c4c" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="x-axis">
+              <span class="x-label">Mon</span>
+              <span class="x-label">Tue</span>
+              <span class="x-label">Wed</span>
+              <span class="x-label">Thu</span>
+              <span class="x-label">Fri</span>
+              <span class="x-label">Sat</span>
+              <span class="x-label">Sun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. DM Mono -->
+    <div class="card">
+      <div class="font-badge font-dm-mono">
+        DM Mono
+        <span class="font-sub">Geometric, modern</span>
+      </div>
+      <div class="chart-mock font-dm-mono">
+        <div class="chart-body">
+          <div class="y-axis">
+            <span class="y-label">$4.3M</span>
+            <span class="y-label">$4.0M</span>
+            <span class="y-label">$3.6M</span>
+            <span class="y-label">$3.2M</span>
+            <span class="y-label">$2.8M</span>
+          </div>
+          <div class="chart-area">
+            <div class="chart-lines">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline points="0,72 16,58 33,45 50,30 66,38 83,20 100,14"
+                  fill="none" stroke="#4d6fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                <polyline points="0,85 16,80 33,68 50,72 66,60 83,50 100,42"
+                  fill="none" stroke="#ff4c4c" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="x-axis">
+              <span class="x-label">Mon</span>
+              <span class="x-label">Tue</span>
+              <span class="x-label">Wed</span>
+              <span class="x-label">Thu</span>
+              <span class="x-label">Fri</span>
+              <span class="x-label">Sat</span>
+              <span class="x-label">Sun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+</body>
+</html>

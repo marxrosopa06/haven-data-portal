@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Query Studio — Layout Variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0f2f5;
+    font-family: 'Figtree', sans-serif;
+    color: #131333;
+    padding: 40px 20px 80px;
+    min-height: 100vh;
+  }
+
+  .page-header {
+    max-width: 1100px;
+    margin: 0 auto 32px;
+  }
+
+  .page-header h1 {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: #131333;
+    margin-bottom: 6px;
+  }
+
+  .page-header p {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .variations-stack {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Outer variation wrapper */
+  .variation-wrapper {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  .variation-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px 16px;
+    border-bottom: 1px solid #e8ebf0;
+  }
+
+  .variation-badge {
+    background: #001bfa;
+    color: #fff;
+    font-family: 'Figtree', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .variation-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #131333;
+  }
+
+  .variation-desc {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-left: auto;
+    font-weight: 400;
+  }
+
+  /* Inner mock area */
+  .mock-area {
+    background: #edf0f4;
+    padding: 20px;
+  }
+
+  /* ============================================================
+     SHARED MICRO-COMPONENTS
+  ============================================================ */
+
+  /* Generic white card */
+  .wc {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+
+  /* Table-like rows */
+  .tbl-head {
+    display: grid;
+    padding: 10px 14px;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tbl-row {
+    display: grid;
+    padding: 9px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 12px;
+    color: #374151;
+    align-items: center;
+  }
+
+  .tbl-row:last-child { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .tag-blue { background: #e8edff; color: #001bfa; }
+  .tag-teal { background: #e0fdf7; color: #0d9488; }
+  .tag-purple { background: #ede9ff; color: #807cff; }
+  .tag-coral { background: #ffe8ed; color: #e11d48; }
+  .tag-gray { background: #f3f4f6; color: #6b7280; }
+
+  .btn-primary {
+    background: #001bfa;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Figtree', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: #374151;
+    border: 1px solid #e0e3e8;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Figtree', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .input-mock {
+    background: #f8f9fb;
+    border: 1px solid #e0e3e8;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 12px;
+    color: #9ca3af;
+    font-family: 'Figtree', sans-serif;
+    width: 100%;
+  }
+
+  .select-mock {
+    background: #f8f9fb;
+    border: 1px solid #e0e3e8;
+    border-radius: 8px;
+    padding: 7px 28px 7px 11px;
+    font-size: 12px;
+    color: #374151;
+    font-family: 'Figtree', sans-serif;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .pag-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid #e0e3e8;
+    background: #fff;
+    color: #374151;
+  }
+
+  .pag-btn.active {
+    background: #001bfa;
+    color: #fff;
+    border-color: #001bfa;
+  }
+
+  /* Sparkline SVG placeholder */
+  .sparkline {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Query Studio — Layout Explorations</h1>
+  <p>6 layout variations for the Data page. Same core: table selector · filters · results table.</p>
+</div>
+
+<div class="variations-stack">
+
+  <!-- ============================================================
+       VARIATION 1: Compact Horizontal
+  ============================================================ -->
+  <div class="variation-wrapper">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 1</span>
+      <span class="variation-title">Compact Horizontal</span>
+      <span class="variation-desc">Data-dense · minimal chrome · max vertical space for results</span>
+    </div>
+    <div class="mock-area">
+
+      <!-- Top bar: pills + collapse filter row -->
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+        <!-- Table pills -->
+        <div style="display:flex; gap:6px;">
+          <div style="background:#001bfa; color:#fff; font-size:11px; font-weight:600; padding:5px 12px; border-radius:20px; cursor:pointer; white-space:nowrap;">casino_daily_aggregation</div>
+          <div style="background:#fff; color:#374151; font-size:11px; font-weight:500; padding:5px 12px; border-radius:20px; cursor:pointer; border:1px solid #e0e3e8; white-space:nowrap;">game-kurator_game</div>
+          <div style="background:#fff; color:#374151; font-size:11px; font-weight:500; padding:5px 12px; border-radius:20px; cursor:pointer; border:1px solid #e0e3e8; white-space:nowrap;">user_user</div>
+        </div>
+
+        <div style="flex:1;"></div>
+
+        <!-- Collapsed filter chip -->
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:6px; background:#e8edff; color:#001bfa; border-radius:20px; padding:5px 12px; font-size:11px; font-weight:600; cursor:pointer;">
+            <span style="width:16px; height:16px; background:#001bfa; color:#fff; border-radius:50%; font-size:9px; font-weight:700; display:inline-flex; align-items:center; justify-content:center;">4</span>
+            Filters active
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <button class="btn-ghost" style="padding:5px 12px; font-size:11px;">Export ↓</button>
+        </div>
+      </div>
+
+      <!-- Expanded filter row (showing filters) -->
+      <div class="wc" style="padding:10px 14px; margin-bottom:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:120px;">
+          <span style="font-size:11px; color:#9ca3af; white-space:nowrap;">Date range</span>
+          <input class="input-mock" style="font-size:11px; padding:5px 9px;" value="Mar 1 – Mar 22, 2026" readonly>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:120px;">
+          <span style="font-size:11px; color:#9ca3af; white-space:nowrap;">Publisher</span>
+          <select class="select-mock" style="font-size:11px; padding:5px 28px 5px 9px;"><option>Pragmatic Play</option></select>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:120px;">
+          <span style="font-size:11px; color:#9ca3af; white-space:nowrap;">Market</span>
+          <select class="select-mock" style="font-size:11px; padding:5px 28px 5px 9px;"><option>stake.com</option></select>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:100px;">
+          <span style="font-size:11px; color:#9ca3af; white-space:nowrap;">Integration</span>
+          <select class="select-mock" style="font-size:11px; padding:5px 28px 5px 9px;"><option>All types</option></select>
+        </div>
+        <div style="font-size:11px; color:#9ca3af; cursor:pointer; white-space:nowrap;">Reset</div>
+      </div>
+
+      <!-- Results table -->
+      <div class="wc" style="overflow:hidden;">
+        <!-- Row count -->
+        <div style="padding:9px 14px; border-bottom:1px solid #edf0f4; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:11px; color:#6b7280;">Showing <strong style="color:#131333;">84,210</strong> rows · Filtered to <strong style="color:#001bfa;">1,240</strong></span>
+          <div style="display:flex; gap:6px;">
+            <span class="tag tag-blue">CSV</span>
+            <span class="tag tag-gray">JSON</span>
+          </div>
+        </div>
+        <div class="tbl-head" style="grid-template-columns: 80px 120px 1fr 90px 90px 80px 80px;">
+          <span>Date</span><span>User ID</span><span>Publisher</span><span>Integration</span><span>Market</span><span>GGR</span><span>Bets</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns: 80px 120px 1fr 90px 90px 80px 80px;">
+          <span>2026-03-22</span><span style="color:#807cff;">usr_9821</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$2,840</span><span>142</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns: 80px 120px 1fr 90px 90px 80px 80px; background:#fafbfc;">
+          <span>2026-03-22</span><span style="color:#807cff;">usr_4430</span><span>Evolution Gaming</span><span><span class="tag tag-teal">Live</span></span><span>stake.dk</span><span style="color:#0d9488;">$1,290</span><span>87</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns: 80px 120px 1fr 90px 90px 80px 80px;">
+          <span>2026-03-21</span><span style="color:#807cff;">usr_7714</span><span>NetEnt</span><span><span class="tag tag-purple">RNG</span></span><span>stake.us</span><span style="color:#e11d48;">-$340</span><span>203</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns: 80px 120px 1fr 90px 90px 80px 80px; background:#fafbfc;">
+          <span>2026-03-21</span><span style="color:#807cff;">usr_3302</span><span>Play'n GO</span><span><span class="tag tag-blue">API</span></span><span>stake.ca</span><span style="color:#0d9488;">$780</span><span>56</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns: 80px 120px 1fr 90px 90px 80px 80px;">
+          <span>2026-03-20</span><span style="color:#807cff;">usr_8891</span><span>Pragmatic Play</span><span><span class="tag tag-coral">Scraper</span></span><span>stake.com</span><span style="color:#0d9488;">$4,120</span><span>319</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns: 80px 120px 1fr 90px 90px 80px 80px; background:#fafbfc;">
+          <span>2026-03-20</span><span style="color:#807cff;">usr_1155</span><span>Hacksaw Gaming</span><span><span class="tag tag-teal">Live</span></span><span>stake.com</span><span style="color:#0d9488;">$933</span><span>44</span>
+        </div>
+        <!-- Pagination -->
+        <div style="padding:9px 14px; border-top:1px solid #edf0f4; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:11px; color:#9ca3af;">Page 1 of 842</span>
+          <div class="pagination">
+            <div class="pag-btn">‹</div>
+            <div class="pag-btn active">1</div>
+            <div class="pag-btn">2</div>
+            <div class="pag-btn">3</div>
+            <div class="pag-btn" style="padding:0 8px; width:auto;">…</div>
+            <div class="pag-btn">842</div>
+            <div class="pag-btn">›</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VARIATION 2: Card Grid Tables
+  ============================================================ -->
+  <div class="variation-wrapper">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 2</span>
+      <span class="variation-title">Card Grid Tables</span>
+      <span class="variation-desc">Large table cards · slide-out filter panel · clean main area</span>
+    </div>
+    <div class="mock-area">
+
+      <!-- Top: 3 table cards -->
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:14px;">
+
+        <!-- Card 1 active -->
+        <div class="wc" style="padding:14px 16px; border-top:3px solid #001bfa; box-shadow:0 4px 18px rgba(0,27,250,0.12);">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:8px;">
+            <div>
+              <div style="font-size:11px; font-weight:600; color:#001bfa; margin-bottom:2px;">casino_daily_aggregation</div>
+              <div style="font-size:20px; font-weight:700; font-family:'Raleway',sans-serif; color:#131333;">84,210</div>
+              <div style="font-size:10px; color:#9ca3af;">rows total</div>
+            </div>
+            <div style="font-size:10px; color:#9ca3af; text-align:right; line-height:1.6;">
+              Last sync<br><strong style="color:#0d9488;">2h ago</strong>
+            </div>
+          </div>
+          <!-- Sparkline -->
+          <svg class="sparkline" width="100%" height="28" viewBox="0 0 160 28" preserveAspectRatio="none">
+            <polyline points="0,24 20,18 40,20 60,10 80,14 100,8 120,12 140,4 160,6" fill="none" stroke="#001bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="0,24 20,18 40,20 60,10 80,14 100,8 120,12 140,4 160,6" fill="url(#grad1)" stroke="none" opacity="0.12"/>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#001bfa"/>
+                <stop offset="100%" stop-color="#001bfa" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="wc" style="padding:14px 16px; border-top:3px solid transparent; cursor:pointer;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:8px;">
+            <div>
+              <div style="font-size:11px; font-weight:600; color:#9ca3af; margin-bottom:2px;">game-kurator_game</div>
+              <div style="font-size:20px; font-weight:700; font-family:'Raleway',sans-serif; color:#131333;">2,841</div>
+              <div style="font-size:10px; color:#9ca3af;">rows total</div>
+            </div>
+            <div style="font-size:10px; color:#9ca3af; text-align:right; line-height:1.6;">
+              Last sync<br><strong style="color:#0d9488;">2h ago</strong>
+            </div>
+          </div>
+          <svg class="sparkline" width="100%" height="28" viewBox="0 0 160 28" preserveAspectRatio="none">
+            <polyline points="0,22 20,20 40,18 60,16 80,17 100,15 120,13 140,14 160,12" fill="none" stroke="#807cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          </svg>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="wc" style="padding:14px 16px; border-top:3px solid transparent; cursor:pointer;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:8px;">
+            <div>
+              <div style="font-size:11px; font-weight:600; color:#9ca3af; margin-bottom:2px;">user_user</div>
+              <div style="font-size:20px; font-weight:700; font-family:'Raleway',sans-serif; color:#131333;">312,450</div>
+              <div style="font-size:10px; color:#9ca3af;">rows total</div>
+            </div>
+            <div style="font-size:10px; color:#9ca3af; text-align:right; line-height:1.6;">
+              Last sync<br><strong style="color:#0d9488;">2h ago</strong>
+            </div>
+          </div>
+          <svg class="sparkline" width="100%" height="28" viewBox="0 0 160 28" preserveAspectRatio="none">
+            <polyline points="0,20 20,16 40,14 60,12 80,10 100,8 120,6 140,5 160,4" fill="none" stroke="#2ff3c1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Main area: table + filter toggle -->
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+
+        <!-- Table result -->
+        <div class="wc" style="flex:1; overflow:hidden; min-width:0;">
+          <div style="padding:11px 14px; border-bottom:1px solid #edf0f4; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:12px; font-weight:600; color:#131333;">casino_daily_aggregation</span>
+            <span style="font-size:11px; color:#9ca3af;">1,240 of 84,210 rows</span>
+            <div style="flex:1;"></div>
+            <button class="btn-ghost" style="font-size:11px; padding:5px 12px;">
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#374151" stroke-width="1.3"/><line x1="1" y1="5" x2="13" y2="5" stroke="#374151" stroke-width="1.3"/><line x1="5" y1="5" x2="5" y2="13" stroke="#374151" stroke-width="1.3"/></svg>
+              Filters
+              <span style="background:#001bfa; color:#fff; border-radius:50%; width:14px; height:14px; font-size:9px; font-weight:700; display:inline-flex; align-items:center; justify-content:center;">4</span>
+            </button>
+            <button class="btn-ghost" style="font-size:11px; padding:5px 12px;">Export ↓</button>
+          </div>
+          <div class="tbl-head" style="grid-template-columns:90px 110px 1fr 90px 80px 80px;">
+            <span>Date</span><span>User ID</span><span>Publisher</span><span>Integration</span><span>Market</span><span>GGR</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px;">
+            <span>2026-03-22</span><span style="color:#807cff;">usr_9821</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$2,840</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px; background:#fafbfc;">
+            <span>2026-03-22</span><span style="color:#807cff;">usr_4430</span><span>Evolution Gaming</span><span><span class="tag tag-teal">Live</span></span><span>stake.dk</span><span style="color:#0d9488;">$1,290</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px;">
+            <span>2026-03-21</span><span style="color:#807cff;">usr_7714</span><span>NetEnt</span><span><span class="tag tag-purple">RNG</span></span><span>stake.us</span><span style="color:#e11d48;">-$340</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px; background:#fafbfc;">
+            <span>2026-03-21</span><span style="color:#807cff;">usr_3302</span><span>Play'n GO</span><span><span class="tag tag-blue">API</span></span><span>stake.ca</span><span style="color:#0d9488;">$780</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px;">
+            <span>2026-03-20</span><span style="color:#807cff;">usr_8891</span><span>Pragmatic Play</span><span><span class="tag tag-coral">Scraper</span></span><span>stake.com</span><span style="color:#0d9488;">$4,120</span>
+          </div>
+          <div style="padding:9px 14px; border-top:1px solid #edf0f4; display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:11px; color:#9ca3af;">Page 1 of 842</span>
+            <div class="pagination">
+              <div class="pag-btn">‹</div>
+              <div class="pag-btn active">1</div>
+              <div class="pag-btn">2</div>
+              <div class="pag-btn">3</div>
+              <div class="pag-btn">›</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide-out filter panel (simulated open) -->
+        <div class="wc" style="width:220px; flex-shrink:0; padding:14px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
+            <span style="font-size:12px; font-weight:600; color:#131333;">Filters</span>
+            <span style="font-size:11px; color:#001bfa; cursor:pointer;">Reset all</span>
+          </div>
+          <div>
+            <div style="font-size:10px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;">Date Range</div>
+            <input class="input-mock" style="font-size:11px;" value="Mar 1 – Mar 22" readonly>
+          </div>
+          <div>
+            <div style="font-size:10px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;">Publisher</div>
+            <select class="select-mock" style="font-size:11px;"><option>Pragmatic Play</option></select>
+          </div>
+          <div>
+            <div style="font-size:10px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;">Market</div>
+            <select class="select-mock" style="font-size:11px;"><option>stake.com</option></select>
+          </div>
+          <div>
+            <div style="font-size:10px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;">Integration Type</div>
+            <select class="select-mock" style="font-size:11px;"><option>All types</option></select>
+          </div>
+          <button class="btn-primary" style="width:100%; justify-content:center; font-size:11px; padding:8px;">Apply Filters</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VARIATION 3: Tabbed Everything
+  ============================================================ -->
+  <div class="variation-wrapper">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 3</span>
+      <span class="variation-title">Tabbed Everything</span>
+      <span class="variation-desc">One large card · tab bar for table selection · contained and app-like</span>
+    </div>
+    <div class="mock-area">
+
+      <div class="wc" style="overflow:hidden;">
+
+        <!-- Tab bar -->
+        <div style="display:flex; border-bottom:1px solid #edf0f4; background:#fafbfc; padding:0 16px;">
+          <div style="padding:13px 18px 12px; font-size:12px; font-weight:600; color:#001bfa; border-bottom:2px solid #001bfa; margin-bottom:-1px; cursor:pointer;">casino_daily_aggregation</div>
+          <div style="padding:13px 18px 12px; font-size:12px; font-weight:500; color:#9ca3af; cursor:pointer;">game-kurator_game</div>
+          <div style="padding:13px 18px 12px; font-size:12px; font-weight:500; color:#9ca3af; cursor:pointer;">user_user</div>
+          <div style="flex:1;"></div>
+          <div style="padding:13px 0 12px; display:flex; align-items:center; gap:8px;">
+            <span style="font-size:11px; color:#9ca3af;">84,210 rows</span>
+            <span style="color:#e0e3e8;">|</span>
+            <span style="font-size:11px; color:#0d9488;">Synced 2h ago</span>
+          </div>
+        </div>
+
+        <!-- Thin filter strip -->
+        <div style="padding:10px 16px; border-bottom:1px solid #edf0f4; display:flex; gap:10px; align-items:center; background:#fff;">
+          <input class="input-mock" style="font-size:11px; width:160px;" value="Mar 1 – Mar 22, 2026" readonly>
+          <select class="select-mock" style="font-size:11px; width:140px;"><option>Publisher: All</option></select>
+          <select class="select-mock" style="font-size:11px; width:120px;"><option>Market: All</option></select>
+          <select class="select-mock" style="font-size:11px; width:130px;"><option>Integration: All</option></select>
+          <div style="flex:1;"></div>
+          <button class="btn-primary" style="font-size:11px; padding:6px 14px;">Run Query</button>
+        </div>
+
+        <!-- Results table -->
+        <div class="tbl-head" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px;">
+          <span>Date</span><span>User ID</span><span>Publisher</span><span>Integration</span><span>Market</span><span>GGR</span><span>Bets</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px;">
+          <span>2026-03-22</span><span style="color:#807cff;">usr_9821</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$2,840</span><span>142</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px; background:#fafbfc;">
+          <span>2026-03-22</span><span style="color:#807cff;">usr_4430</span><span>Evolution Gaming</span><span><span class="tag tag-teal">Live</span></span><span>stake.dk</span><span style="color:#0d9488;">$1,290</span><span>87</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px;">
+          <span>2026-03-21</span><span style="color:#807cff;">usr_7714</span><span>NetEnt</span><span><span class="tag tag-purple">RNG</span></span><span>stake.us</span><span style="color:#e11d48;">-$340</span><span>203</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px; background:#fafbfc;">
+          <span>2026-03-21</span><span style="color:#807cff;">usr_3302</span><span>Play'n GO</span><span><span class="tag tag-blue">API</span></span><span>stake.ca</span><span style="color:#0d9488;">$780</span><span>56</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px;">
+          <span>2026-03-20</span><span style="color:#807cff;">usr_8891</span><span>Pragmatic Play</span><span><span class="tag tag-coral">Scraper</span></span><span>stake.com</span><span style="color:#0d9488;">$4,120</span><span>319</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px; background:#fafbfc;">
+          <span>2026-03-20</span><span style="color:#807cff;">usr_1155</span><span>Hacksaw Gaming</span><span><span class="tag tag-teal">Live</span></span><span>stake.com</span><span style="color:#0d9488;">$933</span><span>44</span>
+        </div>
+
+        <!-- Bottom bar -->
+        <div style="padding:10px 16px; border-top:1px solid #edf0f4; display:flex; align-items:center; justify-content:space-between; background:#fafbfc;">
+          <div class="pagination">
+            <div class="pag-btn">‹</div>
+            <div class="pag-btn active">1</div>
+            <div class="pag-btn">2</div>
+            <div class="pag-btn">3</div>
+            <div class="pag-btn" style="padding:0 8px; width:auto;">…</div>
+            <div class="pag-btn">842</div>
+            <div class="pag-btn">›</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-ghost" style="font-size:11px; padding:5px 12px;">Export CSV</button>
+            <button class="btn-ghost" style="font-size:11px; padding:5px 12px;">Export JSON</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VARIATION 4: Header Stats
+  ============================================================ -->
+  <div class="variation-wrapper">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 4</span>
+      <span class="variation-title">Header Stats</span>
+      <span class="variation-desc">Inline stat badges · dropdown table select · removable filter pills · column visibility</span>
+    </div>
+    <div class="mock-area">
+
+      <!-- Page header with stats -->
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px; flex-wrap:wrap;">
+        <div style="font-family:'Raleway',sans-serif; font-weight:700; font-size:18px; color:#131333;">Query Studio</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="background:#fff; border:1px solid #e0e3e8; border-radius:8px; padding:5px 12px; font-size:11px; font-weight:500; color:#374151;">
+            <strong style="color:#001bfa;">84,210</strong> rows
+          </div>
+          <div style="background:#fff; border:1px solid #e0e3e8; border-radius:8px; padding:5px 12px; font-size:11px; font-weight:500; color:#374151;">
+            <strong style="color:#131333;">3</strong> tables
+          </div>
+          <div style="background:#e0fdf7; border:1px solid #a7f3d0; border-radius:8px; padding:5px 12px; font-size:11px; font-weight:500; color:#0d9488;">
+            Last sync: 2h ago
+          </div>
+        </div>
+        <div style="flex:1;"></div>
+        <!-- Dropdown table selector -->
+        <select class="select-mock" style="font-size:12px; width:220px; background:#fff;">
+          <option>casino_daily_aggregation</option>
+          <option>game-kurator_game</option>
+          <option>user_user</option>
+        </select>
+      </div>
+
+      <!-- Filter pill row -->
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <span style="font-size:11px; color:#9ca3af; font-weight:500;">Filters:</span>
+        <!-- Removable pills -->
+        <div style="display:inline-flex; align-items:center; gap:5px; background:#e8edff; color:#001bfa; border-radius:20px; padding:4px 10px; font-size:11px; font-weight:600;">
+          Publisher: Pragmatic Play
+          <span style="cursor:pointer; opacity:0.6; font-size:13px; line-height:1;">×</span>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:5px; background:#e8edff; color:#001bfa; border-radius:20px; padding:4px 10px; font-size:11px; font-weight:600;">
+          Market: stake.com
+          <span style="cursor:pointer; opacity:0.6; font-size:13px; line-height:1;">×</span>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:5px; background:#ede9ff; color:#807cff; border-radius:20px; padding:4px 10px; font-size:11px; font-weight:600;">
+          Mar 1 – Mar 22
+          <span style="cursor:pointer; opacity:0.6; font-size:13px; line-height:1;">×</span>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:5px; background:#e0fdf7; color:#0d9488; border-radius:20px; padding:4px 10px; font-size:11px; font-weight:600;">
+          Integration: API
+          <span style="cursor:pointer; opacity:0.6; font-size:13px; line-height:1;">×</span>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:5px; background:#f3f4f6; color:#374151; border-radius:20px; padding:4px 12px; font-size:11px; font-weight:500; border:1px dashed #d1d5db; cursor:pointer;">
+          + Add filter
+        </div>
+        <div style="flex:1;"></div>
+        <span style="font-size:11px; color:#9ca3af; cursor:pointer;">Clear all</span>
+      </div>
+
+      <!-- Table with column visibility icons in header -->
+      <div class="wc" style="overflow:hidden;">
+        <div style="padding:9px 14px; border-bottom:1px solid #edf0f4; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:11px; color:#6b7280;">Showing <strong style="color:#001bfa;">1,240</strong> of 84,210 rows</span>
+          <button class="btn-ghost" style="font-size:11px; padding:5px 12px;">Export ↓</button>
+        </div>
+        <!-- Table head with eye icons -->
+        <div style="display:grid; grid-template-columns:90px 110px 1fr 90px 80px 80px; padding:10px 14px; border-bottom:1px solid #edf0f4; background:#fafbfc;">
+          <div style="display:flex; align-items:center; gap:4px;">
+            <span style="font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.04em; text-transform:uppercase;">Date</span>
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" opacity="0.4"><ellipse cx="8" cy="8" rx="7" ry="4.5" stroke="#374151" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#374151"/></svg>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <span style="font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.04em; text-transform:uppercase;">User ID</span>
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" opacity="0.4"><ellipse cx="8" cy="8" rx="7" ry="4.5" stroke="#374151" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#374151"/></svg>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <span style="font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.04em; text-transform:uppercase;">Publisher</span>
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" opacity="0.4"><ellipse cx="8" cy="8" rx="7" ry="4.5" stroke="#374151" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#374151"/></svg>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <span style="font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.04em; text-transform:uppercase;">Type</span>
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" opacity="0.4"><ellipse cx="8" cy="8" rx="7" ry="4.5" stroke="#374151" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#374151"/></svg>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <span style="font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.04em; text-transform:uppercase;">Market</span>
+            <!-- Hidden eye (line through) -->
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" opacity="0.3"><ellipse cx="8" cy="8" rx="7" ry="4.5" stroke="#374151" stroke-width="1.5"/><line x1="2" y1="14" x2="14" y2="2" stroke="#374151" stroke-width="1.5"/></svg>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <span style="font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:0.04em; text-transform:uppercase;">GGR</span>
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" opacity="0.4"><ellipse cx="8" cy="8" rx="7" ry="4.5" stroke="#374151" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#374151"/></svg>
+          </div>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px;">
+          <span>2026-03-22</span><span style="color:#807cff;">usr_9821</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span style="color:#d1d5db;">—</span><span style="color:#0d9488;">$2,840</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px; background:#fafbfc;">
+          <span>2026-03-22</span><span style="color:#807cff;">usr_4430</span><span>Evolution Gaming</span><span><span class="tag tag-teal">Live</span></span><span style="color:#d1d5db;">—</span><span style="color:#0d9488;">$1,290</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px;">
+          <span>2026-03-21</span><span style="color:#807cff;">usr_7714</span><span>NetEnt</span><span><span class="tag tag-purple">RNG</span></span><span style="color:#d1d5db;">—</span><span style="color:#e11d48;">-$340</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px; background:#fafbfc;">
+          <span>2026-03-21</span><span style="color:#807cff;">usr_3302</span><span>Play'n GO</span><span><span class="tag tag-blue">API</span></span><span style="color:#d1d5db;">—</span><span style="color:#0d9488;">$780</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px;">
+          <span>2026-03-20</span><span style="color:#807cff;">usr_8891</span><span>Pragmatic Play</span><span><span class="tag tag-coral">Scraper</span></span><span style="color:#d1d5db;">—</span><span style="color:#0d9488;">$4,120</span>
+        </div>
+        <div style="padding:9px 14px; border-top:1px solid #edf0f4; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:11px; color:#9ca3af;">Page 1 of 842 · 100 rows/page</span>
+          <div class="pagination">
+            <div class="pag-btn">‹</div>
+            <div class="pag-btn active">1</div>
+            <div class="pag-btn">2</div>
+            <div class="pag-btn">3</div>
+            <div class="pag-btn">›</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VARIATION 5: Split View
+  ============================================================ -->
+  <div class="variation-wrapper">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 5</span>
+      <span class="variation-title">Split View</span>
+      <span class="variation-desc">Email-client layout · table selector + filters left · results right</span>
+    </div>
+    <div class="mock-area">
+
+      <div style="display:grid; grid-template-columns:35% 65%; gap:12px; align-items:start;">
+
+        <!-- Left column -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+
+          <!-- Table selector card -->
+          <div class="wc" style="overflow:hidden;">
+            <div style="padding:11px 14px; border-bottom:1px solid #edf0f4;">
+              <span style="font-size:11px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.05em;">Tables</span>
+            </div>
+            <!-- Active -->
+            <div style="padding:11px 14px; background:#001bfa; cursor:pointer; display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div style="font-size:12px; font-weight:600; color:#fff;">casino_daily_aggregation</div>
+                <div style="font-size:10px; color:rgba(255,255,255,0.6); margin-top:1px;">84,210 rows · Synced 2h ago</div>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <!-- Inactive -->
+            <div style="padding:11px 14px; border-bottom:1px solid #edf0f4; cursor:pointer; display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div style="font-size:12px; font-weight:500; color:#374151;">game-kurator_game</div>
+                <div style="font-size:10px; color:#9ca3af; margin-top:1px;">2,841 rows · Synced 2h ago</div>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div style="padding:11px 14px; cursor:pointer; display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div style="font-size:12px; font-weight:500; color:#374151;">user_user</div>
+                <div style="font-size:10px; color:#9ca3af; margin-top:1px;">312,450 rows · Synced 2h ago</div>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Filters card -->
+          <div class="wc" style="padding:14px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:11px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.05em;">Filters</span>
+              <span style="font-size:11px; color:#001bfa; cursor:pointer;">Reset</span>
+            </div>
+            <div>
+              <div style="font-size:10px; font-weight:600; color:#9ca3af; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.04em;">Date Range</div>
+              <input class="input-mock" style="font-size:11px;" value="Mar 1 – Mar 22, 2026" readonly>
+            </div>
+            <div>
+              <div style="font-size:10px; font-weight:600; color:#9ca3af; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.04em;">Publisher</div>
+              <select class="select-mock" style="font-size:11px;"><option>Pragmatic Play</option></select>
+            </div>
+            <div>
+              <div style="font-size:10px; font-weight:600; color:#9ca3af; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.04em;">Market</div>
+              <select class="select-mock" style="font-size:11px;"><option>stake.com</option></select>
+            </div>
+            <div>
+              <div style="font-size:10px; font-weight:600; color:#9ca3af; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.04em;">Integration Type</div>
+              <select class="select-mock" style="font-size:11px;"><option>All types</option></select>
+            </div>
+            <div>
+              <div style="font-size:10px; font-weight:600; color:#9ca3af; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.04em;">User ID</div>
+              <input class="input-mock" style="font-size:11px;" placeholder="e.g. usr_9821">
+            </div>
+            <button class="btn-primary" style="width:100%; justify-content:center; font-size:11px; padding:8px 14px; margin-top:2px;">Apply Filters</button>
+          </div>
+        </div>
+
+        <!-- Right column: results -->
+        <div class="wc" style="overflow:hidden;">
+          <div style="padding:11px 14px; border-bottom:1px solid #edf0f4; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:12px; font-weight:600; color:#131333;">Results</span>
+            <span style="font-size:11px; color:#9ca3af;">1,240 of 84,210 rows</span>
+            <div style="flex:1;"></div>
+            <button class="btn-ghost" style="font-size:11px; padding:5px 12px;">Export ↓</button>
+          </div>
+          <div class="tbl-head" style="grid-template-columns:90px 1fr 80px 80px 80px;">
+            <span>Date</span><span>Publisher</span><span>Type</span><span>Market</span><span>GGR</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 1fr 80px 80px 80px;">
+            <span>2026-03-22</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$2,840</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 1fr 80px 80px 80px; background:#fafbfc;">
+            <span>2026-03-22</span><span>Evolution Gaming</span><span><span class="tag tag-teal">Live</span></span><span>stake.dk</span><span style="color:#0d9488;">$1,290</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 1fr 80px 80px 80px;">
+            <span>2026-03-21</span><span>NetEnt</span><span><span class="tag tag-purple">RNG</span></span><span>stake.us</span><span style="color:#e11d48;">-$340</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 1fr 80px 80px 80px; background:#fafbfc;">
+            <span>2026-03-21</span><span>Play'n GO</span><span><span class="tag tag-blue">API</span></span><span>stake.ca</span><span style="color:#0d9488;">$780</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 1fr 80px 80px 80px;">
+            <span>2026-03-20</span><span>Pragmatic Play</span><span><span class="tag tag-coral">Scraper</span></span><span>stake.com</span><span style="color:#0d9488;">$4,120</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 1fr 80px 80px 80px; background:#fafbfc;">
+            <span>2026-03-20</span><span>Hacksaw Gaming</span><span><span class="tag tag-teal">Live</span></span><span>stake.com</span><span style="color:#0d9488;">$933</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 1fr 80px 80px 80px;">
+            <span>2026-03-19</span><span>Relax Gaming</span><span><span class="tag tag-purple">RNG</span></span><span>stake.com</span><span style="color:#0d9488;">$2,104</span>
+          </div>
+          <div class="tbl-row" style="grid-template-columns:90px 1fr 80px 80px 80px; background:#fafbfc;">
+            <span>2026-03-19</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.dk</span><span style="color:#e11d48;">-$88</span>
+          </div>
+          <div style="padding:9px 14px; border-top:1px solid #edf0f4; display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:11px; color:#9ca3af;">Page 1 of 842</span>
+            <div class="pagination">
+              <div class="pag-btn">‹</div>
+              <div class="pag-btn active">1</div>
+              <div class="pag-btn">2</div>
+              <div class="pag-btn">3</div>
+              <div class="pag-btn">›</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VARIATION 6: Minimal
+  ============================================================ -->
+  <div class="variation-wrapper">
+    <div class="variation-header">
+      <span class="variation-badge">Variation 6</span>
+      <span class="variation-title">Minimal</span>
+      <span class="variation-desc">Breadcrumb nav · smart search bar · full focus on the data</span>
+    </div>
+    <div class="mock-area">
+
+      <!-- Breadcrumb + smart search -->
+      <div style="margin-bottom:12px;">
+        <!-- Breadcrumb -->
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:10px;">
+          <span style="font-size:12px; color:#9ca3af; font-weight:500;">Data</span>
+          <span style="color:#d1d5db; font-size:12px;">/</span>
+          <!-- Dropdown breadcrumb -->
+          <div style="display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid #e0e3e8; border-radius:8px; padding:5px 12px; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.05);">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#001bfa" stroke-width="1.3"/><line x1="3.5" y1="5" x2="10.5" y2="5" stroke="#001bfa" stroke-width="1.3"/><line x1="3.5" y1="7.5" x2="10.5" y2="7.5" stroke="#001bfa" stroke-width="1.3"/><line x1="3.5" y1="10" x2="7" y2="10" stroke="#001bfa" stroke-width="1.3"/></svg>
+            <span style="font-size:12px; font-weight:600; color:#131333;">casino_daily_aggregation</span>
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <!-- Dropdown suggestion -->
+          <div style="background:#fff; border:1px solid #e0e3e8; border-radius:8px; padding:6px 0; box-shadow:0 4px 14px rgba(0,0,0,0.1); min-width:220px;">
+            <div style="padding:6px 12px; font-size:11px; background:#f0f4ff; color:#001bfa; font-weight:600; cursor:pointer;">casino_daily_aggregation</div>
+            <div style="padding:6px 12px; font-size:11px; color:#374151; cursor:pointer;">game-kurator_game</div>
+            <div style="padding:6px 12px; font-size:11px; color:#374151; cursor:pointer;">user_user</div>
+          </div>
+        </div>
+
+        <!-- Smart search bar -->
+        <div style="position:relative;">
+          <div style="display:flex; align-items:center; background:#fff; border:1.5px solid #001bfa; border-radius:12px; padding:10px 14px; gap:10px; box-shadow:0 2px 12px rgba(0,27,250,0.1);">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="#001bfa" stroke-width="1.5"/><path d="M10.5 10.5l4 4" stroke="#001bfa" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span style="font-size:12px; color:#374151; font-weight:500;">publisher:Pragmatic Play</span>
+            <span style="display:inline-flex; align-items:center; background:#e8edff; color:#001bfa; border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; gap:4px;">
+              publisher
+              <span style="opacity:0.5;">×</span>
+            </span>
+            <span style="font-size:12px; color:#9ca3af;">market:stake.com</span>
+            <span style="display:inline-flex; align-items:center; background:#ede9ff; color:#807cff; border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; gap:4px;">
+              market
+              <span style="opacity:0.5;">×</span>
+            </span>
+            <div style="flex:1;"></div>
+            <span style="font-size:11px; color:#9ca3af;">Press Enter to query</span>
+          </div>
+          <!-- Autocomplete hint -->
+          <div style="position:absolute; top:calc(100% + 6px); left:0; background:#fff; border:1px solid #e0e3e8; border-radius:10px; padding:8px 0; box-shadow:0 4px 18px rgba(0,0,0,0.1); min-width:300px; z-index:10;">
+            <div style="padding:5px 12px 3px; font-size:10px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.05em;">Suggestions</div>
+            <div style="padding:7px 12px; font-size:12px; color:#374151; cursor:pointer; display:flex; gap:8px; align-items:center;">
+              <span style="background:#edf0f4; border-radius:4px; padding:1px 6px; font-size:10px; font-weight:600; color:#6b7280; font-family:monospace;">publisher:</span>
+              Filter by game publisher
+            </div>
+            <div style="padding:7px 12px; font-size:12px; color:#374151; cursor:pointer; display:flex; gap:8px; align-items:center;">
+              <span style="background:#edf0f4; border-radius:4px; padding:1px 6px; font-size:10px; font-weight:600; color:#6b7280; font-family:monospace;">market:</span>
+              Filter by market (stake.com…)
+            </div>
+            <div style="padding:7px 12px; font-size:12px; color:#374151; cursor:pointer; display:flex; gap:8px; align-items:center;">
+              <span style="background:#edf0f4; border-radius:4px; padding:1px 6px; font-size:10px; font-weight:600; color:#6b7280; font-family:monospace;">date:</span>
+              Filter by date (YYYY-MM-DD)
+            </div>
+            <div style="padding:7px 12px; font-size:12px; color:#374151; cursor:pointer; display:flex; gap:8px; align-items:center;">
+              <span style="background:#edf0f4; border-radius:4px; padding:1px 6px; font-size:10px; font-weight:600; color:#6b7280; font-family:monospace;">ggr&gt;:</span>
+              Filter by GGR threshold
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacer to clear autocomplete -->
+      <div style="height:128px;"></div>
+
+      <!-- Pure results table -->
+      <div class="wc" style="overflow:hidden;">
+        <div class="tbl-head" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px;">
+          <span>Date</span><span>User ID</span><span>Publisher</span><span>Integration</span><span>Market</span><span>GGR</span><span>Bets</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px;">
+          <span>2026-03-22</span><span style="color:#807cff;">usr_9821</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$2,840</span><span>142</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px; background:#fafbfc;">
+          <span>2026-03-22</span><span style="color:#807cff;">usr_4430</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$1,290</span><span>87</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px;">
+          <span>2026-03-21</span><span style="color:#807cff;">usr_7714</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#e11d48;">-$340</span><span>203</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px; background:#fafbfc;">
+          <span>2026-03-21</span><span style="color:#807cff;">usr_3302</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$780</span><span>56</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px;">
+          <span>2026-03-20</span><span style="color:#807cff;">usr_8891</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$4,120</span><span>319</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px; background:#fafbfc;">
+          <span>2026-03-20</span><span style="color:#807cff;">usr_1155</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$933</span><span>44</span>
+        </div>
+        <div class="tbl-row" style="grid-template-columns:90px 110px 1fr 90px 80px 80px 80px;">
+          <span>2026-03-19</span><span style="color:#807cff;">usr_2281</span><span>Pragmatic Play</span><span><span class="tag tag-blue">API</span></span><span>stake.com</span><span style="color:#0d9488;">$2,104</span><span>91</span>
+        </div>
+
+        <!-- Single-line bottom bar -->
+        <div style="padding:9px 14px; border-top:1px solid #edf0f4; display:flex; align-items:center; justify-content:space-between; background:#fafbfc;">
+          <span style="font-size:11px; color:#6b7280;">84,210 rows filtered to <strong style="color:#001bfa;">1,240</strong> · Page 1 of 842 · <span style="color:#0d9488;">Synced 2h ago</span></span>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="pagination">
+              <div class="pag-btn">‹</div>
+              <div class="pag-btn active">1</div>
+              <div class="pag-btn">2</div>
+              <div class="pag-btn">3</div>
+              <div class="pag-btn">›</div>
+            </div>
+            <span style="font-size:11px; color:#001bfa; cursor:pointer; font-weight:600;">Export ↓</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

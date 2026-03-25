@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Preview — Chart Axis Labels</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Overpass+Mono:wght@400;500&family=Azeret+Mono:wght@400;500&family=Martian+Mono:wght@400;500&family=Red+Hat+Mono:wght@400;500&family=Spline+Sans+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Geist Mono via cdnfonts -->
+  <link href="https://fonts.cdnfonts.com/css/geist-mono" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0f2f5;
+      font-family: system-ui, sans-serif;
+      padding: 40px 20px 60px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 36px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
+    }
+
+    .font-label {
+      display: inline-block;
+      background: #001bfa;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.2px;
+      margin-bottom: 6px;
+    }
+
+    .font-desc {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    /* Chart container */
+    .chart-area {
+      background: #131333;
+      border-radius: 10px;
+      padding: 16px 14px 12px 10px;
+      position: relative;
+    }
+
+    .chart-inner {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    /* Y-axis column */
+    .y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 24px; /* leave room for x-axis row */
+      min-width: 46px;
+    }
+
+    .y-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* Plot area */
+    .plot-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plot {
+      flex: 1;
+      position: relative;
+      height: 110px;
+    }
+
+    /* Grid lines */
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .grid-line {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    svg.chart-line {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Tooltip pill */
+    .tooltip-pill {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-40%);
+      background: #131333;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 4px 16px rgba(0,0,0,0.5);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 11px;
+      color: #fff;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 10;
+    }
+
+    .tooltip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #001bfa;
+      flex-shrink: 0;
+    }
+
+    .tooltip-up {
+      color: #2ff3c1;
+    }
+
+    /* X-axis row */
+    .x-axis {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 7px;
+    }
+
+    .x-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Chart Axis Font Comparison</h1>
+  <p class="subtitle">8 candidate fonts rendered at 11px in a mock dark chart context — Y-axis, X-axis, and tooltip pill.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const FONTS = [
+      {
+        family: "'Roboto Mono', monospace",
+        name: "Roboto Mono",
+        desc: "Google's classic mono — neutral, highly legible, familiar"
+      },
+      {
+        family: "'Overpass Mono', monospace",
+        name: "Overpass Mono",
+        desc: "Clean, modern, open — excellent small-size clarity"
+      },
+      {
+        family: "'Azeret Mono', monospace",
+        name: "Azeret Mono",
+        desc: "Geometric, contemporary — tight letterforms, crisp numerals"
+      },
+      {
+        family: "'Martian Mono', monospace",
+        name: "Martian Mono",
+        desc: "Sharp, futuristic — high contrast, technical data feel"
+      },
+      {
+        family: "'Red Hat Mono', monospace",
+        name: "Red Hat Mono",
+        desc: "Humanist, warm mono — softer stroke, readable at small sizes"
+      },
+      {
+        family: "'Spline Sans Mono', monospace",
+        name: "Spline Sans Mono",
+        desc: "Soft, rounded mono — friendly, low visual weight"
+      },
+      {
+        family: "'Geist Mono', monospace",
+        name: "Geist Mono",
+        desc: "Vercel's font — very clean, minimal, precision-engineered"
+      },
+      {
+        family: "'Plus Jakarta Sans', sans-serif",
+        name: "Plus Jakarta Sans",
+        desc: "Not mono, but clean proportional sans-serif — for comparison"
+      }
+    ];
+
+    const Y_VALUES = ["$4.3M", "$4.0M", "$3.6M", "$3.2M", "$2.8M"];
+    const X_VALUES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    // Normalised y positions (0 = top, 1 = bottom) for a smooth polyline
+    // Matching the visual: starts mid, dips, rises through Wed peak, comes down slightly
+    const DATA_POINTS = [0.55, 0.70, 0.45, 0.20, 0.35, 0.60, 0.50];
+
+    function buildCard(font) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      // Header
+      const label = document.createElement("div");
+      label.className = "font-label";
+      label.style.fontFamily = font.family;
+      label.textContent = font.name;
+
+      const desc = document.createElement("div");
+      desc.className = "font-desc";
+      desc.textContent = font.desc;
+
+      // Chart area
+      const chartArea = document.createElement("div");
+      chartArea.className = "chart-area";
+
+      const chartInner = document.createElement("div");
+      chartInner.className = "chart-inner";
+
+      // Y-axis
+      const yAxis = document.createElement("div");
+      yAxis.className = "y-axis";
+      yAxis.style.fontFamily = font.family;
+      Y_VALUES.forEach(v => {
+        const lbl = document.createElement("span");
+        lbl.className = "y-label";
+        lbl.textContent = v;
+        yAxis.appendChild(lbl);
+      });
+
+      // Plot wrap
+      const plotWrap = document.createElement("div");
+      plotWrap.className = "plot-wrap";
+
+      // Plot area
+      const plot = document.createElement("div");
+      plot.className = "plot";
+
+      // Grid lines
+      const gridLines = document.createElement("div");
+      gridLines.className = "grid-lines";
+      for (let i = 0; i < 5; i++) {
+        const gl = document.createElement("div");
+        gl.className = "grid-line";
+        gridLines.appendChild(gl);
+      }
+      plot.appendChild(gridLines);
+
+      // SVG polyline — rendered after layout via ResizeObserver
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.classList.add("chart-line");
+      svg.setAttribute("preserveAspectRatio", "none");
+
+      // Defs: gradient fill
+      const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+      const gradId = "grad-" + font.name.replace(/\s+/g, "-");
+      const grad = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+      grad.setAttribute("id", gradId);
+      grad.setAttribute("x1", "0"); grad.setAttribute("y1", "0");
+      grad.setAttribute("x2", "0"); grad.setAttribute("y2", "1");
+      const stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+      stop1.setAttribute("offset", "0%"); stop1.setAttribute("stop-color", "#001bfa"); stop1.setAttribute("stop-opacity", "0.25");
+      const stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+      stop2.setAttribute("offset", "100%"); stop2.setAttribute("stop-color", "#001bfa"); stop2.setAttribute("stop-opacity", "0");
+      grad.appendChild(stop1); grad.appendChild(stop2); defs.appendChild(grad); svg.appendChild(defs);
+
+      // We'll build points after the element is in DOM
+      const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      polyline.setAttribute("fill", "none");
+      polyline.setAttribute("stroke", "#001bfa");
+      polyline.setAttribute("stroke-width", "2");
+      polyline.setAttribute("stroke-linejoin", "round");
+      polyline.setAttribute("stroke-linecap", "round");
+
+      const areaPath = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+      areaPath.setAttribute("fill", `url(#${gradId})`);
+
+      // Tooltip dot on the line at Wed (index 2)
+      const dotCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dotCircle.setAttribute("r", "3.5");
+      dotCircle.setAttribute("fill", "#001bfa");
+      dotCircle.setAttribute("stroke", "#fff");
+      dotCircle.setAttribute("stroke-width", "1.5");
+
+      svg.appendChild(areaPath);
+      svg.appendChild(polyline);
+      svg.appendChild(dotCircle);
+      plot.appendChild(svg);
+
+      // Tooltip pill
+      const tooltip = document.createElement("div");
+      tooltip.className = "tooltip-pill";
+      tooltip.style.fontFamily = font.family;
+
+      const dot = document.createElement("span");
+      dot.className = "tooltip-dot";
+
+      const tooltipText = document.createElement("span");
+      tooltipText.innerHTML = `Wed &middot; $3,600,000 &middot; <span class="tooltip-up">&#9650; +4.1%</span>`;
+
+      tooltip.appendChild(dot);
+      tooltip.appendChild(tooltipText);
+      plot.appendChild(tooltip);
+
+      plotWrap.appendChild(plot);
+
+      // X-axis
+      const xAxis = document.createElement("div");
+      xAxis.className = "x-axis";
+      xAxis.style.fontFamily = font.family;
+      X_VALUES.forEach(v => {
+        const lbl = document.createElement("span");
+        lbl.className = "x-label";
+        lbl.textContent = v;
+        xAxis.appendChild(lbl);
+      });
+      plotWrap.appendChild(xAxis);
+
+      chartInner.appendChild(yAxis);
+      chartInner.appendChild(plotWrap);
+      chartArea.appendChild(chartInner);
+
+      card.appendChild(label);
+      card.appendChild(desc);
+      card.appendChild(chartArea);
+
+      // After insertion, compute SVG points
+      requestAnimationFrame(() => {
+        const w = plot.offsetWidth;
+        const h = plot.offsetHeight;
+        if (w === 0 || h === 0) return;
+
+        const pts = DATA_POINTS.map((y, i) => {
+          const x = (i / (DATA_POINTS.length - 1)) * w;
+          const yPx = y * h;
+          return [x, yPx];
+        });
+
+        const pointsStr = pts.map(p => p.join(",")).join(" ");
+        polyline.setAttribute("points", pointsStr);
+
+        // Area polygon: line points + bottom corners
+        const areaPts = [...pts, [w, h], [0, h]];
+        areaPath.setAttribute("points", areaPts.map(p => p.join(",")).join(" "));
+
+        // Dot at Wed (index 2)
+        dotCircle.setAttribute("cx", pts[2][0]);
+        dotCircle.setAttribute("cy", pts[2][1]);
+      });
+
+      return card;
+    }
+
+    const grid = document.getElementById("grid");
+    FONTS.forEach(font => grid.appendChild(buildCard(font)));
+
+    // Re-render SVG points on window resize
+    window.addEventListener("resize", () => {
+      document.querySelectorAll(".plot").forEach(plot => {
+        const svg = plot.querySelector("svg.chart-line");
+        if (!svg) return;
+        const polyline = svg.querySelector("polyline");
+        const areaPath = svg.querySelector("polygon");
+        const dotCircle = svg.querySelector("circle");
+        const w = plot.offsetWidth;
+        const h = plot.offsetHeight;
+        if (!w || !h) return;
+
+        const pts = DATA_POINTS.map((y, i) => {
+          const x = (i / (DATA_POINTS.length - 1)) * w;
+          const yPx = y * h;
+          return [x, yPx];
+        });
+
+        polyline.setAttribute("points", pts.map(p => p.join(",")).join(" "));
+        const areaPs = [...pts, [w, h], [0, h]];
+        areaPath.setAttribute("points", areaPs.map(p => p.join(",")).join(" "));
+        dotCircle.setAttribute("cx", pts[2][0]);
+        dotCircle.setAttribute("cy", pts[2][1]);
+      });
+    });
+  </script>
+</body>
+</html>

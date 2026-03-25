@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Preview — Chart Axis Labels v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=Sora:wght@400;500;600&family=Outfit:wght@400;500;600&family=Manrope:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Albert+Sans:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0f2f5;
+      font-family: Inter, sans-serif;
+      padding: 40px 20px 60px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 36px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .font-badge {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      background: #001bfa;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .font-badge .font-name {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+      font-family: Inter, sans-serif;
+    }
+
+    .font-badge .font-desc {
+      font-size: 11px;
+      opacity: 0.75;
+      font-family: Inter, sans-serif;
+      font-weight: 400;
+    }
+
+    .chart-area {
+      background: #131333;
+      border-radius: 12px;
+      padding: 20px 16px 14px 10px;
+      position: relative;
+      height: 190px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      gap: 0;
+      position: relative;
+    }
+
+    .y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-right: 10px;
+      padding-bottom: 2px;
+      padding-top: 2px;
+      width: 52px;
+      flex-shrink: 0;
+    }
+
+    .y-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .chart-body {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      bottom: 22px;
+      pointer-events: none;
+    }
+
+    .svg-chart {
+      position: absolute;
+      inset: 0;
+      bottom: 22px;
+      width: 100%;
+      height: calc(100% - 22px);
+    }
+
+    .x-axis {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 0 2px;
+      height: 22px;
+      align-items: flex-end;
+    }
+
+    .x-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      flex: 1;
+      line-height: 1;
+    }
+
+    .tooltip-pill {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #131333;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      border-radius: 20px;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      z-index: 10;
+      font-size: 11px;
+    }
+
+    .tooltip-period {
+      color: rgba(255,255,255,0.45);
+    }
+
+    .tooltip-value {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .tooltip-var {
+      color: #2ff3c1;
+      font-weight: 500;
+    }
+
+    .variance-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(47,243,193,0.15);
+      color: #2ff3c1;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      z-index: 5;
+      letter-spacing: 0.1px;
+    }
+
+    /* Per-font overrides */
+    .font-inter        .y-label, .font-inter        .x-label, .font-inter        .tooltip-pill, .font-inter        .variance-badge { font-family: 'Inter', sans-serif; }
+    .font-space-grotesk .y-label, .font-space-grotesk .x-label, .font-space-grotesk .tooltip-pill, .font-space-grotesk .variance-badge { font-family: 'Space Grotesk', sans-serif; }
+    .font-sora         .y-label, .font-sora         .x-label, .font-sora         .tooltip-pill, .font-sora         .variance-badge { font-family: 'Sora', sans-serif; }
+    .font-outfit       .y-label, .font-outfit       .x-label, .font-outfit       .tooltip-pill, .font-outfit       .variance-badge { font-family: 'Outfit', sans-serif; }
+    .font-manrope      .y-label, .font-manrope      .x-label, .font-manrope      .tooltip-pill, .font-manrope      .variance-badge { font-family: 'Manrope', sans-serif; }
+    .font-dm-sans      .y-label, .font-dm-sans      .x-label, .font-dm-sans      .tooltip-pill, .font-dm-sans      .variance-badge { font-family: 'DM Sans', sans-serif; }
+    .font-albert-sans  .y-label, .font-albert-sans  .x-label, .font-albert-sans  .tooltip-pill, .font-albert-sans  .variance-badge { font-family: 'Albert Sans', sans-serif; }
+    .font-figtree      .y-label, .font-figtree      .x-label, .font-figtree      .tooltip-pill, .font-figtree      .variance-badge { font-family: 'Figtree', sans-serif; }
+  </style>
+</head>
+<body>
+
+<h1>Chart Axis Font Preview</h1>
+<p class="subtitle">8 clean, geometric sans-serifs — comparing legibility at 11px for chart axes · dark surface #131333</p>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const FONTS = [
+  { key: 'inter',        name: 'Inter',         proxy: null,           desc: 'The modern default — super clean' },
+  { key: 'space-grotesk',name: 'Space Grotesk', proxy: null,           desc: 'Geometric, techy — wide apertures' },
+  { key: 'sora',         name: 'Sora',           proxy: null,           desc: 'Geometric, contemporary' },
+  { key: 'outfit',       name: 'Outfit',         proxy: null,           desc: 'Modern variable — very open' },
+  { key: 'manrope',      name: 'Manrope',        proxy: null,           desc: 'Slightly rounded, friendly' },
+  { key: 'dm-sans',      name: 'General Sans',   proxy: 'DM Sans',      desc: 'Geometric proxy — DM Sans' },
+  { key: 'albert-sans',  name: 'Satoshi',        proxy: 'Albert Sans',  desc: 'Clean neo-grotesk proxy — Albert Sans' },
+  { key: 'figtree',      name: 'Figtree',        proxy: null,           desc: 'Modern, open — rounded stems' },
+];
+
+const Y_LABELS = ['$4.3M', '$4.0M', '$3.6M', '$3.2M', '$2.8M'];
+const X_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+// Smooth curve path (normalised 0–1 x, heights as % from bottom)
+// Points: Mon=42%, Tue=55%, Wed=70%, Thu=62%, Fri=78%, Sat=58%, Sun=48%
+// We'll draw using a viewBox="0 0 100 100" SVG, y inverted (0=top, 100=bottom)
+// percent from top: Mon=58, Tue=45, Wed=30, Thu=38, Fri=22, Sat=42, Sun=52
+const PTS = [
+  [0,   58],
+  [16.7,45],
+  [33.3,30],
+  [50,  38],
+  [66.7,22],
+  [83.3,42],
+  [100, 52],
+];
+
+function catmullRomPath(pts) {
+  // Convert to catmull-rom spline path
+  const d = [];
+  d.push(`M ${pts[0][0]} ${pts[0][1]}`);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(i - 1, 0)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(i + 2, pts.length - 1)];
+    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d.push(`C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2[0]} ${p2[1]}`);
+  }
+  return d.join(' ');
+}
+
+function buildCard(font) {
+  const linePath = catmullRomPath(PTS);
+  const fillPath = linePath + ` L 100 100 L 0 100 Z`;
+
+  // Grid lines at y%: 20, 40, 60, 80 from top
+  const gridLines = [20, 40, 60, 80].map(y =>
+    `<line x1="0" y1="${y}" x2="100" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>`
+  ).join('');
+
+  const gradId = `grad-${font.key}`;
+
+  const card = document.createElement('div');
+  card.className = `card font-${font.key}`;
+
+  const displayName = font.proxy ? `${font.name} <span style="opacity:0.6;font-weight:400;">via ${font.proxy}</span>` : font.name;
+
+  card.innerHTML = `
+    <div class="font-badge">
+      <span class="font-name">${displayName}</span>
+      <span class="font-desc">${font.desc}</span>
+    </div>
+    <div class="chart-area">
+      <div class="variance-badge">▲ +7.9%</div>
+      <div class="chart-inner">
+        <div class="y-axis">
+          ${Y_LABELS.map(l => `<span class="y-label">${l}</span>`).join('')}
+        </div>
+        <div class="chart-body">
+          <svg class="svg-chart" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#001bfa" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#001bfa" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            ${gridLines}
+            <path d="${fillPath}" fill="url(#${gradId})"/>
+            <path d="${linePath}" fill="none" stroke="#001bfa" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- Active point at Wed (x=33.3, y=30) -->
+            <circle cx="33.3" cy="30" r="3" fill="#001bfa" stroke="#fff" stroke-width="1.2"/>
+            <!-- Dashed vertical at Wed -->
+            <line x1="33.3" y1="30" x2="33.3" y2="100" stroke="rgba(255,255,255,0.12)" stroke-width="0.6" stroke-dasharray="2,2"/>
+          </svg>
+          <!-- Tooltip positioned at Wed -->
+          <div class="tooltip-pill" style="left: calc(33.3% + 0px);">
+            <span class="tooltip-period">Wed</span>
+            <span style="color:rgba(255,255,255,0.2);font-size:9px;">·</span>
+            <span class="tooltip-value">$3,600,000</span>
+            <span style="color:rgba(255,255,255,0.2);font-size:9px;">·</span>
+            <span class="tooltip-var">▲ +4.1%</span>
+          </div>
+          <div class="x-axis">
+            ${X_LABELS.map(l => `<span class="x-label">${l}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+const grid = document.getElementById('grid');
+FONTS.forEach(f => grid.appendChild(buildCard(f)));
+</script>
+
+</body>
+</html>

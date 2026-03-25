@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greeting Header — Font Options v5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Raleway:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700;800&family=Barlow:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&family=Lato:wght@400;700&family=Source+Sans+3:wght@400;600;700;800&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0f2f5;
+      font-family: 'Inter', sans-serif;
+      padding: 40px 20px 60px;
+      min-height: 100vh;
+    }
+
+    .page-header {
+      max-width: 1000px;
+      margin: 0 auto 32px;
+    }
+
+    .page-header h1 {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #001bfa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .page-header p {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 12px rgba(0,0,0,0.04);
+      border: 1px solid #e9eaec;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #001bfa;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-num {
+      font-weight: 700;
+      opacity: 0.75;
+    }
+
+    .topbar-mock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #e9eaec;
+      border-radius: 9px;
+      padding: 10px 16px;
+      min-height: 60px;
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f4f5f8;
+      border: 1px solid #e4e5ea;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #6b7280;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-arrow {
+      font-size: 10px;
+      color: #9ca3af;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e9eaec;
+      max-width: 1000px;
+      margin: 28px auto 0;
+    }
+
+    /* Subtle alternating card accent */
+    .card:nth-child(odd) {
+      border-top: 2px solid #e9eaec;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <h1>Greeting Header — Font Exploration v5</h1>
+    <p>18 options · all read "Good afternoon" + "Sunday, Mar 22 · Week 12" · layout fixed, only font varies</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1. Inter 700 / 26px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">01</span> Inter · 700</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 700; color: #111827; line-height: 1.2; letter-spacing: -0.3px;">Good afternoon</span>
+          <span style="font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 2. Space Grotesk 600 / 25px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">02</span> Space Grotesk · 600</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 25px; font-weight: 600; color: #111827; line-height: 1.2; letter-spacing: -0.2px;">Good afternoon</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 3. Sora 700 / 24px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">03</span> Sora · 700</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; color: #111827; line-height: 1.25; letter-spacing: -0.2px;">Good afternoon</span>
+          <span style="font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 4. Outfit 600 / 27px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">04</span> Outfit · 600</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Outfit', sans-serif; font-size: 27px; font-weight: 600; color: #111827; line-height: 1.2; letter-spacing: -0.1px;">Good afternoon</span>
+          <span style="font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 5. Manrope 800 / 23px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">05</span> Manrope · 800</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Manrope', sans-serif; font-size: 23px; font-weight: 800; color: #111827; line-height: 1.25; letter-spacing: -0.4px;">Good afternoon</span>
+          <span style="font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 6. DM Sans 600 / 26px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">06</span> DM Sans · 600</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 26px; font-weight: 600; color: #111827; line-height: 1.2; letter-spacing: -0.2px;">Good afternoon</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 7. Figtree 700 / 25px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">07</span> Figtree · 700</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Figtree', sans-serif; font-size: 25px; font-weight: 700; color: #111827; line-height: 1.2; letter-spacing: -0.15px;">Good afternoon</span>
+          <span style="font-family: 'Figtree', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 8. Plus Jakarta Sans 700 / 24px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">08</span> Plus Jakarta Sans · 700</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 700; color: #111827; line-height: 1.25; letter-spacing: -0.2px;">Good afternoon</span>
+          <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 9. Poppins 600 / 24px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">09</span> Poppins · 600</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 600; color: #111827; line-height: 1.25; letter-spacing: -0.1px;">Good afternoon</span>
+          <span style="font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 10. Roboto 700 / 26px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">10</span> Roboto · 700</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Roboto', sans-serif; font-size: 26px; font-weight: 700; color: #111827; line-height: 1.2; letter-spacing: -0.1px;">Good afternoon</span>
+          <span style="font-family: 'Roboto', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 11. Nunito 800 / 25px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">11</span> Nunito · 800</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Nunito', sans-serif; font-size: 25px; font-weight: 800; color: #111827; line-height: 1.2; letter-spacing: -0.1px;">Good afternoon</span>
+          <span style="font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 12. Quicksand 700 / 26px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">12</span> Quicksand · 700</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Quicksand', sans-serif; font-size: 26px; font-weight: 700; color: #111827; line-height: 1.2;">Good afternoon</span>
+          <span style="font-family: 'Quicksand', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 13. Raleway 700 / 25px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">13</span> Raleway · 700</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Raleway', sans-serif; font-size: 25px; font-weight: 700; color: #111827; line-height: 1.25; letter-spacing: -0.1px;">Good afternoon</span>
+          <span style="font-family: 'Raleway', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 14. Work Sans 600 / 27px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">14</span> Work Sans · 600</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Work Sans', sans-serif; font-size: 27px; font-weight: 600; color: #111827; line-height: 1.2; letter-spacing: -0.2px;">Good afternoon</span>
+          <span style="font-family: 'Work Sans', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 15. Barlow 700 / 28px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">15</span> Barlow · 700</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Barlow', sans-serif; font-size: 28px; font-weight: 700; color: #111827; line-height: 1.15; letter-spacing: -0.1px;">Good afternoon</span>
+          <span style="font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 16. Rubik 600 / 25px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">16</span> Rubik · 600</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Rubik', sans-serif; font-size: 25px; font-weight: 600; color: #111827; line-height: 1.2; letter-spacing: -0.2px;">Good afternoon</span>
+          <span style="font-family: 'Rubik', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 17. Lato 700 / 26px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">17</span> Lato · 700</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Lato', sans-serif; font-size: 26px; font-weight: 700; color: #111827; line-height: 1.2; letter-spacing: 0px;">Good afternoon</span>
+          <span style="font-family: 'Lato', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+    <!-- 18. Source Sans 3 · 800 / 27px -->
+    <div class="card">
+      <div class="card-meta">
+        <span class="badge"><span class="badge-num">18</span> Source Sans 3 · 800</span>
+      </div>
+      <div class="topbar-mock">
+        <div class="topbar-left">
+          <span style="font-family: 'Source Sans 3', sans-serif; font-size: 27px; font-weight: 800; color: #111827; line-height: 1.2; letter-spacing: -0.2px;">Good afternoon</span>
+          <span style="font-family: 'Source Sans 3', sans-serif; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px;">Sunday, Mar 22 · Week 12</span>
+        </div>
+        <div class="pill">Insight ticker <span class="pill-arrow">→</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="max-width: 1000px; margin: 16px auto 0; font-family: 'Inter', sans-serif; font-size: 11px; color: #9ca3af; display: flex; justify-content: space-between; align-items: center;">
+    <span>Casino Data Portal · Greeting Header Font Exploration v5</span>
+    <span>18 fonts · Sunday, Mar 22 · Week 12</span>
+  </div>
+
+</body>
+</html>

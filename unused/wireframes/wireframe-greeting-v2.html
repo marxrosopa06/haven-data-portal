@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greeting Header — Design Options v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f0f2f5;
+      padding: 48px 24px;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      margin-bottom: 36px;
+    }
+
+    .page-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #001bfa;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .page-desc {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+
+    .card-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #001bfa;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: 6px;
+      padding: 3px 8px;
+      min-width: 26px;
+    }
+
+    .option-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 0 24px;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .ticker-placeholder {
+      flex-shrink: 0;
+      background: #f3f4f6;
+      border: 1px dashed #d1d5db;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #9ca3af;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      min-width: 160px;
+      text-align: center;
+    }
+
+    @keyframes pulse-ring {
+      0%   { transform: scale(1); opacity: 1; }
+      70%  { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    @keyframes pulse-core {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.75; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="page-header">
+    <div class="page-title">Casino Data Portal · UI Explorations</div>
+    <div class="page-subtitle">Dashboard Greeting — Design Options v2</div>
+    <div class="page-desc">6 header concepts for the Analytics page topbar. Each shows a full-width mock at ~72px tall.</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- ─────────────────────────────────────────
+         Option 1 · Dashboard + date badge
+    ───────────────────────────────────────── -->
+    <div class="card">
+      <div class="card-label">
+        <span class="option-badge">01</span>
+        <span class="option-name">Dashboard + date badge</span>
+      </div>
+      <div class="topbar">
+        <!-- LEFT -->
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-size:22px; font-weight:700; color:#111827; letter-spacing:-0.02em; line-height:1;">Dashboard</span>
+          <span style="
+            display:inline-flex; align-items:center;
+            background:#f0f2f5;
+            border:1px solid #e5e7eb;
+            border-radius:6px;
+            padding:4px 10px;
+            font-size:11px;
+            font-weight:600;
+            color:#6b7280;
+            letter-spacing:0.02em;
+            line-height:1;
+            margin-top:2px;
+          ">Mar 22 · W12</span>
+        </div>
+        <!-- RIGHT -->
+        <div class="ticker-placeholder">Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────
+         Option 2 · Metric headline
+    ───────────────────────────────────────── -->
+    <div class="card">
+      <div class="card-label">
+        <span class="option-badge">02</span>
+        <span class="option-name">Metric headline</span>
+      </div>
+      <div class="topbar">
+        <!-- LEFT -->
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <div style="display:flex; align-items:baseline; gap:8px;">
+            <span style="font-size:24px; font-weight:700; color:#111827; letter-spacing:-0.03em; line-height:1;">GGR $4.27M</span>
+            <span style="
+              font-size:12px;
+              font-weight:600;
+              color:#059669;
+              background:#ecfdf5;
+              border:1px solid #a7f3d0;
+              border-radius:4px;
+              padding:2px 7px;
+              letter-spacing:0.01em;
+              line-height:1.5;
+            ">↑ 8.3%</span>
+          </div>
+          <div style="font-size:13px; font-weight:400; color:#6b7280; letter-spacing:0.01em;">
+            vs last week &nbsp;·&nbsp; Mar 22, 2026
+          </div>
+        </div>
+        <!-- RIGHT -->
+        <div class="ticker-placeholder">Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────
+         Option 3 · Breadcrumb style
+    ───────────────────────────────────────── -->
+    <div class="card">
+      <div class="card-label">
+        <span class="option-badge">03</span>
+        <span class="option-name">Breadcrumb style</span>
+      </div>
+      <div class="topbar">
+        <!-- LEFT -->
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:12px; font-weight:500; color:#9ca3af; letter-spacing:0.01em;">Analytics</span>
+            <span style="font-size:12px; color:#d1d5db; font-weight:400;">/</span>
+            <span style="font-size:12px; font-weight:500; color:#9ca3af; letter-spacing:0.01em;">Overview</span>
+          </div>
+          <div style="font-size:22px; font-weight:700; color:#111827; letter-spacing:-0.02em; line-height:1.1;">Casino Performance</div>
+        </div>
+        <!-- RIGHT -->
+        <div class="ticker-placeholder">Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────
+         Option 4 · Status bar
+    ───────────────────────────────────────── -->
+    <div class="card">
+      <div class="card-label">
+        <span class="option-badge">04</span>
+        <span class="option-name">Status bar</span>
+      </div>
+      <div class="topbar" style="background:#fafafa;">
+        <!-- LEFT cluster -->
+        <div style="display:flex; align-items:center; gap:0;">
+
+          <!-- Title -->
+          <div style="
+            padding-right:24px;
+            border-right:1px solid #e5e7eb;
+            margin-right:24px;
+          ">
+            <span style="font-size:18px; font-weight:600; color:#111827; letter-spacing:-0.02em; white-space:nowrap;">Analytics Overview</span>
+          </div>
+
+          <!-- Mini stat 1 -->
+          <div style="
+            display:flex; align-items:center; gap:5px;
+            padding-right:20px;
+            border-right:1px solid #e5e7eb;
+            margin-right:20px;
+          ">
+            <span style="font-size:11px; font-weight:500; color:#6b7280; letter-spacing:0.01em;">GGR</span>
+            <span style="font-size:12px; font-weight:700; color:#111827; letter-spacing:-0.01em;">$4.27M</span>
+            <span style="font-size:11px; font-weight:700; color:#059669;">↑</span>
+          </div>
+
+          <!-- Mini stat 2 -->
+          <div style="
+            display:flex; align-items:center; gap:5px;
+            padding-right:20px;
+            border-right:1px solid #e5e7eb;
+            margin-right:20px;
+          ">
+            <span style="font-size:11px; font-weight:500; color:#6b7280; letter-spacing:0.01em;">Users</span>
+            <span style="font-size:12px; font-weight:700; color:#111827; letter-spacing:-0.01em;">312K</span>
+            <span style="font-size:11px; font-weight:700; color:#059669;">↑</span>
+          </div>
+
+          <!-- Mini stat 3 -->
+          <div style="
+            display:flex; align-items:center; gap:5px;
+          ">
+            <span style="font-size:11px; font-weight:500; color:#6b7280; letter-spacing:0.01em;">Bets</span>
+            <span style="font-size:12px; font-weight:700; color:#111827; letter-spacing:-0.01em;">24.8M</span>
+            <span style="font-size:11px; font-weight:700; color:#ef4444;">↓</span>
+          </div>
+
+        </div>
+        <!-- RIGHT -->
+        <div class="ticker-placeholder">Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────
+         Option 5 · Time-contextual title
+    ───────────────────────────────────────── -->
+    <div class="card">
+      <div class="card-label">
+        <span class="option-badge">05</span>
+        <span class="option-name">Time-contextual title</span>
+      </div>
+      <div class="topbar">
+        <!-- LEFT -->
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:22px; font-weight:700; color:#111827; letter-spacing:-0.02em; line-height:1.1;">Week 12 Overview</div>
+          <div style="display:flex; align-items:center; gap:6px; font-size:13px; color:#6b7280; font-weight:400;">
+            <span>March 16–22, 2026</span>
+            <span style="color:#d1d5db;">·</span>
+            <span>Casino Analytics</span>
+          </div>
+        </div>
+        <!-- RIGHT -->
+        <div class="ticker-placeholder">Insight ticker →</div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────
+         Option 6 · Clean title + live dot
+    ───────────────────────────────────────── -->
+    <div class="card">
+      <div class="card-label">
+        <span class="option-badge">06</span>
+        <span class="option-name">Clean title + live dot</span>
+      </div>
+      <div class="topbar">
+        <!-- LEFT -->
+        <div style="display:flex; flex-direction:column; gap:5px;">
+
+          <!-- Title row with live dot -->
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:24px; font-weight:700; color:#111827; letter-spacing:-0.03em; line-height:1;">Analytics</span>
+
+            <!-- Live dot group -->
+            <div style="display:flex; align-items:center; gap:6px; padding-top:1px;">
+              <!-- Dot with pulse ring -->
+              <div style="position:relative; width:10px; height:10px; flex-shrink:0;">
+                <div style="
+                  position:absolute; inset:0;
+                  background:#10b981;
+                  border-radius:50%;
+                  animation: pulse-core 2s ease-in-out infinite;
+                "></div>
+                <div style="
+                  position:absolute; inset:0;
+                  background:#10b981;
+                  border-radius:50%;
+                  opacity:0.4;
+                  animation: pulse-ring 2s ease-out infinite;
+                "></div>
+              </div>
+              <span style="font-size:11px; font-weight:500; color:#6b7280; letter-spacing:0.01em; white-space:nowrap;">Last updated 2 min ago</span>
+            </div>
+          </div>
+
+          <!-- Subtitle row -->
+          <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:#9ca3af; font-weight:500; letter-spacing:0.01em;">
+            <span>stake.com</span>
+            <span style="color:#d1d5db;">·</span>
+            <span>Week 12</span>
+          </div>
+
+        </div>
+        <!-- RIGHT -->
+        <div class="ticker-placeholder">Insight ticker →</div>
+      </div>
+    </div>
+
+  </div><!-- /cards -->
+
+</div><!-- /page -->
+
+<style>
+  @keyframes pulse-ring {
+    0%   { transform: scale(1); opacity: 0.5; }
+    70%  { transform: scale(2.4); opacity: 0; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes pulse-core {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.8; }
+  }
+</style>
+
+</body>
+</html>
